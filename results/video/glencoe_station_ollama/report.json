@@ -1,0 +1,793 @@
+{
+  "video": "data/videos/glencoe_station.webm",
+  "vlm": "ollama:qwen2.5vl:3b",
+  "duration_s": 53.1,
+  "raw_frames": 1539,
+  "keyframes": 24,
+  "vlm_seconds": 519.1,
+  "alerts": [],
+  "records": [
+    {
+      "frame_id": 1,
+      "t_s": 0.0,
+      "ts": "2026-11-30 10:00:00",
+      "change": 64,
+      "caption": "An aerial view of a property featuring a small house and a red caboose train car, surrounded by green lawns and parking lots filled with various vehicles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "black",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "gray",
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 11.031,
+      "image": "results/video/glencoe_station_ollama/frames/000001.jpg",
+      "detections": [
+        "Black car (parked, driveway, 0.80)",
+        "Grey truck (parked, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 2,
+      "t_s": 4.0,
+      "ts": "2026-11-30 10:00:04",
+      "change": 20,
+      "caption": "An aerial view of a property featuring a colorful caboose train car next to a green house, with several vehicles in the background.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "black",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "blue",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.6
+        }
+      ],
+      "tags": [],
+      "latency_s": 10.788,
+      "image": "results/video/glencoe_station_ollama/frames/000002.jpg",
+      "detections": [
+        "Black car (parked, driveway, 0.80)",
+        "Blue SUV (moving, parking lot, 0.60)"
+      ]
+    },
+    {
+      "frame_id": 3,
+      "t_s": 6.0,
+      "ts": "2026-11-30 10:00:06",
+      "change": 20,
+      "caption": "An aerial view of a property featuring a green house and a red train car on tracks, with a grassy area in front.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "black",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "train car",
+          "subtype": null,
+          "color": "red",
+          "action": "on tracks",
+          "location": "tracks",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 11.306,
+      "image": "results/video/glencoe_station_ollama/frames/000003.jpg",
+      "detections": [
+        "Black car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 4,
+      "t_s": 8.0,
+      "ts": "2026-11-30 10:00:08",
+      "change": 28,
+      "caption": "An aerial view of a property featuring a colorful train car on tracks in front of a building, with a parking lot and street visible.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "black",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.6
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.369,
+      "image": "results/video/glencoe_station_ollama/frames/000004.jpg",
+      "detections": [
+        "Blue car (parked, driveway, 0.80)",
+        "Black SUV (moving, parking lot, 0.60)"
+      ]
+    },
+    {
+      "frame_id": 5,
+      "t_s": 10.0,
+      "ts": "2026-11-30 10:00:10",
+      "change": 28,
+      "caption": "An aerial view of a property featuring a red train car on tracks, surrounded by green grass and a parking lot with several vehicles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.6
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.62,
+      "image": "results/video/glencoe_station_ollama/frames/000005.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "SUV (moving, parking lot, 0.60)"
+      ]
+    },
+    {
+      "frame_id": 6,
+      "t_s": 12.0,
+      "ts": "2026-11-30 10:00:12",
+      "change": 27,
+      "caption": "An aerial view of a property featuring a red caboose train car on tracks, surrounded by green lawns and buildings in the background.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "blue",
+          "action": "moving",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.6
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.755,
+      "image": "results/video/glencoe_station_ollama/frames/000006.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "Blue truck (moving, parking lot, 0.60)"
+      ]
+    },
+    {
+      "frame_id": 7,
+      "t_s": 14.0,
+      "ts": "2026-11-30 10:00:14",
+      "change": 27,
+      "caption": "Aerial view of a property with a red and blue building, surrounded by green grass and trees, with several vehicles in the parking lot.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": null,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.245,
+      "image": "results/video/glencoe_station_ollama/frames/000007.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "SUV (moving, parking lot, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 8,
+      "t_s": 16.0,
+      "ts": "2026-11-30 10:00:16",
+      "change": 25,
+      "caption": "An aerial view of a small building and train car next to a grassy area, with a parking lot in the background.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "train car",
+          "subtype": "caboose",
+          "color": "red",
+          "action": "standing",
+          "location": "grassy area",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 16.402,
+      "image": "results/video/glencoe_station_ollama/frames/000008.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 9,
+      "t_s": 18.0,
+      "ts": "2026-11-30 10:00:18",
+      "change": 29,
+      "caption": "{",
+      "objects": [],
+      "tags": [],
+      "latency_s": 140.629,
+      "image": "results/video/glencoe_station_ollama/frames/000009.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 10,
+      "t_s": 20.0,
+      "ts": "2026-11-30 10:00:20",
+      "change": 28,
+      "caption": "Aerial view of a blue house with a red train car next to it, surrounded by green grass and bushes, with several cars parked in a driveway.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 17.861,
+      "image": "results/video/glencoe_station_ollama/frames/000010.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "SUV (moving, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 11,
+      "t_s": 22.0,
+      "ts": "2026-11-30 10:00:22",
+      "change": 24,
+      "caption": "Aerial view of a property with a blue house and a parking lot filled with various vehicles, including cars and trucks.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 26.654,
+      "image": "results/video/glencoe_station_ollama/frames/000011.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "Truck (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 12,
+      "t_s": 26.0,
+      "ts": "2026-11-30 10:00:26",
+      "change": 25,
+      "caption": "Aerial view of a property with a blue house and a parking lot filled with various vehicles, including cars and trucks.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 18.591,
+      "image": "results/video/glencoe_station_ollama/frames/000012.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)",
+        "Truck (parked, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 13,
+      "t_s": 28.0,
+      "ts": "2026-11-30 10:00:28",
+      "change": 29,
+      "caption": "Aerial view of a property with a large blue and gray building surrounded by green lawns, adjacent to a parking lot filled with various vehicles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "gray",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "red",
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.7
+        },
+        {
+          "class": "vehicle",
+          "subtype": "van",
+          "color": "white",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.6
+        }
+      ],
+      "tags": [],
+      "latency_s": 25.247,
+      "image": "results/video/glencoe_station_ollama/frames/000013.jpg",
+      "detections": [
+        "Grey car (parked, driveway, 0.80)",
+        "Red SUV (parked, driveway, 0.70)",
+        "White van (parked, driveway, 0.60)"
+      ]
+    },
+    {
+      "frame_id": 14,
+      "t_s": 30.0,
+      "ts": "2026-11-30 10:00:30",
+      "change": 24,
+      "caption": "Aerial view of a property showing a grassy area with a gazebo, a train passing by on tracks, and several vehicles parked in a lot.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 17.81,
+      "image": "results/video/glencoe_station_ollama/frames/000014.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "SUV (parked, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 15,
+      "t_s": 34.0,
+      "ts": "2026-11-30 10:00:34",
+      "change": 20,
+      "caption": "An aerial view of a property showing a grassy area with a small building, train tracks running parallel to it, and several vehicles parked in a parking lot.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.2
+        }
+      ],
+      "tags": [],
+      "latency_s": 19.434,
+      "image": "results/video/glencoe_station_ollama/frames/000015.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.80)",
+        "Truck (moving, parking lot, 0.20)"
+      ]
+    },
+    {
+      "frame_id": 16,
+      "t_s": 36.0,
+      "ts": "2026-11-30 10:00:36",
+      "change": 26,
+      "caption": "Aerial view of a property with a train on tracks next to it and several vehicles parked in a driveway.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 20.765,
+      "image": "results/video/glencoe_station_ollama/frames/000016.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "Truck (moving, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 17,
+      "t_s": 38.0,
+      "ts": "2026-11-30 10:00:38",
+      "change": 24,
+      "caption": "Aerial view of a property with a train passing by on tracks to the right, and several vehicles parked in a driveway.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 16.633,
+      "image": "results/video/glencoe_station_ollama/frames/000017.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "Car (moving, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 18,
+      "t_s": 40.0,
+      "ts": "2026-11-30 10:00:40",
+      "change": 34,
+      "caption": "An aerial view of a residential area showing a train passing by a house and a parking lot filled with various vehicles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway, parking lot",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway, parking lot",
+          "count": 2,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "parked",
+          "location": "driveway, parking lot",
+          "count": 1,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 18.73,
+      "image": "results/video/glencoe_station_ollama/frames/000018.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "SUV (parked, driveway, 0.80)",
+        "Truck (parked, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 19,
+      "t_s": 42.0,
+      "ts": "2026-11-30 10:00:42",
+      "change": 32,
+      "caption": "An aerial view of a property with a red train car on tracks next to a grassy area, surrounded by a parking lot filled with various vehicles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "suv",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 2,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "null",
+          "action": "parked",
+          "location": "parking lot",
+          "count": 1,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 19.571,
+      "image": "results/video/glencoe_station_ollama/frames/000019.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)",
+        "SUV (parked, parking lot, 0.80)",
+        "Truck (parked, parking lot, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 20,
+      "t_s": 44.0,
+      "ts": "2026-11-30 10:00:44",
+      "change": 31,
+      "caption": "An aerial view of a property showing multiple vehicles parked along a road and a train track running parallel to the property boundary.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "package",
+          "subtype": "truck",
+          "color": "red",
+          "action": "moving",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.922,
+      "image": "results/video/glencoe_station_ollama/frames/000020.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)",
+        "Red truck (moving, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 21,
+      "t_s": 46.0,
+      "ts": "2026-11-30 10:00:46",
+      "change": 31,
+      "caption": "Aerial view of a residential area with green lawns, trees, and a train track running parallel to a road. A red car is parked on the side of the road.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "roadside",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.414,
+      "image": "results/video/glencoe_station_ollama/frames/000021.jpg",
+      "detections": [
+        "Red car (parked, parking lot, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 22,
+      "t_s": 48.0,
+      "ts": "2026-11-30 10:00:48",
+      "change": 28,
+      "caption": "Aerial view of a residential area with green lawns and houses, adjacent to railway tracks.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "null",
+          "action": "parked",
+          "location": "roadside",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.849,
+      "image": "results/video/glencoe_station_ollama/frames/000022.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 23,
+      "t_s": 50.0,
+      "ts": "2026-11-30 10:00:50",
+      "change": 24,
+      "caption": "Aerial view of a residential area with green lawns and houses, a road with vehicles, and a construction site with a red-roofed building.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "gray",
+          "action": "parked",
+          "location": "road",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.521,
+      "image": "results/video/glencoe_station_ollama/frames/000023.jpg",
+      "detections": [
+        "Grey car (parked, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 24,
+      "t_s": 52.0,
+      "ts": "2026-11-30 10:00:52",
+      "change": 26,
+      "caption": "Aerial view of a rural area with houses, fields, and train tracks running through it.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "parked",
+          "location": "roadside",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.919,
+      "image": "results/video/glencoe_station_ollama/frames/000024.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.80)"
+      ]
+    }
+  ]
+}

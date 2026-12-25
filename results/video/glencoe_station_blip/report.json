@@ -1,0 +1,955 @@
+{
+  "video": "data/videos/glencoe_station.webm",
+  "vlm": "blip:Salesforce/blip-image-captioning-base",
+  "duration_s": 53.1,
+  "raw_frames": 1539,
+  "keyframes": 32,
+  "vlm_seconds": 10.3,
+  "alerts": [],
+  "records": [
+    {
+      "frame_id": 1,
+      "t_s": 0.0,
+      "ts": "2026-11-30 10:00:00",
+      "change": 64,
+      "caption": "An aerial view of a small town",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.669
+        ],
+        [
+          "a bus",
+          0.076
+        ],
+        [
+          "a railway platform",
+          0.043
+        ],
+        [
+          "a group of people",
+          0.042
+        ]
+      ],
+      "latency_s": 0.549,
+      "image": "results/video/glencoe_station_blip/frames/000001.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 2,
+      "t_s": 4.0,
+      "ts": "2026-11-30 10:00:04",
+      "change": 20,
+      "caption": "An aerial view of a small town",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.894
+        ],
+        [
+          "a railway platform",
+          0.042
+        ],
+        [
+          "a bus",
+          0.017
+        ],
+        [
+          "a group of people",
+          0.012
+        ]
+      ],
+      "latency_s": 0.293,
+      "image": "results/video/glencoe_station_blip/frames/000002.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 3,
+      "t_s": 6.0,
+      "ts": "2026-11-30 10:00:06",
+      "change": 20,
+      "caption": "An aerial view of a small house in the middle of town",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.348
+        ],
+        [
+          "a train",
+          0.178
+        ],
+        [
+          "a fence",
+          0.137
+        ],
+        [
+          "a group of people",
+          0.111
+        ]
+      ],
+      "latency_s": 0.376,
+      "image": "results/video/glencoe_station_blip/frames/000003.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 4,
+      "t_s": 8.0,
+      "ts": "2026-11-30 10:00:08",
+      "change": 28,
+      "caption": "An aerial view of a small house in the middle of a neighborhood",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.481
+        ],
+        [
+          "a group of people",
+          0.115
+        ],
+        [
+          "a train",
+          0.096
+        ],
+        [
+          "a fence",
+          0.081
+        ]
+      ],
+      "latency_s": 0.337,
+      "image": "results/video/glencoe_station_blip/frames/000004.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 5,
+      "t_s": 10.0,
+      "ts": "2026-11-30 10:00:10",
+      "change": 28,
+      "caption": "An aerial view of a small house in the middle of a town",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.599
+        ],
+        [
+          "a group of people",
+          0.114
+        ],
+        [
+          "a train",
+          0.061
+        ],
+        [
+          "a person walking",
+          0.048
+        ]
+      ],
+      "latency_s": 0.329,
+      "image": "results/video/glencoe_station_blip/frames/000005.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 6,
+      "t_s": 12.0,
+      "ts": "2026-11-30 10:00:12",
+      "change": 27,
+      "caption": "An aerial view of a small house in the middle of a neighborhood",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.316
+        ],
+        [
+          "a bus",
+          0.221
+        ],
+        [
+          "a van",
+          0.16
+        ],
+        [
+          "houses and gardens",
+          0.048
+        ]
+      ],
+      "latency_s": 0.332,
+      "image": "results/video/glencoe_station_blip/frames/000006.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 7,
+      "t_s": 14.0,
+      "ts": "2026-11-30 10:00:14",
+      "change": 27,
+      "caption": "An aerial view of a house in a neighborhood",
+      "objects": [],
+      "tags": [
+        [
+          "a parked car",
+          0.179
+        ],
+        [
+          "houses and gardens",
+          0.155
+        ],
+        [
+          "a pickup truck",
+          0.12
+        ],
+        [
+          "a van",
+          0.116
+        ]
+      ],
+      "latency_s": 0.33,
+      "image": "results/video/glencoe_station_blip/frames/000007.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 8,
+      "t_s": 15.0,
+      "ts": "2026-11-30 10:00:15",
+      "change": 23,
+      "caption": "An aerial view of a house in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.457
+        ],
+        [
+          "a van",
+          0.097
+        ],
+        [
+          "a pickup truck",
+          0.083
+        ],
+        [
+          "a parked car",
+          0.073
+        ]
+      ],
+      "latency_s": 0.319,
+      "image": "results/video/glencoe_station_blip/frames/000008.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 9,
+      "t_s": 18.0,
+      "ts": "2026-11-30 10:00:18",
+      "change": 29,
+      "caption": "An aerial view of a house and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "a pickup truck",
+          0.312
+        ],
+        [
+          "a van",
+          0.164
+        ],
+        [
+          "houses and gardens",
+          0.111
+        ],
+        [
+          "a bus",
+          0.076
+        ]
+      ],
+      "latency_s": 0.326,
+      "image": "results/video/glencoe_station_blip/frames/000009.jpg",
+      "detections": [
+        "Pickup (-, parking lot, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 10,
+      "t_s": 20.0,
+      "ts": "2026-11-30 10:00:20",
+      "change": 28,
+      "caption": "An aerial view of a house with cars parked in front of it",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.444
+        ],
+        [
+          "a bus",
+          0.114
+        ],
+        [
+          "a railway platform",
+          0.078
+        ],
+        [
+          "a pickup truck",
+          0.049
+        ]
+      ],
+      "latency_s": 0.321,
+      "image": "results/video/glencoe_station_blip/frames/000010.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 11,
+      "t_s": 21.0,
+      "ts": "2026-11-30 10:00:21",
+      "change": 20,
+      "caption": "An aerial view of a house with cars parked in front of it",
+      "objects": [],
+      "tags": [
+        [
+          "a parked car",
+          0.264
+        ],
+        [
+          "a parking lot",
+          0.219
+        ],
+        [
+          "a pickup truck",
+          0.142
+        ],
+        [
+          "a van",
+          0.118
+        ]
+      ],
+      "latency_s": 0.354,
+      "image": "results/video/glencoe_station_blip/frames/000011.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)",
+        "Car (parked, parking lot, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 12,
+      "t_s": 22.0,
+      "ts": "2026-11-30 10:00:22",
+      "change": 20,
+      "caption": "An aerial view of a house with cars parked in the driveway",
+      "objects": [],
+      "tags": [
+        [
+          "a parked car",
+          0.355
+        ],
+        [
+          "a parking lot",
+          0.178
+        ],
+        [
+          "a pickup truck",
+          0.12
+        ],
+        [
+          "a van",
+          0.079
+        ]
+      ],
+      "latency_s": 0.319,
+      "image": "results/video/glencoe_station_blip/frames/000012.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)",
+        "Car (parked, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 13,
+      "t_s": 25.0,
+      "ts": "2026-11-30 10:00:25",
+      "change": 27,
+      "caption": "An aerial view of a house with cars parked in the driveway",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.431
+        ],
+        [
+          "a group of people",
+          0.12
+        ],
+        [
+          "a person walking",
+          0.078
+        ],
+        [
+          "a fence",
+          0.057
+        ]
+      ],
+      "latency_s": 0.316,
+      "image": "results/video/glencoe_station_blip/frames/000013.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 14,
+      "t_s": 27.0,
+      "ts": "2026-11-30 10:00:27",
+      "change": 25,
+      "caption": "An aerial view of a house and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.152
+        ],
+        [
+          "a pickup truck",
+          0.129
+        ],
+        [
+          "a person walking",
+          0.098
+        ],
+        [
+          "a group of people",
+          0.095
+        ]
+      ],
+      "latency_s": 0.248,
+      "image": "results/video/glencoe_station_blip/frames/000014.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 15,
+      "t_s": 29.0,
+      "ts": "2026-11-30 10:00:29",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and cars",
+      "objects": [],
+      "tags": [
+        [
+          "a bus",
+          0.194
+        ],
+        [
+          "a parking lot",
+          0.122
+        ],
+        [
+          "a person walking",
+          0.117
+        ],
+        [
+          "a train",
+          0.113
+        ]
+      ],
+      "latency_s": 0.292,
+      "image": "results/video/glencoe_station_blip/frames/000015.jpg",
+      "detections": [
+        "Car (-, parking lot, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 16,
+      "t_s": 31.0,
+      "ts": "2026-11-30 10:00:31",
+      "change": 21,
+      "caption": "An aerial view of a small town with houses and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "a person walking",
+          0.157
+        ],
+        [
+          "a parking lot",
+          0.146
+        ],
+        [
+          "a bus",
+          0.097
+        ],
+        [
+          "houses and gardens",
+          0.088
+        ]
+      ],
+      "latency_s": 0.319,
+      "image": "results/video/glencoe_station_blip/frames/000016.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 17,
+      "t_s": 35.0,
+      "ts": "2026-11-30 10:00:35",
+      "change": 27,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.44
+        ],
+        [
+          "a bus",
+          0.178
+        ],
+        [
+          "a bicycle",
+          0.062
+        ],
+        [
+          "a parking lot",
+          0.049
+        ]
+      ],
+      "latency_s": 0.349,
+      "image": "results/video/glencoe_station_blip/frames/000017.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 18,
+      "t_s": 37.0,
+      "ts": "2026-11-30 10:00:37",
+      "change": 22,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.26
+        ],
+        [
+          "a bus",
+          0.22
+        ],
+        [
+          "a bicycle",
+          0.136
+        ],
+        [
+          "a pickup truck",
+          0.091
+        ]
+      ],
+      "latency_s": 0.287,
+      "image": "results/video/glencoe_station_blip/frames/000018.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 19,
+      "t_s": 39.0,
+      "ts": "2026-11-30 10:00:39",
+      "change": 34,
+      "caption": "An aerial view of a small town with cars parked on the street",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.647
+        ],
+        [
+          "a railway platform",
+          0.071
+        ],
+        [
+          "a fence",
+          0.07
+        ],
+        [
+          "a bus",
+          0.043
+        ]
+      ],
+      "latency_s": 0.34,
+      "image": "results/video/glencoe_station_blip/frames/000019.jpg",
+      "detections": [
+        "Car (parked, parking lot, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 20,
+      "t_s": 40.0,
+      "ts": "2026-11-30 10:00:40",
+      "change": 25,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a parking lot",
+          0.213
+        ],
+        [
+          "a parked car",
+          0.154
+        ],
+        [
+          "houses and gardens",
+          0.123
+        ],
+        [
+          "a pickup truck",
+          0.12
+        ]
+      ],
+      "latency_s": 0.306,
+      "image": "results/video/glencoe_station_blip/frames/000020.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 21,
+      "t_s": 41.0,
+      "ts": "2026-11-30 10:00:41",
+      "change": 23,
+      "caption": "An aerial view of a small town",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.386
+        ],
+        [
+          "a railway platform",
+          0.122
+        ],
+        [
+          "a parking lot",
+          0.115
+        ],
+        [
+          "a parked car",
+          0.112
+        ]
+      ],
+      "latency_s": 0.291,
+      "image": "results/video/glencoe_station_blip/frames/000021.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 22,
+      "t_s": 42.0,
+      "ts": "2026-11-30 10:00:42",
+      "change": 23,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.557
+        ],
+        [
+          "a railway platform",
+          0.184
+        ],
+        [
+          "a fence",
+          0.068
+        ],
+        [
+          "a group of people",
+          0.025
+        ]
+      ],
+      "latency_s": 0.306,
+      "image": "results/video/glencoe_station_blip/frames/000022.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 23,
+      "t_s": 43.0,
+      "ts": "2026-11-30 10:00:43",
+      "change": 30,
+      "caption": "An aerial view of a small town",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.602
+        ],
+        [
+          "a railway platform",
+          0.111
+        ],
+        [
+          "a bicycle",
+          0.05
+        ],
+        [
+          "a fence",
+          0.049
+        ]
+      ],
+      "latency_s": 0.307,
+      "image": "results/video/glencoe_station_blip/frames/000023.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 24,
+      "t_s": 44.0,
+      "ts": "2026-11-30 10:00:44",
+      "change": 27,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.817
+        ],
+        [
+          "a railway platform",
+          0.046
+        ],
+        [
+          "a pickup truck",
+          0.045
+        ],
+        [
+          "a fence",
+          0.026
+        ]
+      ],
+      "latency_s": 0.292,
+      "image": "results/video/glencoe_station_blip/frames/000024.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 25,
+      "t_s": 45.0,
+      "ts": "2026-11-30 10:00:45",
+      "change": 31,
+      "caption": "An aerial view of a train track in a rural area",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.684
+        ],
+        [
+          "a fence",
+          0.064
+        ],
+        [
+          "a bicycle",
+          0.05
+        ],
+        [
+          "a railway platform",
+          0.046
+        ]
+      ],
+      "latency_s": 0.286,
+      "image": "results/video/glencoe_station_blip/frames/000025.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 26,
+      "t_s": 46.0,
+      "ts": "2026-11-30 10:00:46",
+      "change": 26,
+      "caption": "An aerial view of a train track in the countryside",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.815
+        ],
+        [
+          "a fence",
+          0.119
+        ],
+        [
+          "a railway platform",
+          0.051
+        ],
+        [
+          "a pickup truck",
+          0.005
+        ]
+      ],
+      "latency_s": 0.316,
+      "image": "results/video/glencoe_station_blip/frames/000026.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 27,
+      "t_s": 47.0,
+      "ts": "2026-11-30 10:00:47",
+      "change": 28,
+      "caption": "An aerial view of a train track in a small town",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.763
+        ],
+        [
+          "a fence",
+          0.118
+        ],
+        [
+          "a railway platform",
+          0.078
+        ],
+        [
+          "a pickup truck",
+          0.01
+        ]
+      ],
+      "latency_s": 0.334,
+      "image": "results/video/glencoe_station_blip/frames/000027.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 28,
+      "t_s": 48.0,
+      "ts": "2026-11-30 10:00:48",
+      "change": 26,
+      "caption": "An aerial view of a small town with houses and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.607
+        ],
+        [
+          "a fence",
+          0.13
+        ],
+        [
+          "a railway platform",
+          0.106
+        ],
+        [
+          "a pickup truck",
+          0.054
+        ]
+      ],
+      "latency_s": 0.335,
+      "image": "results/video/glencoe_station_blip/frames/000028.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 29,
+      "t_s": 49.0,
+      "ts": "2026-11-30 10:00:49",
+      "change": 25,
+      "caption": "An aerial view of a small town with houses and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.783
+        ],
+        [
+          "a railway platform",
+          0.095
+        ],
+        [
+          "a fence",
+          0.041
+        ],
+        [
+          "a bus",
+          0.017
+        ]
+      ],
+      "latency_s": 0.308,
+      "image": "results/video/glencoe_station_blip/frames/000029.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 30,
+      "t_s": 50.0,
+      "ts": "2026-11-30 10:00:50",
+      "change": 25,
+      "caption": "An aerial view of a small town with houses and train tracks",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.721
+        ],
+        [
+          "a railway platform",
+          0.203
+        ],
+        [
+          "a fence",
+          0.013
+        ],
+        [
+          "a bus",
+          0.011
+        ]
+      ],
+      "latency_s": 0.315,
+      "image": "results/video/glencoe_station_blip/frames/000030.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 31,
+      "t_s": 51.0,
+      "ts": "2026-11-30 10:00:51",
+      "change": 22,
+      "caption": "An aerial view of a small town with a train track",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.367
+        ],
+        [
+          "a railway platform",
+          0.168
+        ],
+        [
+          "a fence",
+          0.135
+        ],
+        [
+          "a pickup truck",
+          0.072
+        ]
+      ],
+      "latency_s": 0.308,
+      "image": "results/video/glencoe_station_blip/frames/000031.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 32,
+      "t_s": 53.0,
+      "ts": "2026-11-30 10:00:53",
+      "change": 28,
+      "caption": "An aerial view of a small town in the country",
+      "objects": [],
+      "tags": [
+        [
+          "a train",
+          0.464
+        ],
+        [
+          "a railway platform",
+          0.207
+        ],
+        [
+          "a fence",
+          0.082
+        ],
+        [
+          "a bus",
+          0.037
+        ]
+      ],
+      "latency_s": 0.295,
+      "image": "results/video/glencoe_station_blip/frames/000032.jpg",
+      "detections": []
+    }
+  ]
+}

@@ -1,0 +1,3621 @@
+{
+  "video": "data/videos/oak_park_residential.webm",
+  "vlm": "blip:Salesforce/blip-image-captioning-base",
+  "duration_s": 141.3,
+  "raw_frames": 4234,
+  "keyframes": 124,
+  "vlm_seconds": 34.4,
+  "alerts": [],
+  "records": [
+    {
+      "frame_id": 33,
+      "t_s": 0.0,
+      "ts": "2026-11-30 10:05:00",
+      "change": 64,
+      "caption": "An aerial view of a neighborhood in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.539
+        ],
+        [
+          "a group of people",
+          0.154
+        ],
+        [
+          "trees and grass",
+          0.082
+        ],
+        [
+          "a person walking",
+          0.073
+        ]
+      ],
+      "latency_s": 0.413,
+      "image": "results/video/oak_park_residential_blip/frames/000033.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 34,
+      "t_s": 4.0,
+      "ts": "2026-11-30 10:05:04.004000",
+      "change": 34,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.763
+        ],
+        [
+          "a person walking",
+          0.049
+        ],
+        [
+          "a group of people",
+          0.045
+        ],
+        [
+          "trees and grass",
+          0.039
+        ]
+      ],
+      "latency_s": 0.266,
+      "image": "results/video/oak_park_residential_blip/frames/000034.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 35,
+      "t_s": 6.01,
+      "ts": "2026-11-30 10:05:06.006000",
+      "change": 41,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.345
+        ],
+        [
+          "a parked car",
+          0.307
+        ],
+        [
+          "a group of people",
+          0.104
+        ],
+        [
+          "a van",
+          0.059
+        ]
+      ],
+      "latency_s": 0.265,
+      "image": "results/video/oak_park_residential_blip/frames/000035.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 36,
+      "t_s": 8.01,
+      "ts": "2026-11-30 10:05:08.008000",
+      "change": 35,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.75
+        ],
+        [
+          "a group of people",
+          0.084
+        ],
+        [
+          "a person walking",
+          0.049
+        ],
+        [
+          "a parked car",
+          0.025
+        ]
+      ],
+      "latency_s": 0.309,
+      "image": "results/video/oak_park_residential_blip/frames/000036.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 37,
+      "t_s": 10.01,
+      "ts": "2026-11-30 10:05:10.010000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.439
+        ],
+        [
+          "a person walking",
+          0.149
+        ],
+        [
+          "a group of people",
+          0.145
+        ],
+        [
+          "a parked car",
+          0.074
+        ]
+      ],
+      "latency_s": 0.286,
+      "image": "results/video/oak_park_residential_blip/frames/000037.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 38,
+      "t_s": 11.01,
+      "ts": "2026-11-30 10:05:11.011000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.312
+        ],
+        [
+          "a person walking",
+          0.242
+        ],
+        [
+          "a group of people",
+          0.23
+        ],
+        [
+          "a bicycle",
+          0.074
+        ]
+      ],
+      "latency_s": 0.295,
+      "image": "results/video/oak_park_residential_blip/frames/000038.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 39,
+      "t_s": 13.01,
+      "ts": "2026-11-30 10:05:13.013000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "a person walking",
+          0.246
+        ],
+        [
+          "houses and gardens",
+          0.177
+        ],
+        [
+          "a group of people",
+          0.154
+        ],
+        [
+          "a bicycle",
+          0.094
+        ]
+      ],
+      "latency_s": 0.266,
+      "image": "results/video/oak_park_residential_blip/frames/000039.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 40,
+      "t_s": 15.02,
+      "ts": "2026-11-30 10:05:15.015000",
+      "change": 23,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.214
+        ],
+        [
+          "a person walking",
+          0.149
+        ],
+        [
+          "a parked car",
+          0.13
+        ],
+        [
+          "a bicycle",
+          0.126
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000040.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 41,
+      "t_s": 17.02,
+      "ts": "2026-11-30 10:05:17.017000",
+      "change": 26,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "a person walking",
+          0.363
+        ],
+        [
+          "a bicycle",
+          0.182
+        ],
+        [
+          "houses and gardens",
+          0.149
+        ],
+        [
+          "a parked car",
+          0.055
+        ]
+      ],
+      "latency_s": 0.245,
+      "image": "results/video/oak_park_residential_blip/frames/000041.jpg",
+      "detections": [
+        "Person (walking, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 42,
+      "t_s": 19.02,
+      "ts": "2026-11-30 10:05:19.019000",
+      "change": 24,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.602
+        ],
+        [
+          "a person walking",
+          0.1
+        ],
+        [
+          "a parked car",
+          0.085
+        ],
+        [
+          "a bicycle",
+          0.075
+        ]
+      ],
+      "latency_s": 0.248,
+      "image": "results/video/oak_park_residential_blip/frames/000042.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 43,
+      "t_s": 20.02,
+      "ts": "2026-11-30 10:05:20.020000",
+      "change": 23,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.604
+        ],
+        [
+          "a person walking",
+          0.149
+        ],
+        [
+          "a bicycle",
+          0.057
+        ],
+        [
+          "a group of people",
+          0.051
+        ]
+      ],
+      "latency_s": 0.284,
+      "image": "results/video/oak_park_residential_blip/frames/000043.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 44,
+      "t_s": 21.02,
+      "ts": "2026-11-30 10:05:21.021000",
+      "change": 22,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.446
+        ],
+        [
+          "a parked car",
+          0.108
+        ],
+        [
+          "a person walking",
+          0.101
+        ],
+        [
+          "a bicycle",
+          0.073
+        ]
+      ],
+      "latency_s": 0.274,
+      "image": "results/video/oak_park_residential_blip/frames/000044.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 45,
+      "t_s": 23.02,
+      "ts": "2026-11-30 10:05:23.023000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.882
+        ],
+        [
+          "a person walking",
+          0.048
+        ],
+        [
+          "a group of people",
+          0.017
+        ],
+        [
+          "trees and grass",
+          0.012
+        ]
+      ],
+      "latency_s": 0.264,
+      "image": "results/video/oak_park_residential_blip/frames/000045.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 46,
+      "t_s": 24.02,
+      "ts": "2026-11-30 10:05:24.024000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.894
+        ],
+        [
+          "a person walking",
+          0.032
+        ],
+        [
+          "a group of people",
+          0.017
+        ],
+        [
+          "a bicycle",
+          0.011
+        ]
+      ],
+      "latency_s": 0.287,
+      "image": "results/video/oak_park_residential_blip/frames/000046.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 47,
+      "t_s": 25.03,
+      "ts": "2026-11-30 10:05:25.025000",
+      "change": 27,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.895
+        ],
+        [
+          "a group of people",
+          0.032
+        ],
+        [
+          "a person walking",
+          0.02
+        ],
+        [
+          "a fence",
+          0.01
+        ]
+      ],
+      "latency_s": 0.274,
+      "image": "results/video/oak_park_residential_blip/frames/000047.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 48,
+      "t_s": 26.03,
+      "ts": "2026-11-30 10:05:26.026000",
+      "change": 26,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.868
+        ],
+        [
+          "a fence",
+          0.023
+        ],
+        [
+          "a group of people",
+          0.021
+        ],
+        [
+          "a person walking",
+          0.019
+        ]
+      ],
+      "latency_s": 0.276,
+      "image": "results/video/oak_park_residential_blip/frames/000048.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 49,
+      "t_s": 27.03,
+      "ts": "2026-11-30 10:05:27.027000",
+      "change": 22,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.863
+        ],
+        [
+          "a group of people",
+          0.028
+        ],
+        [
+          "a person walking",
+          0.023
+        ],
+        [
+          "a bicycle",
+          0.013
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000049.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 50,
+      "t_s": 28.03,
+      "ts": "2026-11-30 10:05:28.028000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.934
+        ],
+        [
+          "a person walking",
+          0.012
+        ],
+        [
+          "trees and grass",
+          0.008
+        ],
+        [
+          "a bicycle",
+          0.008
+        ]
+      ],
+      "latency_s": 0.295,
+      "image": "results/video/oak_park_residential_blip/frames/000050.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 51,
+      "t_s": 29.03,
+      "ts": "2026-11-30 10:05:29.029000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.741
+        ],
+        [
+          "a person walking",
+          0.081
+        ],
+        [
+          "a bicycle",
+          0.05
+        ],
+        [
+          "a parked car",
+          0.021
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000051.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 52,
+      "t_s": 30.03,
+      "ts": "2026-11-30 10:05:30.030000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.772
+        ],
+        [
+          "a person walking",
+          0.078
+        ],
+        [
+          "a group of people",
+          0.036
+        ],
+        [
+          "a bicycle",
+          0.026
+        ]
+      ],
+      "latency_s": 0.276,
+      "image": "results/video/oak_park_residential_blip/frames/000052.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 53,
+      "t_s": 32.03,
+      "ts": "2026-11-30 10:05:32.032000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.819
+        ],
+        [
+          "a bicycle",
+          0.03
+        ],
+        [
+          "a train",
+          0.024
+        ],
+        [
+          "a person walking",
+          0.021
+        ]
+      ],
+      "latency_s": 0.344,
+      "image": "results/video/oak_park_residential_blip/frames/000053.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 54,
+      "t_s": 34.03,
+      "ts": "2026-11-30 10:05:34.034000",
+      "change": 27,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.525
+        ],
+        [
+          "a person walking",
+          0.117
+        ],
+        [
+          "trees and grass",
+          0.112
+        ],
+        [
+          "a group of people",
+          0.06
+        ]
+      ],
+      "latency_s": 0.328,
+      "image": "results/video/oak_park_residential_blip/frames/000054.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 55,
+      "t_s": 36.04,
+      "ts": "2026-11-30 10:05:36.036000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.835
+        ],
+        [
+          "trees and grass",
+          0.089
+        ],
+        [
+          "a person walking",
+          0.021
+        ],
+        [
+          "a group of people",
+          0.011
+        ]
+      ],
+      "latency_s": 0.336,
+      "image": "results/video/oak_park_residential_blip/frames/000055.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 56,
+      "t_s": 37.04,
+      "ts": "2026-11-30 10:05:37.037000",
+      "change": 24,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.848
+        ],
+        [
+          "a group of people",
+          0.054
+        ],
+        [
+          "a person walking",
+          0.032
+        ],
+        [
+          "trees and grass",
+          0.021
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000056.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 57,
+      "t_s": 38.04,
+      "ts": "2026-11-30 10:05:38.038000",
+      "change": 20,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.889
+        ],
+        [
+          "a group of people",
+          0.029
+        ],
+        [
+          "trees and grass",
+          0.022
+        ],
+        [
+          "a person walking",
+          0.021
+        ]
+      ],
+      "latency_s": 0.346,
+      "image": "results/video/oak_park_residential_blip/frames/000057.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 58,
+      "t_s": 39.04,
+      "ts": "2026-11-30 10:05:39.039000",
+      "change": 27,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.869
+        ],
+        [
+          "a person walking",
+          0.043
+        ],
+        [
+          "a group of people",
+          0.029
+        ],
+        [
+          "a bicycle",
+          0.017
+        ]
+      ],
+      "latency_s": 0.275,
+      "image": "results/video/oak_park_residential_blip/frames/000058.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 59,
+      "t_s": 40.04,
+      "ts": "2026-11-30 10:05:40.040000",
+      "change": 23,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.679
+        ],
+        [
+          "a person walking",
+          0.106
+        ],
+        [
+          "a group of people",
+          0.073
+        ],
+        [
+          "a bicycle",
+          0.037
+        ]
+      ],
+      "latency_s": 0.276,
+      "image": "results/video/oak_park_residential_blip/frames/000059.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 60,
+      "t_s": 41.04,
+      "ts": "2026-11-30 10:05:41.041000",
+      "change": 28,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.868
+        ],
+        [
+          "a person walking",
+          0.055
+        ],
+        [
+          "a group of people",
+          0.018
+        ],
+        [
+          "trees and grass",
+          0.012
+        ]
+      ],
+      "latency_s": 0.278,
+      "image": "results/video/oak_park_residential_blip/frames/000060.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 61,
+      "t_s": 42.04,
+      "ts": "2026-11-30 10:05:42.042000",
+      "change": 27,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.688
+        ],
+        [
+          "a person walking",
+          0.118
+        ],
+        [
+          "a group of people",
+          0.08
+        ],
+        [
+          "a bicycle",
+          0.035
+        ]
+      ],
+      "latency_s": 0.279,
+      "image": "results/video/oak_park_residential_blip/frames/000061.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 62,
+      "t_s": 43.04,
+      "ts": "2026-11-30 10:05:43.043000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.803
+        ],
+        [
+          "a person walking",
+          0.082
+        ],
+        [
+          "a group of people",
+          0.028
+        ],
+        [
+          "trees and grass",
+          0.028
+        ]
+      ],
+      "latency_s": 0.271,
+      "image": "results/video/oak_park_residential_blip/frames/000062.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 63,
+      "t_s": 44.04,
+      "ts": "2026-11-30 10:05:44.044000",
+      "change": 24,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.381
+        ],
+        [
+          "a person walking",
+          0.234
+        ],
+        [
+          "a bicycle",
+          0.069
+        ],
+        [
+          "trees and grass",
+          0.069
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000063.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 64,
+      "t_s": 45.05,
+      "ts": "2026-11-30 10:05:45.045000",
+      "change": 24,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.555
+        ],
+        [
+          "a person walking",
+          0.107
+        ],
+        [
+          "trees and grass",
+          0.085
+        ],
+        [
+          "a parked car",
+          0.046
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000064.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 65,
+      "t_s": 46.05,
+      "ts": "2026-11-30 10:05:46.046000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.875
+        ],
+        [
+          "a person walking",
+          0.035
+        ],
+        [
+          "trees and grass",
+          0.023
+        ],
+        [
+          "a van",
+          0.013
+        ]
+      ],
+      "latency_s": 0.329,
+      "image": "results/video/oak_park_residential_blip/frames/000065.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 66,
+      "t_s": 47.05,
+      "ts": "2026-11-30 10:05:47.047000",
+      "change": 36,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.872
+        ],
+        [
+          "trees and grass",
+          0.045
+        ],
+        [
+          "a person walking",
+          0.027
+        ],
+        [
+          "a group of people",
+          0.015
+        ]
+      ],
+      "latency_s": 0.265,
+      "image": "results/video/oak_park_residential_blip/frames/000066.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 67,
+      "t_s": 48.05,
+      "ts": "2026-11-30 10:05:48.048000",
+      "change": 34,
+      "caption": "An aerial view of a neighborhood with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.922
+        ],
+        [
+          "a person walking",
+          0.017
+        ],
+        [
+          "trees and grass",
+          0.017
+        ],
+        [
+          "a group of people",
+          0.011
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000067.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 68,
+      "t_s": 49.05,
+      "ts": "2026-11-30 10:05:49.049000",
+      "change": 32,
+      "caption": "An aerial view of a neighborhood with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.716
+        ],
+        [
+          "a group of people",
+          0.055
+        ],
+        [
+          "trees and grass",
+          0.054
+        ],
+        [
+          "a person walking",
+          0.041
+        ]
+      ],
+      "latency_s": 0.275,
+      "image": "results/video/oak_park_residential_blip/frames/000068.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 69,
+      "t_s": 50.05,
+      "ts": "2026-11-30 10:05:50.050000",
+      "change": 26,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.596
+        ],
+        [
+          "trees and grass",
+          0.146
+        ],
+        [
+          "a group of people",
+          0.046
+        ],
+        [
+          "a person walking",
+          0.038
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000069.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 70,
+      "t_s": 51.05,
+      "ts": "2026-11-30 10:05:51.051000",
+      "change": 39,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.427
+        ],
+        [
+          "trees and grass",
+          0.13
+        ],
+        [
+          "a bicycle",
+          0.084
+        ],
+        [
+          "a van",
+          0.058
+        ]
+      ],
+      "latency_s": 0.276,
+      "image": "results/video/oak_park_residential_blip/frames/000070.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 71,
+      "t_s": 52.05,
+      "ts": "2026-11-30 10:05:52.052000",
+      "change": 38,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.295
+        ],
+        [
+          "a parked car",
+          0.273
+        ],
+        [
+          "a pickup truck",
+          0.074
+        ],
+        [
+          "a parking lot",
+          0.064
+        ]
+      ],
+      "latency_s": 0.26,
+      "image": "results/video/oak_park_residential_blip/frames/000071.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 72,
+      "t_s": 53.05,
+      "ts": "2026-11-30 10:05:53.053000",
+      "change": 35,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.702
+        ],
+        [
+          "a person walking",
+          0.068
+        ],
+        [
+          "a bicycle",
+          0.048
+        ],
+        [
+          "trees and grass",
+          0.041
+        ]
+      ],
+      "latency_s": 0.278,
+      "image": "results/video/oak_park_residential_blip/frames/000072.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 73,
+      "t_s": 54.05,
+      "ts": "2026-11-30 10:05:54.054000",
+      "change": 40,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.35
+        ],
+        [
+          "a person walking",
+          0.155
+        ],
+        [
+          "a bicycle",
+          0.137
+        ],
+        [
+          "a parked car",
+          0.101
+        ]
+      ],
+      "latency_s": 0.251,
+      "image": "results/video/oak_park_residential_blip/frames/000073.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 74,
+      "t_s": 55.05,
+      "ts": "2026-11-30 10:05:55.055000",
+      "change": 36,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.555
+        ],
+        [
+          "a bicycle",
+          0.096
+        ],
+        [
+          "trees and grass",
+          0.074
+        ],
+        [
+          "a person walking",
+          0.072
+        ]
+      ],
+      "latency_s": 0.364,
+      "image": "results/video/oak_park_residential_blip/frames/000074.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 75,
+      "t_s": 56.06,
+      "ts": "2026-11-30 10:05:56.056000",
+      "change": 37,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.426
+        ],
+        [
+          "a person walking",
+          0.168
+        ],
+        [
+          "a bicycle",
+          0.108
+        ],
+        [
+          "a group of people",
+          0.085
+        ]
+      ],
+      "latency_s": 0.257,
+      "image": "results/video/oak_park_residential_blip/frames/000075.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 76,
+      "t_s": 57.06,
+      "ts": "2026-11-30 10:05:57.057000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.545
+        ],
+        [
+          "a bicycle",
+          0.106
+        ],
+        [
+          "trees and grass",
+          0.081
+        ],
+        [
+          "a person walking",
+          0.078
+        ]
+      ],
+      "latency_s": 0.254,
+      "image": "results/video/oak_park_residential_blip/frames/000076.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 77,
+      "t_s": 58.06,
+      "ts": "2026-11-30 10:05:58.058000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.748
+        ],
+        [
+          "a person walking",
+          0.087
+        ],
+        [
+          "a bicycle",
+          0.058
+        ],
+        [
+          "trees and grass",
+          0.023
+        ]
+      ],
+      "latency_s": 0.253,
+      "image": "results/video/oak_park_residential_blip/frames/000077.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 78,
+      "t_s": 59.06,
+      "ts": "2026-11-30 10:05:59.059000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.791
+        ],
+        [
+          "a person walking",
+          0.07
+        ],
+        [
+          "a bicycle",
+          0.034
+        ],
+        [
+          "trees and grass",
+          0.028
+        ]
+      ],
+      "latency_s": 0.279,
+      "image": "results/video/oak_park_residential_blip/frames/000078.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 79,
+      "t_s": 60.06,
+      "ts": "2026-11-30 10:06:00.060000",
+      "change": 23,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.817
+        ],
+        [
+          "a person walking",
+          0.054
+        ],
+        [
+          "a bicycle",
+          0.022
+        ],
+        [
+          "a dog",
+          0.02
+        ]
+      ],
+      "latency_s": 0.251,
+      "image": "results/video/oak_park_residential_blip/frames/000079.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 80,
+      "t_s": 61.06,
+      "ts": "2026-11-30 10:06:01.061000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.926
+        ],
+        [
+          "a person walking",
+          0.021
+        ],
+        [
+          "trees and grass",
+          0.011
+        ],
+        [
+          "a dog",
+          0.01
+        ]
+      ],
+      "latency_s": 0.287,
+      "image": "results/video/oak_park_residential_blip/frames/000080.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 81,
+      "t_s": 63.06,
+      "ts": "2026-11-30 10:06:03.063000",
+      "change": 31,
+      "caption": "An aerial view of a house surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.625
+        ],
+        [
+          "a person walking",
+          0.134
+        ],
+        [
+          "a bicycle",
+          0.06
+        ],
+        [
+          "a parked car",
+          0.038
+        ]
+      ],
+      "latency_s": 0.266,
+      "image": "results/video/oak_park_residential_blip/frames/000081.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 82,
+      "t_s": 64.06,
+      "ts": "2026-11-30 10:06:04.064000",
+      "change": 28,
+      "caption": "An aerial view of a house in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.486
+        ],
+        [
+          "a person walking",
+          0.257
+        ],
+        [
+          "a bicycle",
+          0.071
+        ],
+        [
+          "trees and grass",
+          0.051
+        ]
+      ],
+      "latency_s": 0.318,
+      "image": "results/video/oak_park_residential_blip/frames/000082.jpg",
+      "detections": [
+        "Person (walking, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 83,
+      "t_s": 65.06,
+      "ts": "2026-11-30 10:06:05.065000",
+      "change": 26,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.52
+        ],
+        [
+          "a person walking",
+          0.172
+        ],
+        [
+          "trees and grass",
+          0.07
+        ],
+        [
+          "a bicycle",
+          0.06
+        ]
+      ],
+      "latency_s": 0.298,
+      "image": "results/video/oak_park_residential_blip/frames/000083.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 84,
+      "t_s": 66.07,
+      "ts": "2026-11-30 10:06:06.066000",
+      "change": 26,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.457
+        ],
+        [
+          "trees and grass",
+          0.216
+        ],
+        [
+          "a person walking",
+          0.131
+        ],
+        [
+          "a group of people",
+          0.039
+        ]
+      ],
+      "latency_s": 0.251,
+      "image": "results/video/oak_park_residential_blip/frames/000084.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 85,
+      "t_s": 67.07,
+      "ts": "2026-11-30 10:06:07.067000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.308
+        ],
+        [
+          "trees and grass",
+          0.205
+        ],
+        [
+          "a person walking",
+          0.135
+        ],
+        [
+          "a parked car",
+          0.072
+        ]
+      ],
+      "latency_s": 0.32,
+      "image": "results/video/oak_park_residential_blip/frames/000085.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 86,
+      "t_s": 69.07,
+      "ts": "2026-11-30 10:06:09.069000",
+      "change": 35,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.6
+        ],
+        [
+          "a fence",
+          0.069
+        ],
+        [
+          "a group of people",
+          0.061
+        ],
+        [
+          "a person walking",
+          0.054
+        ]
+      ],
+      "latency_s": 0.245,
+      "image": "results/video/oak_park_residential_blip/frames/000086.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 87,
+      "t_s": 70.07,
+      "ts": "2026-11-30 10:06:10.070000",
+      "change": 30,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.549
+        ],
+        [
+          "a fence",
+          0.101
+        ],
+        [
+          "a parked car",
+          0.062
+        ],
+        [
+          "a group of people",
+          0.058
+        ]
+      ],
+      "latency_s": 0.24,
+      "image": "results/video/oak_park_residential_blip/frames/000087.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 88,
+      "t_s": 71.07,
+      "ts": "2026-11-30 10:06:11.071000",
+      "change": 32,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.769
+        ],
+        [
+          "a parked car",
+          0.044
+        ],
+        [
+          "a fence",
+          0.037
+        ],
+        [
+          "a group of people",
+          0.034
+        ]
+      ],
+      "latency_s": 0.274,
+      "image": "results/video/oak_park_residential_blip/frames/000088.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 89,
+      "t_s": 72.07,
+      "ts": "2026-11-30 10:06:12.072000",
+      "change": 21,
+      "caption": "An aerial view of a neighborhood with many houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.694
+        ],
+        [
+          "a parked car",
+          0.129
+        ],
+        [
+          "a parking lot",
+          0.037
+        ],
+        [
+          "a group of people",
+          0.029
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000089.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 90,
+      "t_s": 73.07,
+      "ts": "2026-11-30 10:06:13.073000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.816
+        ],
+        [
+          "trees and grass",
+          0.049
+        ],
+        [
+          "a person walking",
+          0.03
+        ],
+        [
+          "a parked car",
+          0.024
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000090.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 91,
+      "t_s": 75.08,
+      "ts": "2026-11-30 10:06:15.075000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.661
+        ],
+        [
+          "a person walking",
+          0.067
+        ],
+        [
+          "a group of people",
+          0.065
+        ],
+        [
+          "a parked car",
+          0.041
+        ]
+      ],
+      "latency_s": 0.244,
+      "image": "results/video/oak_park_residential_blip/frames/000091.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 92,
+      "t_s": 76.08,
+      "ts": "2026-11-30 10:06:16.076000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.664
+        ],
+        [
+          "a person walking",
+          0.07
+        ],
+        [
+          "a group of people",
+          0.058
+        ],
+        [
+          "a parked car",
+          0.054
+        ]
+      ],
+      "latency_s": 0.248,
+      "image": "results/video/oak_park_residential_blip/frames/000092.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 93,
+      "t_s": 77.08,
+      "ts": "2026-11-30 10:06:17.077000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.766
+        ],
+        [
+          "a person walking",
+          0.059
+        ],
+        [
+          "a parked car",
+          0.03
+        ],
+        [
+          "a bicycle",
+          0.027
+        ]
+      ],
+      "latency_s": 0.251,
+      "image": "results/video/oak_park_residential_blip/frames/000093.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 94,
+      "t_s": 78.08,
+      "ts": "2026-11-30 10:06:18.078000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.391
+        ],
+        [
+          "a person walking",
+          0.156
+        ],
+        [
+          "a bicycle",
+          0.138
+        ],
+        [
+          "a parked car",
+          0.126
+        ]
+      ],
+      "latency_s": 0.251,
+      "image": "results/video/oak_park_residential_blip/frames/000094.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 95,
+      "t_s": 79.08,
+      "ts": "2026-11-30 10:06:19.079000",
+      "change": 29,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.874
+        ],
+        [
+          "a person walking",
+          0.039
+        ],
+        [
+          "trees and grass",
+          0.017
+        ],
+        [
+          "a bicycle",
+          0.014
+        ]
+      ],
+      "latency_s": 0.252,
+      "image": "results/video/oak_park_residential_blip/frames/000095.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 96,
+      "t_s": 80.08,
+      "ts": "2026-11-30 10:06:20.080000",
+      "change": 32,
+      "caption": "An aerial view of a neighborhood with lots of trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.669
+        ],
+        [
+          "trees and grass",
+          0.181
+        ],
+        [
+          "a person walking",
+          0.034
+        ],
+        [
+          "a dog",
+          0.02
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000096.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 97,
+      "t_s": 81.08,
+      "ts": "2026-11-30 10:06:21.081000",
+      "change": 37,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.411
+        ],
+        [
+          "a bicycle",
+          0.187
+        ],
+        [
+          "trees and grass",
+          0.125
+        ],
+        [
+          "a person walking",
+          0.1
+        ]
+      ],
+      "latency_s": 0.245,
+      "image": "results/video/oak_park_residential_blip/frames/000097.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 98,
+      "t_s": 82.08,
+      "ts": "2026-11-30 10:06:22.082000",
+      "change": 26,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.597
+        ],
+        [
+          "trees and grass",
+          0.127
+        ],
+        [
+          "a bicycle",
+          0.064
+        ],
+        [
+          "a person walking",
+          0.045
+        ]
+      ],
+      "latency_s": 0.245,
+      "image": "results/video/oak_park_residential_blip/frames/000098.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 99,
+      "t_s": 83.08,
+      "ts": "2026-11-30 10:06:23.083000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood with many houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.576
+        ],
+        [
+          "a bicycle",
+          0.083
+        ],
+        [
+          "a person walking",
+          0.082
+        ],
+        [
+          "trees and grass",
+          0.06
+        ]
+      ],
+      "latency_s": 0.279,
+      "image": "results/video/oak_park_residential_blip/frames/000099.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 100,
+      "t_s": 84.08,
+      "ts": "2026-11-30 10:06:24.084000",
+      "change": 36,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.469
+        ],
+        [
+          "a bicycle",
+          0.092
+        ],
+        [
+          "trees and grass",
+          0.087
+        ],
+        [
+          "a parked car",
+          0.086
+        ]
+      ],
+      "latency_s": 0.243,
+      "image": "results/video/oak_park_residential_blip/frames/000100.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 101,
+      "t_s": 85.09,
+      "ts": "2026-11-30 10:06:25.085000",
+      "change": 27,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "a parked car",
+          0.239
+        ],
+        [
+          "houses and gardens",
+          0.2
+        ],
+        [
+          "a bicycle",
+          0.131
+        ],
+        [
+          "a van",
+          0.082
+        ]
+      ],
+      "latency_s": 0.264,
+      "image": "results/video/oak_park_residential_blip/frames/000101.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 102,
+      "t_s": 86.09,
+      "ts": "2026-11-30 10:06:26.086000",
+      "change": 36,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "a van",
+          0.255
+        ],
+        [
+          "a pickup truck",
+          0.193
+        ],
+        [
+          "a parked car",
+          0.158
+        ],
+        [
+          "a bicycle",
+          0.103
+        ]
+      ],
+      "latency_s": 0.277,
+      "image": "results/video/oak_park_residential_blip/frames/000102.jpg",
+      "detections": [
+        "Van (-, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 103,
+      "t_s": 87.09,
+      "ts": "2026-11-30 10:06:27.087000",
+      "change": 29,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "a bicycle",
+          0.277
+        ],
+        [
+          "a parked car",
+          0.15
+        ],
+        [
+          "a person walking",
+          0.14
+        ],
+        [
+          "houses and gardens",
+          0.137
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000103.jpg",
+      "detections": [
+        "Bicycle (-, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 104,
+      "t_s": 88.09,
+      "ts": "2026-11-30 10:06:28.088000",
+      "change": 32,
+      "caption": "An aerial view of houses and trees in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.373
+        ],
+        [
+          "a person walking",
+          0.117
+        ],
+        [
+          "a bicycle",
+          0.108
+        ],
+        [
+          "a parked car",
+          0.093
+        ]
+      ],
+      "latency_s": 0.265,
+      "image": "results/video/oak_park_residential_blip/frames/000104.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 105,
+      "t_s": 89.09,
+      "ts": "2026-11-30 10:06:29.089000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.349
+        ],
+        [
+          "a bicycle",
+          0.135
+        ],
+        [
+          "a person walking",
+          0.118
+        ],
+        [
+          "a parked car",
+          0.068
+        ]
+      ],
+      "latency_s": 0.268,
+      "image": "results/video/oak_park_residential_blip/frames/000105.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 106,
+      "t_s": 90.09,
+      "ts": "2026-11-30 10:06:30.090000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "a person walking",
+          0.161
+        ],
+        [
+          "a bicycle",
+          0.149
+        ],
+        [
+          "houses and gardens",
+          0.1
+        ],
+        [
+          "a parking lot",
+          0.077
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000106.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 107,
+      "t_s": 91.09,
+      "ts": "2026-11-30 10:06:31.091000",
+      "change": 32,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.292
+        ],
+        [
+          "a person walking",
+          0.224
+        ],
+        [
+          "a bicycle",
+          0.112
+        ],
+        [
+          "a parked car",
+          0.048
+        ]
+      ],
+      "latency_s": 0.272,
+      "image": "results/video/oak_park_residential_blip/frames/000107.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 108,
+      "t_s": 92.09,
+      "ts": "2026-11-30 10:06:32.092000",
+      "change": 24,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.672
+        ],
+        [
+          "a person walking",
+          0.094
+        ],
+        [
+          "trees and grass",
+          0.07
+        ],
+        [
+          "a bicycle",
+          0.044
+        ]
+      ],
+      "latency_s": 0.265,
+      "image": "results/video/oak_park_residential_blip/frames/000108.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 109,
+      "t_s": 93.09,
+      "ts": "2026-11-30 10:06:33.093000",
+      "change": 24,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.666
+        ],
+        [
+          "trees and grass",
+          0.155
+        ],
+        [
+          "a parking lot",
+          0.065
+        ],
+        [
+          "a person walking",
+          0.027
+        ]
+      ],
+      "latency_s": 0.32,
+      "image": "results/video/oak_park_residential_blip/frames/000109.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 110,
+      "t_s": 94.09,
+      "ts": "2026-11-30 10:06:34.094000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.671
+        ],
+        [
+          "trees and grass",
+          0.1
+        ],
+        [
+          "a parking lot",
+          0.054
+        ],
+        [
+          "a bicycle",
+          0.033
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000110.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 111,
+      "t_s": 95.09,
+      "ts": "2026-11-30 10:06:35.095000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.542
+        ],
+        [
+          "a parked car",
+          0.1
+        ],
+        [
+          "a parking lot",
+          0.06
+        ],
+        [
+          "trees and grass",
+          0.06
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000111.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 112,
+      "t_s": 96.1,
+      "ts": "2026-11-30 10:06:36.096000",
+      "change": 25,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.421
+        ],
+        [
+          "a parked car",
+          0.114
+        ],
+        [
+          "a person walking",
+          0.102
+        ],
+        [
+          "trees and grass",
+          0.09
+        ]
+      ],
+      "latency_s": 0.267,
+      "image": "results/video/oak_park_residential_blip/frames/000112.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 113,
+      "t_s": 97.1,
+      "ts": "2026-11-30 10:06:37.097000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood with many houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.454
+        ],
+        [
+          "a group of people",
+          0.148
+        ],
+        [
+          "a parked car",
+          0.101
+        ],
+        [
+          "a person walking",
+          0.083
+        ]
+      ],
+      "latency_s": 0.297,
+      "image": "results/video/oak_park_residential_blip/frames/000113.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 114,
+      "t_s": 98.1,
+      "ts": "2026-11-30 10:06:38.098000",
+      "change": 33,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.446
+        ],
+        [
+          "a person walking",
+          0.126
+        ],
+        [
+          "a bicycle",
+          0.076
+        ],
+        [
+          "a parked car",
+          0.071
+        ]
+      ],
+      "latency_s": 0.268,
+      "image": "results/video/oak_park_residential_blip/frames/000114.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 115,
+      "t_s": 99.1,
+      "ts": "2026-11-30 10:06:39.099000",
+      "change": 32,
+      "caption": "An aerial view of houses in the suburbs of sydney",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.814
+        ],
+        [
+          "trees and grass",
+          0.04
+        ],
+        [
+          "a parked car",
+          0.03
+        ],
+        [
+          "a person walking",
+          0.025
+        ]
+      ],
+      "latency_s": 0.267,
+      "image": "results/video/oak_park_residential_blip/frames/000115.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 116,
+      "t_s": 100.1,
+      "ts": "2026-11-30 10:06:40.100000",
+      "change": 29,
+      "caption": "An aerial view of houses in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.643
+        ],
+        [
+          "a parking lot",
+          0.072
+        ],
+        [
+          "a bicycle",
+          0.058
+        ],
+        [
+          "a parked car",
+          0.056
+        ]
+      ],
+      "latency_s": 0.239,
+      "image": "results/video/oak_park_residential_blip/frames/000116.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 117,
+      "t_s": 101.1,
+      "ts": "2026-11-30 10:06:41.101000",
+      "change": 25,
+      "caption": "An aerial view of houses in the suburbs of sydney",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.547
+        ],
+        [
+          "a bicycle",
+          0.103
+        ],
+        [
+          "a person walking",
+          0.062
+        ],
+        [
+          "a parking lot",
+          0.044
+        ]
+      ],
+      "latency_s": 0.262,
+      "image": "results/video/oak_park_residential_blip/frames/000117.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 118,
+      "t_s": 102.1,
+      "ts": "2026-11-30 10:06:42.102000",
+      "change": 34,
+      "caption": "An aerial view of a neighborhood with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.771
+        ],
+        [
+          "a swimming pool",
+          0.032
+        ],
+        [
+          "a fence",
+          0.027
+        ],
+        [
+          "a person walking",
+          0.027
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000118.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 119,
+      "t_s": 103.1,
+      "ts": "2026-11-30 10:06:43.103000",
+      "change": 29,
+      "caption": "An aerial view of a neighborhood with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.647
+        ],
+        [
+          "a person walking",
+          0.109
+        ],
+        [
+          "a fence",
+          0.044
+        ],
+        [
+          "a group of people",
+          0.028
+        ]
+      ],
+      "latency_s": 0.294,
+      "image": "results/video/oak_park_residential_blip/frames/000119.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 120,
+      "t_s": 104.1,
+      "ts": "2026-11-30 10:06:44.104000",
+      "change": 27,
+      "caption": "An aerial view of a neighborhood with trees and houses in the background",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.504
+        ],
+        [
+          "a person walking",
+          0.086
+        ],
+        [
+          "trees and grass",
+          0.069
+        ],
+        [
+          "a fence",
+          0.066
+        ]
+      ],
+      "latency_s": 0.326,
+      "image": "results/video/oak_park_residential_blip/frames/000120.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 121,
+      "t_s": 105.11,
+      "ts": "2026-11-30 10:06:45.105000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood with trees in the fore",
+      "objects": [],
+      "tags": [
+        [
+          "a person walking",
+          0.218
+        ],
+        [
+          "houses and gardens",
+          0.177
+        ],
+        [
+          "a bicycle",
+          0.132
+        ],
+        [
+          "trees and grass",
+          0.084
+        ]
+      ],
+      "latency_s": 0.291,
+      "image": "results/video/oak_park_residential_blip/frames/000121.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 122,
+      "t_s": 106.11,
+      "ts": "2026-11-30 10:06:46.106000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood with trees and houses in the background",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.224
+        ],
+        [
+          "trees and grass",
+          0.188
+        ],
+        [
+          "a bicycle",
+          0.11
+        ],
+        [
+          "a train",
+          0.075
+        ]
+      ],
+      "latency_s": 0.33,
+      "image": "results/video/oak_park_residential_blip/frames/000122.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 123,
+      "t_s": 107.11,
+      "ts": "2026-11-30 10:06:47.107000",
+      "change": 24,
+      "caption": "An aerial view of a house surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.626
+        ],
+        [
+          "a person walking",
+          0.071
+        ],
+        [
+          "a fence",
+          0.067
+        ],
+        [
+          "a bicycle",
+          0.035
+        ]
+      ],
+      "latency_s": 0.284,
+      "image": "results/video/oak_park_residential_blip/frames/000123.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 124,
+      "t_s": 108.11,
+      "ts": "2026-11-30 10:06:48.108000",
+      "change": 23,
+      "caption": "An aerial view of a neighborhood with trees in the fore",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.716
+        ],
+        [
+          "a person walking",
+          0.064
+        ],
+        [
+          "trees and grass",
+          0.049
+        ],
+        [
+          "a dog",
+          0.027
+        ]
+      ],
+      "latency_s": 0.291,
+      "image": "results/video/oak_park_residential_blip/frames/000124.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 125,
+      "t_s": 109.11,
+      "ts": "2026-11-30 10:06:49.109000",
+      "change": 22,
+      "caption": "An aerial view of a house surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.349
+        ],
+        [
+          "a fence",
+          0.102
+        ],
+        [
+          "a dog",
+          0.097
+        ],
+        [
+          "a train",
+          0.064
+        ]
+      ],
+      "latency_s": 0.316,
+      "image": "results/video/oak_park_residential_blip/frames/000125.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 126,
+      "t_s": 110.11,
+      "ts": "2026-11-30 10:06:50.110000",
+      "change": 21,
+      "caption": "An aerial view of a house surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.501
+        ],
+        [
+          "a dog",
+          0.111
+        ],
+        [
+          "a person walking",
+          0.072
+        ],
+        [
+          "a swimming pool",
+          0.045
+        ]
+      ],
+      "latency_s": 0.303,
+      "image": "results/video/oak_park_residential_blip/frames/000126.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 127,
+      "t_s": 111.11,
+      "ts": "2026-11-30 10:06:51.111000",
+      "change": 25,
+      "caption": "An aerial view of a house surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.754
+        ],
+        [
+          "a person walking",
+          0.045
+        ],
+        [
+          "a dog",
+          0.034
+        ],
+        [
+          "a bicycle",
+          0.024
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000127.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 128,
+      "t_s": 112.11,
+      "ts": "2026-11-30 10:06:52.112000",
+      "change": 24,
+      "caption": "An aerial view of a house in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "a van",
+          0.168
+        ],
+        [
+          "houses and gardens",
+          0.167
+        ],
+        [
+          "a bus",
+          0.16
+        ],
+        [
+          "a pickup truck",
+          0.106
+        ]
+      ],
+      "latency_s": 0.285,
+      "image": "results/video/oak_park_residential_blip/frames/000128.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 129,
+      "t_s": 113.11,
+      "ts": "2026-11-30 10:06:53.113000",
+      "change": 30,
+      "caption": "An aerial view of a house in the suburbs",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.331
+        ],
+        [
+          "a dog",
+          0.083
+        ],
+        [
+          "a train",
+          0.071
+        ],
+        [
+          "a bicycle",
+          0.065
+        ]
+      ],
+      "latency_s": 0.249,
+      "image": "results/video/oak_park_residential_blip/frames/000129.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 130,
+      "t_s": 114.11,
+      "ts": "2026-11-30 10:06:54.114000",
+      "change": 37,
+      "caption": "An aerial view of a residential area with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.2
+        ],
+        [
+          "a person walking",
+          0.093
+        ],
+        [
+          "a parking lot",
+          0.089
+        ],
+        [
+          "a bicycle",
+          0.088
+        ]
+      ],
+      "latency_s": 0.29,
+      "image": "results/video/oak_park_residential_blip/frames/000130.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 131,
+      "t_s": 115.12,
+      "ts": "2026-11-30 10:06:55.115000",
+      "change": 34,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.785
+        ],
+        [
+          "trees and grass",
+          0.061
+        ],
+        [
+          "a fence",
+          0.023
+        ],
+        [
+          "a person walking",
+          0.023
+        ]
+      ],
+      "latency_s": 0.274,
+      "image": "results/video/oak_park_residential_blip/frames/000131.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 132,
+      "t_s": 116.12,
+      "ts": "2026-11-30 10:06:56.116000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood with houses and trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.837
+        ],
+        [
+          "trees and grass",
+          0.047
+        ],
+        [
+          "a person walking",
+          0.017
+        ],
+        [
+          "a parking lot",
+          0.015
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000132.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 133,
+      "t_s": 117.12,
+      "ts": "2026-11-30 10:06:57.117000",
+      "change": 36,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.607
+        ],
+        [
+          "a group of people",
+          0.079
+        ],
+        [
+          "trees and grass",
+          0.069
+        ],
+        [
+          "a person walking",
+          0.037
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000133.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 134,
+      "t_s": 118.12,
+      "ts": "2026-11-30 10:06:58.118000",
+      "change": 21,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.397
+        ],
+        [
+          "a group of people",
+          0.15
+        ],
+        [
+          "trees and grass",
+          0.074
+        ],
+        [
+          "a parking lot",
+          0.057
+        ]
+      ],
+      "latency_s": 0.25,
+      "image": "results/video/oak_park_residential_blip/frames/000134.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 135,
+      "t_s": 119.12,
+      "ts": "2026-11-30 10:06:59.119000",
+      "change": 35,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.343
+        ],
+        [
+          "a person walking",
+          0.152
+        ],
+        [
+          "a group of people",
+          0.139
+        ],
+        [
+          "trees and grass",
+          0.086
+        ]
+      ],
+      "latency_s": 0.287,
+      "image": "results/video/oak_park_residential_blip/frames/000135.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 136,
+      "t_s": 120.12,
+      "ts": "2026-11-30 10:07:00.120000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.44
+        ],
+        [
+          "a person walking",
+          0.111
+        ],
+        [
+          "a group of people",
+          0.084
+        ],
+        [
+          "trees and grass",
+          0.077
+        ]
+      ],
+      "latency_s": 0.264,
+      "image": "results/video/oak_park_residential_blip/frames/000136.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 137,
+      "t_s": 121.12,
+      "ts": "2026-11-30 10:07:01.121000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.843
+        ],
+        [
+          "a person walking",
+          0.028
+        ],
+        [
+          "a group of people",
+          0.024
+        ],
+        [
+          "a bicycle",
+          0.021
+        ]
+      ],
+      "latency_s": 0.271,
+      "image": "results/video/oak_park_residential_blip/frames/000137.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 138,
+      "t_s": 122.12,
+      "ts": "2026-11-30 10:07:02.122000",
+      "change": 29,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.291
+        ],
+        [
+          "a group of people",
+          0.261
+        ],
+        [
+          "a person walking",
+          0.125
+        ],
+        [
+          "a bicycle",
+          0.063
+        ]
+      ],
+      "latency_s": 0.263,
+      "image": "results/video/oak_park_residential_blip/frames/000138.jpg",
+      "detections": [
+        "Person (-, driveway, 0.75)"
+      ]
+    },
+    {
+      "frame_id": 139,
+      "t_s": 123.12,
+      "ts": "2026-11-30 10:07:03.123000",
+      "change": 23,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.184
+        ],
+        [
+          "a person walking",
+          0.139
+        ],
+        [
+          "a bicycle",
+          0.126
+        ],
+        [
+          "a parking lot",
+          0.109
+        ]
+      ],
+      "latency_s": 0.331,
+      "image": "results/video/oak_park_residential_blip/frames/000139.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 140,
+      "t_s": 125.12,
+      "ts": "2026-11-30 10:07:05.125000",
+      "change": 22,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.284
+        ],
+        [
+          "a bicycle",
+          0.135
+        ],
+        [
+          "a person walking",
+          0.129
+        ],
+        [
+          "a group of people",
+          0.083
+        ]
+      ],
+      "latency_s": 0.262,
+      "image": "results/video/oak_park_residential_blip/frames/000140.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 141,
+      "t_s": 126.13,
+      "ts": "2026-11-30 10:07:06.126000",
+      "change": 26,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.243
+        ],
+        [
+          "a person walking",
+          0.122
+        ],
+        [
+          "a parked car",
+          0.109
+        ],
+        [
+          "trees and grass",
+          0.092
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000141.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 142,
+      "t_s": 127.13,
+      "ts": "2026-11-30 10:07:07.127000",
+      "change": 24,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.348
+        ],
+        [
+          "a group of people",
+          0.158
+        ],
+        [
+          "trees and grass",
+          0.09
+        ],
+        [
+          "a person walking",
+          0.075
+        ]
+      ],
+      "latency_s": 0.269,
+      "image": "results/video/oak_park_residential_blip/frames/000142.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 143,
+      "t_s": 128.13,
+      "ts": "2026-11-30 10:07:08.128000",
+      "change": 33,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.51
+        ],
+        [
+          "a bicycle",
+          0.087
+        ],
+        [
+          "a person walking",
+          0.075
+        ],
+        [
+          "trees and grass",
+          0.074
+        ]
+      ],
+      "latency_s": 0.307,
+      "image": "results/video/oak_park_residential_blip/frames/000143.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 144,
+      "t_s": 129.13,
+      "ts": "2026-11-30 10:07:09.129000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.308
+        ],
+        [
+          "trees and grass",
+          0.126
+        ],
+        [
+          "a bicycle",
+          0.115
+        ],
+        [
+          "a person walking",
+          0.115
+        ]
+      ],
+      "latency_s": 0.273,
+      "image": "results/video/oak_park_residential_blip/frames/000144.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 145,
+      "t_s": 130.13,
+      "ts": "2026-11-30 10:07:10.130000",
+      "change": 30,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.266
+        ],
+        [
+          "a person walking",
+          0.151
+        ],
+        [
+          "a fence",
+          0.12
+        ],
+        [
+          "a bicycle",
+          0.097
+        ]
+      ],
+      "latency_s": 0.27,
+      "image": "results/video/oak_park_residential_blip/frames/000145.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 146,
+      "t_s": 131.13,
+      "ts": "2026-11-30 10:07:11.131000",
+      "change": 26,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.587
+        ],
+        [
+          "a person walking",
+          0.135
+        ],
+        [
+          "a dog",
+          0.048
+        ],
+        [
+          "a fence",
+          0.043
+        ]
+      ],
+      "latency_s": 0.274,
+      "image": "results/video/oak_park_residential_blip/frames/000146.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 147,
+      "t_s": 132.13,
+      "ts": "2026-11-30 10:07:12.132000",
+      "change": 28,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.618
+        ],
+        [
+          "a person walking",
+          0.104
+        ],
+        [
+          "trees and grass",
+          0.082
+        ],
+        [
+          "a group of people",
+          0.054
+        ]
+      ],
+      "latency_s": 0.265,
+      "image": "results/video/oak_park_residential_blip/frames/000147.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 148,
+      "t_s": 133.13,
+      "ts": "2026-11-30 10:07:13.133000",
+      "change": 21,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.694
+        ],
+        [
+          "a group of people",
+          0.055
+        ],
+        [
+          "a parking lot",
+          0.044
+        ],
+        [
+          "a person walking",
+          0.04
+        ]
+      ],
+      "latency_s": 0.267,
+      "image": "results/video/oak_park_residential_blip/frames/000148.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 149,
+      "t_s": 134.13,
+      "ts": "2026-11-30 10:07:14.134000",
+      "change": 32,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.649
+        ],
+        [
+          "trees and grass",
+          0.2
+        ],
+        [
+          "a fence",
+          0.045
+        ],
+        [
+          "a bicycle",
+          0.022
+        ]
+      ],
+      "latency_s": 0.272,
+      "image": "results/video/oak_park_residential_blip/frames/000149.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 150,
+      "t_s": 135.13,
+      "ts": "2026-11-30 10:07:15.135000",
+      "change": 23,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.512
+        ],
+        [
+          "trees and grass",
+          0.236
+        ],
+        [
+          "a fence",
+          0.069
+        ],
+        [
+          "a parking lot",
+          0.039
+        ]
+      ],
+      "latency_s": 0.266,
+      "image": "results/video/oak_park_residential_blip/frames/000150.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 151,
+      "t_s": 136.14,
+      "ts": "2026-11-30 10:07:16.136000",
+      "change": 28,
+      "caption": "An aerial view of a city with trees and houses",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.399
+        ],
+        [
+          "trees and grass",
+          0.241
+        ],
+        [
+          "a fence",
+          0.09
+        ],
+        [
+          "a bicycle",
+          0.054
+        ]
+      ],
+      "latency_s": 0.268,
+      "image": "results/video/oak_park_residential_blip/frames/000151.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 152,
+      "t_s": 137.14,
+      "ts": "2026-11-30 10:07:17.137000",
+      "change": 31,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.377
+        ],
+        [
+          "trees and grass",
+          0.263
+        ],
+        [
+          "a person walking",
+          0.075
+        ],
+        [
+          "a bicycle",
+          0.071
+        ]
+      ],
+      "latency_s": 0.262,
+      "image": "results/video/oak_park_residential_blip/frames/000152.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 153,
+      "t_s": 138.14,
+      "ts": "2026-11-30 10:07:18.138000",
+      "change": 41,
+      "caption": "An aerial view of a neighborhood in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.686
+        ],
+        [
+          "trees and grass",
+          0.064
+        ],
+        [
+          "a person walking",
+          0.057
+        ],
+        [
+          "a bicycle",
+          0.041
+        ]
+      ],
+      "latency_s": 0.287,
+      "image": "results/video/oak_park_residential_blip/frames/000153.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 154,
+      "t_s": 139.14,
+      "ts": "2026-11-30 10:07:19.139000",
+      "change": 37,
+      "caption": "An aerial view of a city surrounded by trees",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.394
+        ],
+        [
+          "a group of people",
+          0.157
+        ],
+        [
+          "trees and grass",
+          0.099
+        ],
+        [
+          "a person walking",
+          0.096
+        ]
+      ],
+      "latency_s": 0.256,
+      "image": "results/video/oak_park_residential_blip/frames/000154.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 155,
+      "t_s": 140.14,
+      "ts": "2026-11-30 10:07:20.140000",
+      "change": 43,
+      "caption": "An aerial view of a city in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.498
+        ],
+        [
+          "trees and grass",
+          0.193
+        ],
+        [
+          "a group of people",
+          0.083
+        ],
+        [
+          "a person walking",
+          0.053
+        ]
+      ],
+      "latency_s": 0.253,
+      "image": "results/video/oak_park_residential_blip/frames/000155.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 156,
+      "t_s": 141.14,
+      "ts": "2026-11-30 10:07:21.141000",
+      "change": 37,
+      "caption": "An aerial view of a city in the fall",
+      "objects": [],
+      "tags": [
+        [
+          "houses and gardens",
+          0.454
+        ],
+        [
+          "trees and grass",
+          0.215
+        ],
+        [
+          "a group of people",
+          0.089
+        ],
+        [
+          "a person walking",
+          0.076
+        ]
+      ],
+      "latency_s": 0.254,
+      "image": "results/video/oak_park_residential_blip/frames/000156.jpg",
+      "detections": []
+    }
+  ]
+}
