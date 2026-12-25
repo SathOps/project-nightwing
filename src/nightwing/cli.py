@@ -7,14 +7,18 @@
     nightwing chat                interactive analyst session with follow-up memory
     nightwing summary             one-sentence summary + key events
     nightwing ingest-video FILE   run real footage through a VLM into the same index
-    nightwing bench               scalability benchmark
+    nightwing serve               live HTTP service: ingest telemetry and frames, raise alerts
+    nightwing replay              feed the simulated day to a running service
     nightwing dashboard           launch the Streamlit dashboard
+    nightwing check-config        validate property.yaml and rules.yaml
+    nightwing bench               scalability benchmark
 """
 
 from __future__ import annotations
 
+import ipaddress
 import json
-import subprocess
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -25,20 +29,69 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from .config import DEFAULT_DB, DEFAULT_SCENARIO, RESULTS_DIR, ROOT, load_dotenv
+from . import __version__
+from .config import (
+    DEFAULT_DB,
+    DEFAULT_LIVE_DB,
+    DEFAULT_SCENARIO,
+    RESULTS_DIR,
+    ROOT,
+    ConfigError,
+    load_dotenv,
+    streamlit_dir,
+)
+from .logs import setup_logging
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, rich_markup_mode="rich",
                   help="Project Nightwing - drone security analyst agent.")
 console = Console(highlight=False)
 load_dotenv()
+setup_logging()
 
 DbOpt = typer.Option(DEFAULT_DB, "--db", help="SQLite index path.")
+
+
+def _version(show: bool) -> None:
+    if show:
+        console.print(f"nightwing {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def _main(version: bool = typer.Option(False, "--version", callback=_version, is_eager=True, help="Print the version.")) -> None:
+    pass
+
+
+def _fail(message: str) -> typer.Exit:
+    console.print(Text(message, style="red"))
+    return typer.Exit(1)
 
 
 def _prop():
     from .site import PropertyMap
 
-    return PropertyMap.load()
+    try:
+        return PropertyMap.load()
+    except ConfigError as exc:
+        raise _fail(f"Invalid site configuration. {exc}") from None
+
+
+def _webhook(url: str | None):
+    """[WebhookSink] when a URL is configured, else []."""
+    from .models import Severity
+    from .pipeline.sinks import WebhookSink
+
+    if not url:
+        return []
+    raw = os.environ.get("NIGHTWING_WEBHOOK_MIN_SEVERITY") or "high"
+    try:
+        return [WebhookSink(url, Severity.parse(raw))]
+    except ValueError as exc:      # includes ConfigError
+        raise _fail(f"Invalid webhook settings: {exc}") from None
+
+
+WebhookOpt = typer.Option(None, "--webhook", envvar="NIGHTWING_WEBHOOK_URL", show_envvar=True,
+                          help="POST alerts at or above NIGHTWING_WEBHOOK_MIN_SEVERITY (default high) to this URL.")
 
 
 def _toolkit(db: Path):
@@ -46,8 +99,7 @@ def _toolkit(db: Path):
     from .indexing.store import FrameIndex
 
     if not Path(db).exists():
-        console.print(f"[red]No index at {db}. Run `nightwing run` first.[/]")
-        raise typer.Exit(1)
+        raise _fail(f"No index at {db}. Run `nightwing run` first.")
     return AnalystToolkit(FrameIndex(db), _prop())
 
 
@@ -60,8 +112,9 @@ def run(
     speed: float = typer.Option(120.0, help="Replay speed-up when --realtime (120 = 2 h per minute)."),
     events: bool = typer.Option(True, help="Print sighting/arrival log lines, not only alerts."),
     jsonl: Path | None = typer.Option(None, help="Also write events and alerts to this JSONL file."),
+    webhook: str | None = WebhookOpt,
 ) -> None:
-    """Simulate the scenario and process it through the full pipeline."""
+    """Simulate the scenario and process it through the full pipeline. Replaces the index at --db."""
     from .indexing.store import FrameIndex
     from .pipeline.runner import Pipeline
     from .pipeline.sinks import ConsoleSink, JsonlSink
@@ -73,6 +126,13 @@ def run(
     sinks = [ConsoleSink(console, show_events=events)]
     if jsonl:
         sinks.append(JsonlSink(jsonl))
+    if db.exists():
+        existing = FrameIndex(db)
+        live = existing.get_meta("source") == "live"
+        existing.close()
+        if live:
+            raise _fail(f"{db} is a live index and `nightwing run` would erase it. Choose another --db.")
+    sinks += _webhook(webhook)
     index = FrameIndex(db, reset=True)
     index.set_meta("day_start", sc.start.isoformat())
     console.print(Panel.fit(f"[bold]{sc.name}[/]  {sc.description}\n{sc.start:%Y-%m-%d %H:%M} -> {sc.end:%Y-%m-%d %H:%M}, "
@@ -166,7 +226,7 @@ def _analyst(db: Path, llm: str | None, model: str | None):
 
     choice = make_chat_model(llm, model)
     if choice.chat is None:
-        console.print(f"[dim]LLM unavailable ({choice.reason}); using the offline analyst.[/]")
+        console.print(Text(f"LLM unavailable: {choice.reason}. Using the offline analyst.", style="dim"))
     return SecurityAnalyst(_toolkit(db), choice)
 
 
@@ -234,8 +294,15 @@ def ingest_video_cmd(
     from .pipeline.video_ingest import ingest_video
 
     prop = _prop()
+    try:
+        first = datetime.fromisoformat(start)
+        model = make_vlm(vlm)
+    except ImportError as exc:
+        extra = vlm if vlm in ("gemini", "anthropic") else "vlm"
+        raise _fail(f"--vlm {vlm} needs an optional package ({exc.name}). Install it with: pip install 'nightwing[{extra}]'") from None
+    except ValueError as exc:      # includes ConfigError
+        raise _fail(str(exc)) from None
     index = FrameIndex(db, reset=reset)
-    model = make_vlm(vlm)
     console.print(f"Ingesting [bold]{video}[/] with [bold]{model.name}[/] ...")
 
     def show(rec):
@@ -244,9 +311,12 @@ def ingest_video_cmd(
         for d in rec.detections:
             console.print(Text(f"           -> {d}", style="green"))
 
-    rep = ingest_video(video, prop, index, model, datetime.fromisoformat(start), zone=zone, every_s=every,
-                       min_change=min_change, max_frames=max_frames, sinks=[ConsoleSink(console)], on_record=show,
-                       out_dir=out)
+    try:
+        rep = ingest_video(video, prop, index, model, prop.to_local_time(first), zone=zone, every_s=every,
+                           min_change=min_change, max_frames=max_frames, sinks=[ConsoleSink(console)], on_record=show,
+                           out_dir=out)
+    except (ConfigError, FileNotFoundError) as exc:
+        raise _fail(str(exc)) from None
     console.print(f"\n{rep.keyframes} keyframes from {rep.raw_frames} raw frames "
                   f"({100 * (1 - rep.keyframes / max(rep.raw_frames, 1)):.1f}% fewer VLM calls), "
                   f"VLM time {rep.vlm_seconds}s. Report: {out / f'{video.stem}_{model.name}' / 'report.json'}")
@@ -291,13 +361,101 @@ def bench(
 
 
 @app.command()
-def dashboard(db: Path = DbOpt, port: int = 8501) -> None:
+def dashboard(
+    db: Path = DbOpt,
+    port: int = 8501,
+    host: str = typer.Option("127.0.0.1", help="Address to listen on. The dashboard has no login: put a proxy with "
+                                               "authentication in front before exposing it."),
+) -> None:
     """Launch the Streamlit dashboard."""
     script = Path(__file__).parent / "dashboard" / "app.py"
-    cmd = [sys.executable, "-m", "streamlit", "run", str(script), "--server.port", str(port),
-           "--server.headless", "true", "--", "--db", str(db)]
-    console.print(" ".join(cmd))
-    subprocess.run(cmd, check=False, cwd=ROOT)   # cwd=ROOT so .streamlit/config.toml (the theme) is picked up
+    cmd = [sys.executable, "-m", "streamlit", "run", str(script), "--server.port", str(port), "--server.address", host,
+           "--server.headless", "true", "--", "--db", str(db.resolve())]
+    # Streamlit reads its theme from the directory it starts in; NIGHTWING_HOME keeps our own paths unchanged
+    env = {**os.environ, "NIGHTWING_HOME": str(ROOT)}
+    console.print(f"Dashboard on http://{'localhost' if host == '127.0.0.1' else host}:{port}")
+    # become Streamlit instead of starting a child, so stopping this process stops the server
+    sys.stdout.flush()
+    os.chdir(streamlit_dir())
+    os.execve(sys.executable, cmd, env)
+
+
+# --------------------------------------------------------------------- service
+def _is_loopback(host: str) -> bool:
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return host == "localhost"
+
+
+@app.command()
+def serve(
+    db: Path = typer.Option(DEFAULT_LIVE_DB, "--db", help="Live index. Created if missing, continued if present."),
+    host: str = typer.Option("127.0.0.1", help="Address to listen on. Anything but loopback requires NIGHTWING_API_KEY."),
+    port: int = 8000,
+    webhook: str | None = WebhookOpt,
+    jsonl: Path | None = typer.Option(None, help="Also append events and alerts to this JSONL file."),
+    retention_days: float | None = typer.Option(None, envvar="NIGHTWING_RETENTION_DAYS", show_envvar=True,
+                                                help="Delete footage older than this. Default: keep everything."),
+) -> None:
+    """Run the live HTTP service for one site (API docs at /docs)."""
+    try:
+        import uvicorn
+
+        from .service.api import create_app
+        from .service.live import LiveService
+    except ImportError as exc:
+        raise _fail(f"`nightwing serve` needs {exc.name}. Install it with: pip install 'nightwing[api]'") from None
+    from .pipeline.sinks import JsonlSink
+
+    if not os.environ.get("NIGHTWING_LOG_LEVEL"):
+        setup_logging("INFO")
+    api_key = os.environ.get("NIGHTWING_API_KEY") or None
+    if not api_key and not _is_loopback(host):
+        raise _fail(f"Refusing to listen on {host} without authentication. Set NIGHTWING_API_KEY first.")
+    sinks = _webhook(webhook) + ([JsonlSink(jsonl, append=True)] if jsonl else [])
+    try:
+        service = LiveService(db, _prop(), sinks=sinks, retention_days=retention_days)
+    except ConfigError as exc:
+        raise _fail(str(exc)) from None
+    uvicorn.run(create_app(service, api_key), host=host, port=port, log_config=None, server_header=False)
+
+
+@app.command()
+def replay(
+    url: str = typer.Option("http://127.0.0.1:8000", help="Base URL of a running `nightwing serve`."),
+    scenario: Path = typer.Option(DEFAULT_SCENARIO, help="Scenario YAML."),
+    batch_s: float = typer.Option(60.0, help="Seconds of footage per request."),
+    speed: float = typer.Option(0.0, help="Pace against the clock (120 = 2 h per minute). 0 sends as fast as possible."),
+) -> None:
+    """Feed the simulated day to a running service: a demo, and an end-to-end check of a deployment."""
+    from .service.replay import replay_scenario
+
+    try:
+        out = replay_scenario(url, scenario, _prop(), batch_s, speed, api_key=os.environ.get("NIGHTWING_API_KEY"),
+                              on_alert=lambda a: console.print(Text(f"{a['ts'][11:19]}  {a['severity'].upper():<8}  {a['message']}")))
+    except (OSError, ValueError) as exc:
+        raise _fail(f"Replay to {url} failed: {exc}") from None
+    console.print(f"Sent {out['frames']} frames and {out['telemetry']} telemetry samples; {out['duplicates']} duplicates, "
+                  f"{out['alerts']} alerts.")
+
+
+@app.command("check-config")
+def check_config() -> None:
+    """Validate property.yaml and rules.yaml. Exits with 1 if anything is wrong, so it can gate a deployment."""
+    from .config import property_path, rules_path
+    from .rules.engine import load_rules, rule_problems
+
+    prop = _prop()
+    console.print(f"[green]ok[/]  {property_path()}: {prop.name}, {len(prop.zones)} zones, timezone {prop.timezone}")
+    try:
+        rules = load_rules()
+    except ConfigError as exc:
+        raise _fail(str(exc)) from None
+    problems = rule_problems(rules, prop)
+    if problems:
+        raise _fail(f"{rules_path()}:\n" + "\n".join(f"  - {p}" for p in problems))
+    console.print(f"[green]ok[/]  {rules_path()}: {len(rules)} rules")
 
 
 if __name__ == "__main__":
