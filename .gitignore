@@ -1,0 +1,35 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+.env
+
+# generated data (re-create with `nightwing run` / `scripts/fetch_sample_videos.sh`)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db.lock
+
+# logs from local runs
+results/*.log
+results/run_log.jsonl
+results/dashboard.log
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+.claude/
+results/demo/
+
+# keyframe images from VLM runs (re-create with nightwing ingest-video)
+results/video/*_blip/frames/
+results/video_prompt_v2/*/frames/
+
+# rebuilt by `make report`
+report/report.html
