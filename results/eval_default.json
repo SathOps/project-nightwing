@@ -37,7 +37,7 @@
       1.0
     ],
     "alert_precision": [
-      0.9876,
+      0.9938,
       0.938
     ],
     "alert_delay_s": [
@@ -238,7 +238,7 @@
         ]
       },
       "seed": 7,
-      "throughput_fps": 8583.2
+      "throughput_fps": 6494.1
     },
     {
       "detection": {
@@ -438,7 +438,7 @@
         ]
       },
       "seed": 8,
-      "throughput_fps": 7433.6
+      "throughput_fps": 6518.1
     },
     {
       "detection": {
@@ -632,7 +632,7 @@
         ]
       },
       "seed": 9,
-      "throughput_fps": 6574.7
+      "throughput_fps": 6629.1
     },
     {
       "detection": {
@@ -826,7 +826,7 @@
         ]
       },
       "seed": 10,
-      "throughput_fps": 5965.6
+      "throughput_fps": 6271.0
     },
     {
       "detection": {
@@ -1020,7 +1020,7 @@
         ]
       },
       "seed": 11,
-      "throughput_fps": 5909.8
+      "throughput_fps": 6683.2
     },
     {
       "detection": {
@@ -1214,7 +1214,7 @@
         ]
       },
       "seed": 12,
-      "throughput_fps": 5624.5
+      "throughput_fps": 9155.9
     },
     {
       "detection": {
@@ -1408,7 +1408,7 @@
         ]
       },
       "seed": 13,
-      "throughput_fps": 6056.5
+      "throughput_fps": 9712.7
     },
     {
       "detection": {
@@ -1505,15 +1505,9 @@
         "expected": 15,
         "hits": 15,
         "misses": [],
-        "unexpected": [
-          {
-            "rule": "after_hours_person",
-            "at": "00:02",
-            "message": "Person on the property after hours at main gate, 00:02."
-          }
-        ],
+        "unexpected": [],
         "recall": 1.0,
-        "precision": 0.938,
+        "precision": 1.0,
         "matched": [
           {
             "rule": "altitude_ceiling",
@@ -1608,7 +1602,7 @@
         ]
       },
       "seed": 14,
-      "throughput_fps": 6070.1
+      "throughput_fps": 9633.9
     },
     {
       "detection": {
@@ -1802,7 +1796,7 @@
         ]
       },
       "seed": 15,
-      "throughput_fps": 6213.9
+      "throughput_fps": 9624.8
     },
     {
       "detection": {
@@ -1996,7 +1990,7 @@
         ]
       },
       "seed": 16,
-      "throughput_fps": 5600.7
+      "throughput_fps": 9771.1
     }
   ]
 }

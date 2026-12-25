@@ -29,8 +29,8 @@
       1.0
     ],
     "entities_per_actor": [
-      1.1067,
-      1.2
+      1.0933,
+      1.1333
     ],
     "alert_recall": [
       1.0,
@@ -249,7 +249,7 @@
         ]
       },
       "seed": 7,
-      "throughput_fps": 4173.3
+      "throughput_fps": 6413.7
     },
     {
       "detection": {
@@ -449,7 +449,7 @@
         ]
       },
       "seed": 8,
-      "throughput_fps": 4605.0
+      "throughput_fps": 5940.0
     },
     {
       "detection": {
@@ -514,7 +514,7 @@
           "courier": 1,
           "parcel": 1,
           "visitor_city": 1,
-          "visitor": 3,
+          "visitor": 2,
           "flagged_creta": 1,
           "smoke": 1,
           "guard": 1,
@@ -649,7 +649,7 @@
         ]
       },
       "seed": 9,
-      "throughput_fps": 5140.0
+      "throughput_fps": 6222.9
     },
     {
       "detection": {
@@ -859,7 +859,7 @@
         ]
       },
       "seed": 10,
-      "throughput_fps": 4242.5
+      "throughput_fps": 6090.1
     },
     {
       "detection": {
@@ -1059,7 +1059,7 @@
         ]
       },
       "seed": 11,
-      "throughput_fps": 4648.6
+      "throughput_fps": 6697.3
     }
   ]
 }

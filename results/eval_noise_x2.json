@@ -37,7 +37,7 @@
       1.0
     ],
     "alert_precision": [
-      0.9404,
+      0.964,
       0.882
     ],
     "alert_delay_s": [
@@ -144,17 +144,12 @@
         "unexpected": [
           {
             "rule": "after_hours_person",
-            "at": "23:56",
-            "message": "Person on the property after hours at main gate, 23:56."
-          },
-          {
-            "rule": "after_hours_person",
             "at": "03:03",
             "message": "Person on the property after hours at warehouse, 03:03."
           }
         ],
         "recall": 1.0,
-        "precision": 0.882,
+        "precision": 0.938,
         "matched": [
           {
             "rule": "altitude_ceiling",
@@ -249,7 +244,7 @@
         ]
       },
       "seed": 7,
-      "throughput_fps": 5254.9
+      "throughput_fps": 6278.6
     },
     {
       "detection": {
@@ -454,7 +449,7 @@
         ]
       },
       "seed": 8,
-      "throughput_fps": 4853.6
+      "throughput_fps": 6011.7
     },
     {
       "detection": {
@@ -648,7 +643,7 @@
         ]
       },
       "seed": 9,
-      "throughput_fps": 4161.9
+      "throughput_fps": 6389.9
     },
     {
       "detection": {
@@ -745,15 +740,9 @@
         "expected": 15,
         "hits": 15,
         "misses": [],
-        "unexpected": [
-          {
-            "rule": "after_hours_person",
-            "at": "00:01",
-            "message": "Person on the property after hours at main gate, 00:01."
-          }
-        ],
+        "unexpected": [],
         "recall": 1.0,
-        "precision": 0.938,
+        "precision": 1.0,
         "matched": [
           {
             "rule": "altitude_ceiling",
@@ -848,7 +837,7 @@
         ]
       },
       "seed": 10,
-      "throughput_fps": 3588.2
+      "throughput_fps": 6370.5
     },
     {
       "detection": {
@@ -1042,7 +1031,7 @@
         ]
       },
       "seed": 11,
-      "throughput_fps": 4284.1
+      "throughput_fps": 6650.9
     }
   ]
 }

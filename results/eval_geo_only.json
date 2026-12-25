@@ -238,7 +238,7 @@
         ]
       },
       "seed": 7,
-      "throughput_fps": 5446.6
+      "throughput_fps": 6917.3
     },
     {
       "detection": {
@@ -432,7 +432,7 @@
         ]
       },
       "seed": 8,
-      "throughput_fps": 5628.8
+      "throughput_fps": 6411.5
     },
     {
       "detection": {
@@ -626,7 +626,7 @@
         ]
       },
       "seed": 9,
-      "throughput_fps": 5043.1
+      "throughput_fps": 6704.1
     },
     {
       "detection": {
@@ -820,7 +820,7 @@
         ]
       },
       "seed": 10,
-      "throughput_fps": 4573.1
+      "throughput_fps": 6430.0
     },
     {
       "detection": {
@@ -1014,7 +1014,7 @@
         ]
       },
       "seed": 11,
-      "throughput_fps": 4291.0
+      "throughput_fps": 6600.3
     }
   ]
 }
