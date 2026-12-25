@@ -1,0 +1,566 @@
+{
+  "summary": {
+    "blip": {
+      "median_latency_s": 0.31,
+      "mean_caption_words": 9.8,
+      "frames_with_objects": 0
+    },
+    "ollama": {
+      "median_latency_s": 9.88,
+      "mean_caption_words": 22.8,
+      "frames_with_objects": 12
+    }
+  },
+  "rows": {
+    "blip": [
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0000.0.jpg",
+        "caption": "An aerial view of a small town",
+        "objects": [],
+        "tags": [
+          [
+            "a train",
+            0.669
+          ],
+          [
+            "a bus",
+            0.076
+          ],
+          [
+            "a railway platform",
+            0.043
+          ],
+          [
+            "a group of people",
+            0.042
+          ]
+        ],
+        "latency_s": 0.5
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0012.0.jpg",
+        "caption": "An aerial view of a small house in the middle of a neighborhood",
+        "objects": [],
+        "tags": [
+          [
+            "a train",
+            0.316
+          ],
+          [
+            "a bus",
+            0.221
+          ],
+          [
+            "a van",
+            0.16
+          ],
+          [
+            "houses and gardens",
+            0.048
+          ]
+        ],
+        "latency_s": 0.34
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0021.0.jpg",
+        "caption": "An aerial view of a house with cars parked in front of it",
+        "objects": [],
+        "tags": [
+          [
+            "a parked car",
+            0.264
+          ],
+          [
+            "a parking lot",
+            0.219
+          ],
+          [
+            "a pickup truck",
+            0.142
+          ],
+          [
+            "a van",
+            0.118
+          ]
+        ],
+        "latency_s": 0.34
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0031.0.jpg",
+        "caption": "An aerial view of a small town with houses and train tracks",
+        "objects": [],
+        "tags": [
+          [
+            "a person walking",
+            0.157
+          ],
+          [
+            "a parking lot",
+            0.146
+          ],
+          [
+            "a bus",
+            0.097
+          ],
+          [
+            "houses and gardens",
+            0.088
+          ]
+        ],
+        "latency_s": 0.33
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0041.0.jpg",
+        "caption": "An aerial view of a small town",
+        "objects": [],
+        "tags": [
+          [
+            "a train",
+            0.386
+          ],
+          [
+            "a railway platform",
+            0.122
+          ],
+          [
+            "a parking lot",
+            0.115
+          ],
+          [
+            "a parked car",
+            0.112
+          ]
+        ],
+        "latency_s": 0.29
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0046.0.jpg",
+        "caption": "An aerial view of a train track in the countryside",
+        "objects": [],
+        "tags": [
+          [
+            "a train",
+            0.815
+          ],
+          [
+            "a fence",
+            0.119
+          ],
+          [
+            "a railway platform",
+            0.051
+          ],
+          [
+            "a pickup truck",
+            0.005
+          ]
+        ],
+        "latency_s": 0.32
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0000.0.jpg",
+        "caption": "An aerial view of a neighborhood in the suburbs",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.539
+          ],
+          [
+            "a group of people",
+            0.154
+          ],
+          [
+            "trees and grass",
+            0.082
+          ],
+          [
+            "a person walking",
+            0.073
+          ]
+        ],
+        "latency_s": 0.26
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0032.0.jpg",
+        "caption": "An aerial view of a neighborhood with houses and trees",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.819
+          ],
+          [
+            "a bicycle",
+            0.03
+          ],
+          [
+            "a train",
+            0.024
+          ],
+          [
+            "a person walking",
+            0.021
+          ]
+        ],
+        "latency_s": 0.33
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0054.1.jpg",
+        "caption": "An aerial view of houses in the suburbs",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.35
+          ],
+          [
+            "a person walking",
+            0.155
+          ],
+          [
+            "a bicycle",
+            0.137
+          ],
+          [
+            "a parked car",
+            0.101
+          ]
+        ],
+        "latency_s": 0.25
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0077.1.jpg",
+        "caption": "An aerial view of a neighborhood in the fall",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.766
+          ],
+          [
+            "a person walking",
+            0.059
+          ],
+          [
+            "a parked car",
+            0.03
+          ],
+          [
+            "a bicycle",
+            0.027
+          ]
+        ],
+        "latency_s": 0.25
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0097.1.jpg",
+        "caption": "An aerial view of a neighborhood with many houses and trees",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.454
+          ],
+          [
+            "a group of people",
+            0.148
+          ],
+          [
+            "a parked car",
+            0.101
+          ],
+          [
+            "a person walking",
+            0.083
+          ]
+        ],
+        "latency_s": 0.3
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0117.1.jpg",
+        "caption": "An aerial view of a neighborhood in the fall",
+        "objects": [],
+        "tags": [
+          [
+            "houses and gardens",
+            0.607
+          ],
+          [
+            "a group of people",
+            0.079
+          ],
+          [
+            "trees and grass",
+            0.069
+          ],
+          [
+            "a person walking",
+            0.037
+          ]
+        ],
+        "latency_s": 0.29
+      }
+    ],
+    "ollama": [
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0000.0.jpg",
+        "caption": "An aerial view of a property featuring a small house and a red caboose train car, surrounded by green lawns and parking lots filled with various vehicles.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "black",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          },
+          {
+            "class": "vehicle",
+            "subtype": "truck",
+            "color": "gray",
+            "action": "parked",
+            "location": "driveway",
+            "count": 2,
+            "confidence": 0.7
+          }
+        ],
+        "tags": [],
+        "latency_s": 5.23
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0012.0.jpg",
+        "caption": "An aerial view of a property featuring a red caboose train car on tracks, surrounded by green lawns and buildings in the background.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          },
+          {
+            "class": "vehicle",
+            "subtype": "truck",
+            "color": "blue",
+            "action": "moving",
+            "location": "road",
+            "count": 1,
+            "confidence": 0.6
+          }
+        ],
+        "tags": [],
+        "latency_s": 4.42
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0021.0.jpg",
+        "caption": "Aerial view of a property with a blue house and red train car next to it, surrounded by green grass and trees. A parking lot with several vehicles is visible in the background.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "parking lot",
+            "count": null,
+            "confidence": 0.8
+          },
+          {
+            "class": "vehicle",
+            "subtype": "van",
+            "color": "null",
+            "action": "parked",
+            "location": "parking lot",
+            "count": 1,
+            "confidence": 0.9
+          }
+        ],
+        "tags": [],
+        "latency_s": 17.59
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0031.0.jpg",
+        "caption": "An aerial view of a property showing a grassy area with a small building, train tracks running parallel to it, and several vehicles parked in a driveway.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "class": "vehicle",
+            "subtype": "suv",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 2,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 17.36
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0041.0.jpg",
+        "caption": "An aerial view of a residential area showing a house with a small train car attached to it, surrounded by a parking lot filled with various vehicles and a grassy yard.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "class": "vehicle",
+            "subtype": "suv",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 2,
+            "confidence": 0.8
+          },
+          {
+            "class": "vehicle",
+            "subtype": "truck",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.7
+          }
+        ],
+        "tags": [],
+        "latency_s": 18.68
+      },
+      {
+        "frame": "results/vlm_comparison/glencoe_station_0046.0.jpg",
+        "caption": "Aerial view of a residential area with green lawns, trees, and a train track running parallel to a road. A red car is parked on the side of the road.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "red",
+            "action": "parked",
+            "location": "roadside",
+            "count": 1,
+            "confidence": 0.9
+          }
+        ],
+        "tags": [],
+        "latency_s": 6.41
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0000.0.jpg",
+        "caption": "Aerial view of a residential neighborhood with various houses and trees in different colors, including green, yellow, and purple.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 4.14
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0032.0.jpg",
+        "caption": "Aerial view of a residential neighborhood with well-maintained lawns and trees, including a large red umbrella in the center yard.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "white",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 4.53
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0054.1.jpg",
+        "caption": "Aerial view of a residential area with trees displaying autumn colors and houses nestled among them.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "black",
+            "action": "parked",
+            "location": "roadside",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 4.64
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0077.1.jpg",
+        "caption": "Aerial view of a residential area during autumn, showing houses surrounded by trees displaying vibrant fall colors.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": null,
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 14.86
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0097.1.jpg",
+        "caption": "Aerial view of a residential neighborhood during autumn, showcasing colorful trees and rooftops.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": "null",
+            "action": "parked",
+            "location": "driveway",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 13.76
+      },
+      {
+        "frame": "results/vlm_comparison/oak_park_residential_0117.1.jpg",
+        "caption": "Aerial view of a residential area with trees displaying autumn colors and houses in various states of maintenance.",
+        "objects": [
+          {
+            "class": "vehicle",
+            "subtype": "car",
+            "color": null,
+            "action": "parked",
+            "location": "road",
+            "count": 1,
+            "confidence": 0.8
+          }
+        ],
+        "tags": [],
+        "latency_s": 13.36
+      }
+    ]
+  }
+}

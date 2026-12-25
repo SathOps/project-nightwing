@@ -1,0 +1,1932 @@
+{
+  "video": "data/videos/oak_park_residential.webm",
+  "vlm": "ollama:qwen2.5vl:3b",
+  "duration_s": 141.3,
+  "raw_frames": 4234,
+  "keyframes": 69,
+  "vlm_seconds": 946.5,
+  "alerts": [],
+  "records": [
+    {
+      "frame_id": 25,
+      "t_s": 0.0,
+      "ts": "2026-11-30 10:05:00",
+      "change": 64,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "black",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 3.298,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000025.jpg",
+      "detections": [
+        "Black car (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 26,
+      "t_s": 4.0,
+      "ts": "2026-11-30 10:05:04.004000",
+      "change": 34,
+      "caption": "Aerial view of a residential area with houses surrounded by trees, some cars parked on the street.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "parked",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.059,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000026.jpg",
+      "detections": [
+        "Blue car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 27,
+      "t_s": 6.01,
+      "ts": "2026-11-30 10:05:06.006000",
+      "change": 41,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": "box",
+          "color": null,
+          "action": "standing",
+          "location": "sidewalk",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.162,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000027.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "Box (standing, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 28,
+      "t_s": 8.01,
+      "ts": "2026-11-30 10:05:08.008000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "parked",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.784,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000028.jpg",
+      "detections": [
+        "Blue car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 29,
+      "t_s": 10.01,
+      "ts": "2026-11-30 10:05:10.010000",
+      "change": 28,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and parked cars.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "moving",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.382,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000029.jpg",
+      "detections": [
+        "Red car (parked, driveway, 0.80)",
+        "Blue car (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 30,
+      "t_s": 12.01,
+      "ts": "2026-11-30 10:05:12.012000",
+      "change": 34,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors, houses with various roof styles, and parked cars.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "black",
+          "action": "moving",
+          "location": "road",
+          "count": 2,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 16.171,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000030.jpg",
+      "detections": [
+        "Red car (parked, driveway, 0.80)",
+        "Black truck (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 31,
+      "t_s": 16.02,
+      "ts": "2026-11-30 10:05:16.016000",
+      "change": 38,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and a street intersection.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "red",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.391,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000031.jpg",
+      "detections": [
+        "Red truck (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 32,
+      "t_s": 18.02,
+      "ts": "2026-11-30 10:05:18.018000",
+      "change": 27,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and parked cars.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "van",
+          "color": "white",
+          "action": "moving",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 16.884,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000032.jpg",
+      "detections": [
+        "Red car (parked, driveway, 0.80)",
+        "White van (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 33,
+      "t_s": 20.02,
+      "ts": "2026-11-30 10:05:20.020000",
+      "change": 30,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and cars on the street.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 20.457,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000033.jpg",
+      "detections": [
+        "Red car (moving, driveway, 0.90)",
+        "White car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 34,
+      "t_s": 22.02,
+      "ts": "2026-11-30 10:05:22.022000",
+      "change": 31,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and streets.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 19.984,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000034.jpg",
+      "detections": [
+        "Red car (moving, driveway, 0.90)",
+        "Person (standing, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 35,
+      "t_s": 24.02,
+      "ts": "2026-11-30 10:05:24.024000",
+      "change": 39,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.89,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000035.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 36,
+      "t_s": 26.03,
+      "ts": "2026-11-30 10:05:26.026000",
+      "change": 27,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and a driveway.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "truck",
+          "color": "blue",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.118,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000036.jpg",
+      "detections": [
+        "Blue truck (parked, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 37,
+      "t_s": 28.03,
+      "ts": "2026-11-30 10:05:28.028000",
+      "change": 25,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and a driveway.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 20.024,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000037.jpg",
+      "detections": [
+        "White car (parked, driveway, 0.90)",
+        "Package (standing, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 38,
+      "t_s": 30.03,
+      "ts": "2026-11-30 10:05:30.030000",
+      "change": 30,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and lawns.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "parked",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 1,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 19.308,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000038.jpg",
+      "detections": [
+        "White car (parked, driveway, 0.80)",
+        "Package (-, driveway, 0.50)"
+      ]
+    },
+    {
+      "frame_id": 39,
+      "t_s": 32.03,
+      "ts": "2026-11-30 10:05:32.032000",
+      "change": 25,
+      "caption": "Aerial view of a residential neighborhood with well-maintained lawns, trees in various colors, and houses with different architectural styles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 20.147,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000039.jpg",
+      "detections": [
+        "White car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 40,
+      "t_s": 34.03,
+      "ts": "2026-11-30 10:05:34.034000",
+      "change": 27,
+      "caption": "Aerial view of a residential neighborhood with lush green lawns, colorful trees, and well-maintained gardens.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 19.331,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000040.jpg",
+      "detections": [
+        "Blue car (parked, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 41,
+      "t_s": 36.04,
+      "ts": "2026-11-30 10:05:36.036000",
+      "change": 25,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and lawns.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 20.772,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000041.jpg",
+      "detections": [
+        "Person (standing, driveway, 0.50)",
+        "Package (standing, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 42,
+      "t_s": 38.04,
+      "ts": "2026-11-30 10:05:38.038000",
+      "change": 32,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and lawns.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": "on lawn",
+          "location": "yard",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.972,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000042.jpg",
+      "detections": [
+        "Person (standing, driveway, 0.50)",
+        "Package (-, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 43,
+      "t_s": 40.04,
+      "ts": "2026-11-30 10:05:40.040000",
+      "change": 28,
+      "caption": "Aerial view of a residential neighborhood with well-maintained lawns, trees, and houses.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.431,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000043.jpg",
+      "detections": [
+        "Blue car (moving, driveway, 0.90)",
+        "Person (standing, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 44,
+      "t_s": 42.04,
+      "ts": "2026-11-30 10:05:42.042000",
+      "change": 39,
+      "caption": "Aerial view of a residential neighborhood with well-maintained lawns, trees in various colors, and houses with different roof styles.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.67,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000044.jpg",
+      "detections": [
+        "Blue car (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 45,
+      "t_s": 44.04,
+      "ts": "2026-11-30 10:05:44.044000",
+      "change": 33,
+      "caption": "Aerial view of a residential neighborhood with houses, trees, and a street.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.788,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000045.jpg",
+      "detections": [
+        "Person (standing, driveway, 0.50)"
+      ]
+    },
+    {
+      "frame_id": 46,
+      "t_s": 46.05,
+      "ts": "2026-11-30 10:05:46.046000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with houses, trees displaying autumn colors, and a clear street.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.742,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000046.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)",
+        "Person (walking, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 47,
+      "t_s": 48.05,
+      "ts": "2026-11-30 10:05:48.048000",
+      "change": 38,
+      "caption": "Aerial view of a residential property with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.012,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000047.jpg",
+      "detections": [
+        "Person (standing, driveway, 0.50)"
+      ]
+    },
+    {
+      "frame_id": 48,
+      "t_s": 50.05,
+      "ts": "2026-11-30 10:05:50.050000",
+      "change": 28,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 10,
+          "confidence": 0.7
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.897,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000048.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.70)",
+        "Person (walking, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 49,
+      "t_s": 52.05,
+      "ts": "2026-11-30 10:05:52.052000",
+      "change": 33,
+      "caption": "Aerial view of a residential area with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.961,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000049.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 50,
+      "t_s": 54.05,
+      "ts": "2026-11-30 10:05:54.054000",
+      "change": 25,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.166,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000050.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)",
+        "Person (walking, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 51,
+      "t_s": 56.06,
+      "ts": "2026-11-30 10:05:56.056000",
+      "change": 37,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.37,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000051.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 52,
+      "t_s": 58.06,
+      "ts": "2026-11-30 10:05:58.058000",
+      "change": 36,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.176,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000052.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 53,
+      "t_s": 60.06,
+      "ts": "2026-11-30 10:06:00.060000",
+      "change": 27,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.683,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000053.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 54,
+      "t_s": 62.06,
+      "ts": "2026-11-30 10:06:02.062000",
+      "change": 31,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 15.514,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000054.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)",
+        "Person (walking, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 55,
+      "t_s": 64.06,
+      "ts": "2026-11-30 10:06:04.064000",
+      "change": 30,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 17.492,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000055.jpg",
+      "detections": [
+        "Blue car (moving, driveway, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 56,
+      "t_s": 66.07,
+      "ts": "2026-11-30 10:06:06.066000",
+      "change": 38,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 13.319,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000056.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 57,
+      "t_s": 68.07,
+      "ts": "2026-11-30 10:06:08.068000",
+      "change": 34,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "front yard",
+          "count": 10,
+          "confidence": 0.9
+        },
+        {
+          "class": "house",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "street",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 17.242,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000057.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 58,
+      "t_s": 70.07,
+      "ts": "2026-11-30 10:06:10.070000",
+      "change": 32,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.876,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000058.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 59,
+      "t_s": 72.07,
+      "ts": "2026-11-30 10:06:12.072000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with houses and trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.872,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000059.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 60,
+      "t_s": 74.07,
+      "ts": "2026-11-30 10:06:14.074000",
+      "change": 31,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": "mail box",
+          "color": null,
+          "action": "standing",
+          "location": "front yard",
+          "count": 2,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.841,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000060.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.80)",
+        "Mail box (standing, front lawn, 0.90)"
+      ]
+    },
+    {
+      "frame_id": 61,
+      "t_s": 76.08,
+      "ts": "2026-11-30 10:06:16.076000",
+      "change": 29,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 14.017,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000061.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 62,
+      "t_s": 78.08,
+      "ts": "2026-11-30 10:06:18.078000",
+      "change": 34,
+      "caption": "Aerial view of a residential area with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.009,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000062.jpg",
+      "detections": [
+        "Person (standing, driveway, 0.50)"
+      ]
+    },
+    {
+      "frame_id": 63,
+      "t_s": 80.08,
+      "ts": "2026-11-30 10:06:20.080000",
+      "change": 29,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": "various shades of green, yellow, orange, and red",
+          "action": "standing",
+          "location": "front yard, street, driveway",
+          "count": -1,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.717,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000063.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 64,
+      "t_s": 82.08,
+      "ts": "2026-11-30 10:06:22.082000",
+      "change": 33,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": "yellow",
+          "action": "standing",
+          "location": "front yard",
+          "count": 10,
+          "confidence": 0.9
+        },
+        {
+          "class": "house",
+          "subtype": null,
+          "color": "white",
+          "action": "standing",
+          "location": "street",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.491,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000064.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 65,
+      "t_s": 84.08,
+      "ts": "2026-11-30 10:06:24.084000",
+      "change": 29,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": "front yard",
+          "count": 10,
+          "confidence": 0.9
+        },
+        {
+          "class": "house",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": "street",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.008,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000065.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 66,
+      "t_s": 86.09,
+      "ts": "2026-11-30 10:06:26.086000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.995,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000066.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)",
+        "Person (walking, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 67,
+      "t_s": 88.09,
+      "ts": "2026-11-30 10:06:28.088000",
+      "change": 43,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "parked",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.794,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000067.jpg",
+      "detections": [
+        "Car (parked, driveway, 0.50)",
+        "Person (walking, driveway, 0.30)"
+      ]
+    },
+    {
+      "frame_id": 68,
+      "t_s": 90.09,
+      "ts": "2026-11-30 10:06:30.090000",
+      "change": 33,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors, including red, yellow, and green.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.7
+        },
+        {
+          "class": "package",
+          "subtype": "box",
+          "color": null,
+          "action": "standing",
+          "location": "driveway",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.789,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000068.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.70)",
+        "Box (standing, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 69,
+      "t_s": 92.09,
+      "ts": "2026-11-30 10:06:32.092000",
+      "change": 34,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors, including red, orange, yellow, and green.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "sidewalk",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.696,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000069.jpg",
+      "detections": [
+        "White car (moving, driveway, 0.90)",
+        "Person (standing, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 70,
+      "t_s": 94.09,
+      "ts": "2026-11-30 10:06:34.094000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with houses, trees displaying autumn colors, and parked cars.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "black",
+          "action": "moving",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 13.138,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000070.jpg",
+      "detections": [
+        "Red car (parked, driveway, 0.80)",
+        "Black car (moving, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 71,
+      "t_s": 96.1,
+      "ts": "2026-11-30 10:06:36.096000",
+      "change": 32,
+      "caption": "Aerial view of a residential area with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "red",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 10.973,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000071.jpg",
+      "detections": [
+        "Red car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 72,
+      "t_s": 98.1,
+      "ts": "2026-11-30 10:06:38.098000",
+      "change": 32,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": "various shades of green, orange, and red",
+          "action": "standing",
+          "location": "street",
+          "count": 10,
+          "confidence": 0.9
+        },
+        {
+          "class": "house",
+          "subtype": null,
+          "color": "various colors including white, blue, and gray",
+          "action": "standing",
+          "location": "street",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.6,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000072.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 73,
+      "t_s": 100.1,
+      "ts": "2026-11-30 10:06:40.100000",
+      "change": 37,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.108,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000073.jpg",
+      "detections": [
+        "Blue car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 74,
+      "t_s": 102.1,
+      "ts": "2026-11-30 10:06:42.102000",
+      "change": 45,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.761,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000074.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 75,
+      "t_s": 104.1,
+      "ts": "2026-11-30 10:06:44.104000",
+      "change": 46,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.434,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000075.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 76,
+      "t_s": 106.11,
+      "ts": "2026-11-30 10:06:46.106000",
+      "change": 44,
+      "caption": "Aerial view of a residential area with trees and houses, showcasing vibrant autumn foliage.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.407,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000076.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 77,
+      "t_s": 108.11,
+      "ts": "2026-11-30 10:06:48.108000",
+      "change": 35,
+      "caption": "Aerial view of a residential area with trees, houses, and a tennis court in the background.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "blue",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.9
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "parking lot",
+          "count": 2,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.009,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000077.jpg",
+      "detections": [
+        "Blue car (moving, driveway, 0.90)",
+        "Person (standing, parking lot, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 78,
+      "t_s": 110.11,
+      "ts": "2026-11-30 10:06:50.110000",
+      "change": 37,
+      "caption": "Aerial view of a residential property surrounded by trees with autumn foliage, including a tennis court and a swimming pool.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.3
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.015,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000078.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 79,
+      "t_s": 112.11,
+      "ts": "2026-11-30 10:06:52.112000",
+      "change": 33,
+      "caption": "Aerial view of a residential area with trees, houses, and a tennis court.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "gray",
+          "action": "parked",
+          "location": "driveway",
+          "count": 1,
+          "confidence": 0.8
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.047,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000079.jpg",
+      "detections": [
+        "Grey car (parked, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 80,
+      "t_s": 114.11,
+      "ts": "2026-11-30 10:06:54.114000",
+      "change": 31,
+      "caption": "Aerial view of a residential neighborhood with lush green lawns, trees, and houses.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": "white",
+          "action": "moving",
+          "location": "street",
+          "count": 1,
+          "confidence": 0.7
+        },
+        {
+          "class": "package",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 12.038,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000080.jpg",
+      "detections": [
+        "White car (moving, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 81,
+      "t_s": 116.12,
+      "ts": "2026-11-30 10:06:56.116000",
+      "change": 31,
+      "caption": "Aerial view of a residential area with houses surrounded by trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.591,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000081.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 82,
+      "t_s": 118.12,
+      "ts": "2026-11-30 10:06:58.118000",
+      "change": 35,
+      "caption": "Aerial view of a residential neighborhood with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.328,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000082.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 83,
+      "t_s": 120.12,
+      "ts": "2026-11-30 10:07:00.120000",
+      "change": 31,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 10,
+          "confidence": 0.7
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 5,
+          "confidence": 0.8
+        }
+      ],
+      "tags": [],
+      "latency_s": 11.89,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000083.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.70)",
+        "Person (walking, driveway, 0.80)"
+      ]
+    },
+    {
+      "frame_id": 84,
+      "t_s": 122.12,
+      "ts": "2026-11-30 10:07:02.122000",
+      "change": 30,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.589,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000084.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 85,
+      "t_s": 124.12,
+      "ts": "2026-11-30 10:07:04.124000",
+      "change": 22,
+      "caption": "Aerial view of a suburban neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.5
+        }
+      ],
+      "tags": [],
+      "latency_s": 10.53,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000085.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)"
+      ]
+    },
+    {
+      "frame_id": 86,
+      "t_s": 126.13,
+      "ts": "2026-11-30 10:07:06.126000",
+      "change": 29,
+      "caption": "Aerial view of a residential neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.57,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000086.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 87,
+      "t_s": 128.13,
+      "ts": "2026-11-30 10:07:08.128000",
+      "change": 27,
+      "caption": "Aerial view of a suburban neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 3,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 10.783,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000087.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 88,
+      "t_s": 130.13,
+      "ts": "2026-11-30 10:07:10.130000",
+      "change": 24,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": "car",
+          "color": null,
+          "action": "moving",
+          "location": "street",
+          "count": 2,
+          "confidence": 0.5
+        },
+        {
+          "class": "person",
+          "subtype": "pedestrian",
+          "color": null,
+          "action": "walking",
+          "location": "sidewalk",
+          "count": 1,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 11.848,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000088.jpg",
+      "detections": [
+        "Car (moving, driveway, 0.50)",
+        "Person (walking, driveway, 0.70)"
+      ]
+    },
+    {
+      "frame_id": 89,
+      "t_s": 132.13,
+      "ts": "2026-11-30 10:07:12.132000",
+      "change": 34,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.539,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000089.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 90,
+      "t_s": 134.13,
+      "ts": "2026-11-30 10:07:14.134000",
+      "change": 29,
+      "caption": "Aerial view of a residential area with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "tree",
+          "subtype": null,
+          "color": null,
+          "action": "standing",
+          "location": "front yard",
+          "count": 100,
+          "confidence": 0.9
+        }
+      ],
+      "tags": [],
+      "latency_s": 10.45,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000090.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 91,
+      "t_s": 136.14,
+      "ts": "2026-11-30 10:07:16.136000",
+      "change": 29,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [
+        {
+          "class": "vehicle",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.8
+        },
+        {
+          "class": "person",
+          "subtype": null,
+          "color": null,
+          "action": null,
+          "location": null,
+          "count": 0,
+          "confidence": 0.7
+        }
+      ],
+      "tags": [],
+      "latency_s": 11.554,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000091.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 92,
+      "t_s": 138.14,
+      "ts": "2026-11-30 10:07:18.138000",
+      "change": 30,
+      "caption": "Aerial view of a suburban neighborhood with houses surrounded by trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.421,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000092.jpg",
+      "detections": []
+    },
+    {
+      "frame_id": 93,
+      "t_s": 140.14,
+      "ts": "2026-11-30 10:07:20.140000",
+      "change": 30,
+      "caption": "Aerial view of a suburban neighborhood with trees displaying autumn colors.",
+      "objects": [],
+      "tags": [],
+      "latency_s": 9.219,
+      "image": "results/video_prompt_v2/oak_park_residential_ollama/frames/000093.jpg",
+      "detections": []
+    }
+  ]
+}
