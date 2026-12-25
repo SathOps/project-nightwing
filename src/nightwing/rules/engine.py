@@ -20,11 +20,10 @@ from typing import Any
 
 import yaml
 
+from ..config import ConfigError, rules_path
 from ..models import Alert, Detection, Entity, Frame, Severity, Telemetry
 from ..site import PropertyMap
 from ..tracking.tracker import Tracker
-
-DEFAULT_RULES = Path(__file__).resolve().parents[3] / "config" / "rules.yaml"
 
 _OPS: dict[str, Callable[[float, float], bool]] = {
     "lt": operator.lt, "le": operator.le, "gt": operator.gt, "ge": operator.ge,
@@ -56,9 +55,20 @@ class RuleEngine:
     def __init__(self, prop: PropertyMap, rules: list[Rule] | None = None, path: str | Path | None = None):
         self.prop = prop
         self.rules = rules if rules is not None else load_rules(path)
+        problems = rule_problems(self.rules, prop)
+        if problems:      # a rule that can never fire is worse than one that refuses to load
+            raise ConfigError("invalid alert rules: " + "; ".join(problems))
         self._last: dict[tuple, tuple[datetime, Severity]] = {}
         self._sustain: dict[str, datetime] = {}
         self._seq = 0
+
+    def start_after(self, seq: int) -> None:
+        """Continue alert numbering after `seq`, so a second run never reuses an id already in the index."""
+        self._seq = max(self._seq, seq)
+
+    def forget(self, before: datetime) -> None:
+        """Drop cooldown state older than `before` (long-running services)."""
+        self._last = {k: v for k, v in self._last.items() if v[0] >= before}
 
     # ------------------------------------------------------------------ frames
     def on_frame(self, frame: Frame, detections: list[Detection], tracker: Tracker) -> list[Alert]:
@@ -252,16 +262,108 @@ def _times_word(n: int) -> str:
 
 _RESERVED = {"id", "type", "title", "severity", "message", "recommendation", "cooldown_s"}
 
+# What each rule type accepts. Anything else in the YAML is reported as a mistake: a misspelt
+# key would otherwise fall back to its default, or disable the rule, without anyone noticing.
+_COMMON = {"object_class", "zones", "zone_kinds"}
+_PARAMS: dict[str, dict[str, set[str]]] = {
+    "security": {
+        "action": _COMMON | {"actions"},
+        "dwell": _COMMON | {"min_dwell_s", "escalate_after_s", "escalate_to", "ignore_allowlisted"},
+        "presence": _COMMON | {"when", "min_sightings", "min_confidence", "ignore_allowlisted"},
+        "visit_count": _COMMON | {"min_visits", "window_h", "ignore_allowlisted"},
+        "watchlist": _COMMON,
+    },
+    "safety": {
+        "telemetry": {"field", "op", "limit", "sustained_s", "escalate_below"},
+        "geofence": {"sustained_s"},
+    },
+}
+_FRAME_FIELDS = {"label": "x", "plate": "x", "action": "x"}
+_TEMPLATE_FIELDS: dict[str, dict[str, Any]] = {
+    "action": _FRAME_FIELDS, "presence": _FRAME_FIELDS,
+    "dwell": {**_FRAME_FIELDS, "dwell_min": 1},
+    "visit_count": {**_FRAME_FIELDS, "visits": "x", "visit_times": "x"},
+    "watchlist": {**_FRAME_FIELDS, "watch": "x"},
+    "telemetry": {"value": 1.0, "limit": 1.0}, "geofence": {"x": 1.0, "y": 1.0},
+}
+_ZONE_KINDS = {"entry", "access", "building", "perimeter", "open"}
+_CLASSES = {"vehicle", "person", "animal", "package", "hazard", "object"}
+
 
 def load_rules(path: str | Path | None = None) -> list[Rule]:
-    data = yaml.safe_load(Path(path or DEFAULT_RULES).read_text())
+    p = Path(path) if path else rules_path()
+    try:
+        data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError) as exc:
+        raise ConfigError(f"cannot read {p}: {exc}") from exc
     rules: list[Rule] = []
     for category in ("security", "safety"):
-        for r in data.get(category, []) or []:
-            rules.append(Rule(
-                id=r["id"], type=r["type"], category=category, title=r.get("title", r["id"]),
-                severity=Severity.parse(r.get("severity", "medium")), message=r["message"],
-                recommendation=r.get("recommendation", ""), cooldown_s=float(r.get("cooldown_s", 0)),
-                params={k: v for k, v in r.items() if k not in _RESERVED},
-            ))
+        for i, r in enumerate(data.get(category) or []):
+            where = f"{p}: {category}[{i}]"
+            missing = [k for k in ("id", "type", "message") if not r.get(k)]
+            if missing:
+                raise ConfigError(f"{where} ({r.get('id', 'no id')}) is missing {', '.join(missing)}")
+            try:
+                rules.append(Rule(
+                    id=r["id"], type=r["type"], category=category, title=r.get("title", r["id"]),
+                    severity=Severity.parse(r.get("severity", "medium")), message=r["message"],
+                    recommendation=r.get("recommendation", ""), cooldown_s=float(r.get("cooldown_s", 0)),
+                    params={k: v for k, v in r.items() if k not in _RESERVED},
+                ))
+            except (TypeError, ValueError) as exc:
+                raise ConfigError(f"{where} ({r['id']}): {exc}") from exc
     return rules
+
+
+def rule_problems(rules: list[Rule], prop: PropertyMap) -> list[str]:
+    """Everything that would make a rule silently useless on this site, as readable messages."""
+    out: list[str] = []
+    seen: set[str] = set()
+    kinds = _ZONE_KINDS | {z.kind for z in prop.zones.values()}
+    for r in rules:
+        def bad(msg: str, rid: str = r.id) -> None:
+            out.append(f"{rid}: {msg}")
+
+        if r.id in seen:
+            bad("duplicate rule id")
+        seen.add(r.id)
+        allowed = _PARAMS.get(r.category, {})
+        if r.type not in allowed:
+            bad(f"unknown type {r.type!r} for {r.category} rules (expected {', '.join(allowed)})")
+            continue
+        for key in sorted(set(r.params) - allowed[r.type]):
+            bad(f"unknown setting {key!r}")
+        for z in r.p("zones") or []:
+            if z not in prop.zones:
+                bad(f"zone {z!r} is not on the site map")
+        for k in r.p("zone_kinds") or []:
+            if k not in kinds:
+                bad(f"unknown zone kind {k!r} (expected {', '.join(sorted(kinds))})")
+        classes = r.p("object_class") or []
+        for c in [classes] if isinstance(classes, str) else classes:
+            if c not in _CLASSES:
+                bad(f"unknown object_class {c!r}")
+        if r.type == "action" and not r.p("actions"):
+            bad("needs a list of actions")
+        if r.p("when") not in (None, "quiet_hours"):
+            bad(f"when: {r.p('when')!r} is not supported (only quiet_hours)")
+        if r.type == "telemetry":
+            if r.p("field") not in Telemetry.model_fields:
+                bad(f"unknown telemetry field {r.p('field')!r}")
+            if r.p("op", "gt") not in _OPS:
+                bad(f"unknown op {r.p('op')!r} (expected {', '.join(_OPS)})")
+            for key in ("limit", "escalate_below"):
+                spec = r.p(key)
+                if spec is None and key == "escalate_below":
+                    continue
+                if not (hasattr(prop.limits, spec) if isinstance(spec, str) else isinstance(spec, (int, float))):
+                    bad(f"{key} {spec!r} is neither a number nor a flight limit from property.yaml")
+        for name in ("message", "recommendation"):
+            template = getattr(r, name)
+            try:
+                template.format(time="00:00", zone="x", **_TEMPLATE_FIELDS[r.type])
+            except KeyError as exc:
+                bad(f"{name} uses {{{exc.args[0]}}}, which {r.type} rules do not provide")
+            except (ValueError, IndexError, AttributeError) as exc:
+                bad(f"{name} is not a valid template ({exc})")
+    return out
