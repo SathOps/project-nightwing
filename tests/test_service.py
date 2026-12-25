@@ -219,9 +219,10 @@ def test_cli_protects_live_data_and_open_ports(tmp_path, monkeypatch):
     from nightwing.cli import app
 
     monkeypatch.delenv("NIGHTWING_API_KEY", raising=False)
+    monkeypatch.setenv("COLUMNS", "40")      # messages must stay on one line however narrow the terminal is
     LiveService(tmp_path / "live.db", llm=OFFLINE).close()
     erased = CliRunner().invoke(app, ["run", "--db", str(tmp_path / "live.db")])
-    assert erased.exit_code == 1 and "live index" in erased.output
+    assert erased.exit_code == 1 and f"{tmp_path / 'live.db'} is a live index" in erased.output
     exposed = CliRunner().invoke(app, ["serve", "--host", "0.0.0.0", "--db", str(tmp_path / "y.db")])
     assert exposed.exit_code == 1 and "NIGHTWING_API_KEY" in exposed.output
     assert CliRunner().invoke(app, ["check-config"]).exit_code == 0

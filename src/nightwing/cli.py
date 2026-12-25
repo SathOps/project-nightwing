@@ -63,7 +63,7 @@ def _main(version: bool = typer.Option(False, "--version", callback=_version, is
 
 
 def _fail(message: str) -> typer.Exit:
-    console.print(Text(message, style="red"))
+    console.print(Text(message, style="red"), soft_wrap=True)   # no hard line breaks inside paths or log lines
     return typer.Exit(1)
 
 
