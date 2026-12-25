@@ -12,14 +12,18 @@ the only thing it sees, so it has nothing to hallucinate from.
 
 from __future__ import annotations
 
+import logging
 import re
 from collections import Counter
 from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from ..indexing.store import ts_str
 from ..models import Severity
 from .toolkit import AnalystToolkit
+
+log = logging.getLogger(__name__)
 
 _CLASS_WORDS = {"vehicle": ("vehicle", "vehicles"), "person": ("person", "people"),
                 "animal": ("animal", "animals"), "package": ("package", "packages"), "hazard": ("hazard", "hazards")}
@@ -31,7 +35,7 @@ def _n(count: int, cls: str) -> str:
 
 
 def facts(tk: AnalystToolkit) -> dict[str, Any]:
-    span = tk.index.time_span()
+    span = tk.span()
     stats = tk.search.stats()
     ents = [e for e in tk.search.entities() if e["sightings"] >= 2 or e["object_class"] == "hazard"]
     alerts = tk.search.alerts(Severity.LOW)
@@ -101,18 +105,20 @@ def _phrase(title: str, zone: str) -> str:
 
 def key_events(tk: AnalystToolkit, limit: int = 14) -> list[str]:
     """Medium+ alerts plus arrivals of confirmed entities, in time order. Alerts are never dropped."""
+    since = tk.index.focus_start()
+    after = (ts_str(since) if since else "",)
     alerts = [(r[0], f"{r[0][11:16]} [{r[1]}] {r[2]}") for r in tk.index.query(
-        "SELECT ts, severity, message FROM alerts WHERE severity_rank >= 2 ORDER BY ts")]
+        "SELECT ts, severity, message FROM alerts WHERE severity_rank >= 2 AND ts >= ? ORDER BY ts", after)]
     confirmed = {e["entity_id"] for e in tk.search.entities() if e["sightings"] >= 2 and e["object_class"] != "animal"}
     arrivals = [(r[0], f"{r[0][11:16]} {r[2]}") for r in tk.index.query(
-        "SELECT ts, entity_id, message FROM events WHERE kind IN ('arrival','new_entity') ORDER BY ts")
+        "SELECT ts, entity_id, message FROM events WHERE kind IN ('arrival','new_entity') AND ts >= ? ORDER BY ts", after)
         if r[1] in confirmed]
     keep = alerts + arrivals[: max(0, limit - len(alerts))]
     return [m for _, m in sorted(keep)]
 
 
 def polish(tk: AnalystToolkit, chat_model) -> str:
-    """LLM rewrite of the deterministic summary. Falls back silently if the model fails."""
+    """LLM rewrite of the deterministic summary. Falls back to the draft if the model fails."""
     base = one_sentence(tk)
     try:
         msg = chat_model.invoke([
@@ -124,6 +130,7 @@ def polish(tk: AnalystToolkit, chat_model) -> str:
         text = msg.content if isinstance(msg.content, str) else str(msg.content)
         text = text.strip().strip('"')
     except Exception:  # noqa: BLE001 - summary must never fail the caller
+        log.warning("summary rewrite failed; using the deterministic sentence", exc_info=True)
         return base
     # fact-preservation check: every time and number in the draft must survive the rewrite
     must_keep = set(re.findall(r"\d{1,2}:\d{2}|\b\d+\b", base))
@@ -155,8 +162,8 @@ def clip_summary(records: list[dict], chat_model=None) -> str:
             text = (msg.content if isinstance(msg.content, str) else str(msg.content)).strip().strip('"')
             if 10 < len(text) < 400:
                 return text
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception:  # noqa: BLE001 - fall through to the deterministic sentence
+            log.warning("clip summary failed; using the deterministic sentence", exc_info=True)
     counts: Counter = Counter()
     for r in records:
         for o in r.get("objects") or []:
