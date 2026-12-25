@@ -18,15 +18,18 @@ from __future__ import annotations
 
 import heapq
 import itertools
+import json
+import logging
 import statistics
 import time
+from collections import OrderedDict, deque
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 
 from ..agent.memory import SituationMemory
-from ..indexing.store import FrameIndex
-from ..models import Alert, Event, Frame, Telemetry
+from ..indexing.store import FrameIndex, ts_parse, ts_str
+from ..models import Alert, Entity, Event, Frame, Telemetry, Visit
 from ..perception.perceiver import Perceiver
 from ..perception.text_parser import CaptionParser
 from ..rules.engine import RuleEngine
@@ -35,6 +38,11 @@ from ..tracking.tracker import Tracker
 from .sinks import Sink
 
 Item = Telemetry | Frame
+log = logging.getLogger(__name__)
+
+# Duplicate detection and latency percentiles look back this far; both must stay bounded in a long-running service.
+SEEN_FRAMES = 200_000
+LATENCY_SAMPLES = 200_000
 
 
 @dataclass
@@ -52,7 +60,8 @@ class RunStats:
     zone_disagreements: int = 0
     untrusted: int = 0
     merged: int = 0
-    latencies_ms: list[float] = field(default_factory=list)
+    unreadable: int = 0
+    latencies_ms: deque[float] = field(default_factory=lambda: deque(maxlen=LATENCY_SAMPLES))
     wall_s: float = 0.0
 
     def summary(self) -> dict[str, float | int]:
@@ -64,6 +73,7 @@ class RunStats:
             "zones_from_caption": self.caption_zoned, "zones_from_geo_projection": self.geo_zoned,
             "zone_disagreements": self.zone_disagreements,
             "low_confidence_untracked": self.untrusted, "fragments_merged": self.merged,
+            "unreadable_frames": self.unreadable,
             "frame_latency_p50_ms": round(statistics.median(lat), 3),
             "frame_latency_p95_ms": round(lat[min(len(lat) - 1, int(0.95 * len(lat)))], 3),
             "frame_latency_max_ms": round(lat[-1], 3),
@@ -86,6 +96,7 @@ class Pipeline:
         reorder_window_s: float = 5.0,
         min_track_confidence: float = 0.6,
         consolidate_every: int = 250,
+        keep_history: bool = True,
     ):
         self.prop = prop
         self.index = index if index is not None else FrameIndex(":memory:")
@@ -99,12 +110,17 @@ class Pipeline:
         self.stale_s = telemetry_stale_s
         self.reorder_s = reorder_window_s
         self.stats = RunStats()
+        self.keep_history = keep_history     # False in a service: alerts and events live in the index, not in memory
         self.alerts: list[Alert] = []
         self.events: list[Event] = []
         self._last_tel: Telemetry | None = None
-        self._seen_frames: set[int] = set()
+        self._seen_frames: OrderedDict[int, None] = OrderedDict()
         self._last_ts: datetime | None = None
         self._started = False
+        self._touched: set[str] = set()      # entities changed since the last checkpoint
+        # never reuse ids an earlier run left in this index: alert and entity ids are primary keys
+        self.rules.start_after(self.index.last_alert_number())
+        self.tracker.start_after(self.index.entity_counters(self.tracker.namespace))
 
     # ---------------------------------------------------------------- driving
     def run(self, stream: Iterable[Item], realtime: bool = False, speed: float = 1.0,
@@ -167,7 +183,9 @@ class Pipeline:
         if frame.frame_id in self._seen_frames:
             self.stats.duplicates += 1
             return [], []
-        self._seen_frames.add(frame.frame_id)
+        self._seen_frames[frame.frame_id] = None
+        if len(self._seen_frames) > SEEN_FRAMES:
+            self._seen_frames.popitem(last=False)
         t0 = time.perf_counter()
 
         tel = self._last_tel
@@ -177,7 +195,12 @@ class Pipeline:
             self.stats.stale_telemetry += 1
         camera_zone = self.prop.camera_zone(tel)
 
-        detections = self.perceive(frame)
+        try:
+            detections = self.perceive(frame)
+        except Exception:  # noqa: BLE001 - model output is untrusted; index the frame even if it cannot be parsed
+            log.exception("could not read frame %d; indexing it without detections", frame.frame_id)
+            detections = []
+            self.stats.unreadable += 1
         for d in detections:
             if d.zone is None and camera_zone is not None:
                 d.zone, d.zone_source = camera_zone, "geo"
@@ -197,6 +220,7 @@ class Pipeline:
         self.index.add_frame(frame, tel, camera_zone, detections)
         self.index.add_events(events)
         self.index.add_alerts(alerts)
+        self._touched.update(d.entity_id for d in trusted if d.entity_id)
         labels = {d.entity_id: self.tracker.entities[d.entity_id].label for d in detections if d.entity_id}
         self.memory.observe(frame, detections, events, alerts, labels)
         self._emit(events, alerts)
@@ -213,18 +237,64 @@ class Pipeline:
         if merges:
             self.index.flush()
             self.index.reassign_entities(merges)
+            self._touched.update(survivor for _, survivor in merges)
             self.stats.merged += len(merges)
 
     def _emit(self, events: list[Event], alerts: list[Alert]) -> None:
-        self.events.extend(events)
-        self.alerts.extend(alerts)
+        if self.keep_history:
+            self.events.extend(events)
+            self.alerts.extend(alerts)
         self.stats.events += len(events)
         self.stats.alerts += len(alerts)
         for s in self.sinks:
-            if events:
-                s.events(events)
-            if alerts:
-                s.alerts(alerts)
+            try:
+                if events:
+                    s.events(events)
+                if alerts:
+                    s.alerts(alerts)
+            except Exception:  # noqa: BLE001 - a full disk behind one sink must not stop alerts reaching the others
+                log.exception("sink %s failed", type(s).__name__)
+
+    # ---------------------------------------------------------- long-running use
+    def checkpoint(self) -> None:
+        """Make everything processed so far visible to readers of the index, without ending the run."""
+        self.index.flush()
+        self.index.upsert_entities(self.tracker.entities[i] for i in self._touched if i in self.tracker.entities)
+        self._touched.clear()
+        self.memory.checkpoint()
+        self.index.flush()
+
+    def resume(self) -> int:
+        """Restore tracked entities and duplicate detection from the index after a restart.
+
+        Alert cooldowns are not restored: after a restart an ongoing incident may alert once more,
+        which is the safe direction to be wrong in. Returns the number of entities restored.
+        """
+        entities = [Entity(
+            entity_id=r["entity_id"], object_class=r["object_class"], subtype=r["subtype"], color=r["color"],
+            make=r["make"], model=r["model"], plate=r["plate"], descriptors=json.loads(r["descriptors"] or "[]"),
+            first_seen=ts_parse(r["first_seen"]), last_seen=ts_parse(r["last_seen"]), last_zone=r["last_zone"],
+            zone_since=ts_parse(r["last_seen"]), sightings=r["sightings"],
+            visits=[Visit(start=ts_parse(v["start"]), end=ts_parse(v["end"]), zones=v["zones"], frames=v["frames"])
+                    for v in json.loads(r["visits"] or "[]")],
+            actions=json.loads(r["actions"] or "[]"),
+        ) for r in self.index.query("SELECT * FROM entities")]
+        for e in entities:      # re-evaluated, not restored: the lists may have been edited in between
+            e.allowlisted, e.watchlisted = self.prop.allowlisted(e), self.prop.watchlisted(e)
+        self.tracker.restore(entities)
+        ids = self.index.query("SELECT frame_id FROM frames ORDER BY ts DESC LIMIT ?", (SEEN_FRAMES,))
+        self._seen_frames = OrderedDict((r[0], None) for r in reversed(ids))
+        return len(entities)
+
+    def forget(self, before: datetime) -> dict[str, int]:
+        """Apply a retention limit to the index and to everything held in memory."""
+        self.checkpoint()
+        self.tracker.forget(before)
+        self.rules.forget(before)
+        removed = self.index.prune(before)
+        if any(removed.values()):
+            log.info("retention: removed rows before %s: %s", ts_str(before), removed)
+        return removed
 
     def finish(self) -> None:
         self._consolidate(final=True)
