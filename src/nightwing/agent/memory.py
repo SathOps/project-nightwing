@@ -24,7 +24,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
 
-from ..indexing.store import FrameIndex, ts_parse
+from ..indexing.search import decode_entity
+from ..indexing.store import FrameIndex, ts_parse, ts_str
 from ..models import Alert, Detection, Event, Frame, Severity
 from ..site import PropertyMap
 
@@ -103,9 +104,16 @@ class SituationMemory:
         stats = {"frames": w.frames, "missions": sorted(w.missions), "classes": dict(w.classes),
                  "entities": w.entities, "alerts": [a.alert_id for a in w.alerts]}
         rec = {"start": w.start, "end": w.end, "text": text, "salience": salience, "stats": stats}
-        self.closed.append(rec)
-        if self.index is not None:
+        if self.index is None:
+            self.closed.append(rec)
+        else:
             self.index.add_summary(w.start, w.end, text, stats, salience)
+
+    def checkpoint(self) -> None:
+        """Store the digest of the window still in progress, so a live index is never 15 minutes behind."""
+        if self._cur is not None and self.index is not None:
+            text, salience = self._digest(self._cur)
+            self.index.add_summary(self._cur.start, self._cur.end, text, {"partial": True}, salience)
 
     def _digest(self, w: _Window) -> tuple[str, float]:
         head = f"{w.start:%H:%M}-{w.end:%H:%M}"
@@ -201,21 +209,27 @@ class SituationMemory:
     # -------------------------------------------------------------- sources
     def _load_windows(self) -> list[dict[str, Any]]:
         if self.index is not None:
-            rows = self.index.query("SELECT window_start, window_end, text, salience FROM summaries ORDER BY window_start")
+            rows = self.index.query("SELECT window_start, window_end, text, salience FROM summaries "
+                                    "WHERE window_end >= ? ORDER BY window_start", (self._since(),))
             return [{"start": ts_parse(r[0]), "end": ts_parse(r[1]), "text": r[2], "salience": r[3]} for r in rows]
         return [{"start": w["start"], "end": w["end"], "text": w["text"], "salience": w["salience"]} for w in self.closed]
 
     def _alerts(self) -> list[dict[str, Any]]:
         if self.index is None:
             return []
-        return [dict(r) for r in self.index.query("SELECT ts, severity, severity_rank, message FROM alerts ORDER BY ts")]
+        return [dict(r) for r in self.index.query("SELECT ts, severity, severity_rank, message FROM alerts WHERE ts >= ? ORDER BY ts", (self._since(),))]
 
     def _entities(self) -> list[dict[str, Any]]:
         if self.index is None:
             return []
-        return [dict(r) for r in self.index.query(
-            "SELECT entity_id, object_class, label, n_visits, sightings, first_seen, last_seen, allowlisted, watchlisted "
-            "FROM entities ORDER BY first_seen")]
+        since = self.index.focus_start()
+        return [decode_entity(r, since) for r in self.index.query(
+            "SELECT * FROM entities WHERE last_seen >= ? ORDER BY first_seen", (self._since(),))]
+
+    def _since(self) -> str:
+        """Lower time bound for the brief: the last 24 h on a live index, everything on a recorded one."""
+        since = self.index.focus_start() if self.index is not None else None
+        return ts_str(since) if since else ""
 
 
 def severity_counts(alerts: list[Alert]) -> dict[str, int]:
