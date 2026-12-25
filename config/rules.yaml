@@ -1,0 +1,180 @@
+# Alert rules.
+#
+# Each rule has a `type` (the Python evaluator in nightwing/rules/engine.py) and
+# parameters. Message templates can use: {label} {zone} {time} {dwell_min}
+# {visits} {visit_times} {value} {limit} {plate} {watch} {action}.
+#
+# Severity ladder: info < low < medium < high < critical.
+# `cooldown_s` suppresses repeats for the same entity (or zone) within the window;
+# an escalation to a higher severity always fires.
+
+security:
+  - id: perimeter_breach
+    type: action
+    title: Perimeter breach
+    object_class: person
+    actions: [climbing]
+    severity: critical
+    cooldown_s: 1800
+    message: "Person climbing the {zone} - possible intrusion, {time}."
+    recommendation: "Hold the drone over the breach point, keep the subject in frame, and notify on-call security and local police."
+
+  - id: tampering
+    type: action
+    title: Tampering
+    object_class: [person]
+    actions: [tampering]
+    severity: high
+    cooldown_s: 1800
+    message: "{label} tampering at the {zone}, {time}."
+    recommendation: "Record continuously and dispatch the guard to the {zone}."
+
+  - id: loitering
+    type: dwell
+    title: Loitering
+    object_class: person
+    zone_kinds: [entry, perimeter, building]
+    min_dwell_s: 300
+    escalate_after_s: 600
+    escalate_to: critical
+    severity: high
+    ignore_allowlisted: true
+    cooldown_s: 1800
+    message: "Person loitering at {zone}, {time} (on scene {dwell_min} min)."
+    recommendation: "Switch the drone to overwatch at the {zone}, turn on the spotlight and speaker, and ask the guard to verify."
+
+  - id: after_hours_person
+    type: presence
+    title: After-hours presence
+    object_class: person
+    when: quiet_hours
+    min_sightings: 2          # two-frame confirmation filters one-off VLM hallucinations
+    min_confidence: 0.5
+    ignore_allowlisted: true
+    severity: high
+    cooldown_s: 3600
+    message: "{label} on the property after hours at {zone}, {time}."
+    recommendation: "Verify identity against expected staff and visitors; keep the drone on the subject until resolved."
+
+  - id: unknown_vehicle_after_hours
+    type: presence
+    title: Unknown vehicle after hours
+    object_class: vehicle
+    when: quiet_hours
+    min_sightings: 2
+    ignore_allowlisted: true
+    severity: high
+    cooldown_s: 3600
+    message: "Unrecognised {label} at {zone} after hours, {time}."
+    recommendation: "Capture the number plate on the next pass and check it against the visitor log."
+
+  - id: repeat_vehicle
+    type: visit_count
+    title: Repeat vehicle
+    object_class: vehicle
+    min_visits: 2
+    window_h: 24
+    ignore_allowlisted: true
+    severity: medium
+    cooldown_s: 0
+    message: "{label} entered {visits} today ({visit_times})."
+    recommendation: "Confirm whether the repeat visits are expected (contractor, delivery); add to the allowlist if so."
+
+  - id: watchlist_match
+    type: watchlist
+    title: Watchlist match
+    severity: high
+    cooldown_s: 3600
+    message: "Watchlisted {label} ({watch}) seen at {zone}, {time}."
+    recommendation: "Alert the owner, keep the vehicle in frame and log the plate for a police report."
+
+  - id: unattended_object
+    type: dwell
+    title: Unattended object
+    object_class: package
+    min_dwell_s: 600
+    severity: low
+    cooldown_s: 21600
+    message: "Unattended {label} at {zone} for {dwell_min} min, {time}."
+    recommendation: "Ask the owner whether a delivery was expected; inspect on the next patrol."
+
+  - id: hazard
+    type: presence
+    title: Fire or smoke
+    object_class: hazard
+    min_sightings: 1
+    severity: critical
+    cooldown_s: 1800
+    message: "{label} detected at {zone}, {time}."
+    recommendation: "Call the fire service, keep the drone on station for situational awareness and check the warehouse sprinklers."
+
+safety:
+  - id: low_battery
+    type: telemetry
+    title: Low battery
+    field: battery_pct
+    op: lt
+    limit: min_battery_pct
+    sustained_s: 3
+    severity: high
+    escalate_below: critical_battery_pct
+    cooldown_s: 900
+    message: "Drone battery at {value:.0f}% (limit {limit:.0f}%), {time}."
+    recommendation: "Abort the patrol and return to dock now; inspect the battery pack before the next sortie."
+
+  - id: geofence_breach
+    type: geofence
+    title: Geofence breach
+    sustained_s: 2
+    severity: critical
+    cooldown_s: 600
+    message: "Drone left the geofence at ({x:.0f}, {y:.0f}) m, {time}."
+    recommendation: "Trigger RTB and check GNSS health; a position jump of this size usually means a bad fix."
+
+  - id: altitude_ceiling
+    type: telemetry
+    title: Altitude ceiling exceeded
+    field: alt_m
+    op: gt
+    limit: max_altitude_m
+    sustained_s: 3
+    severity: medium
+    cooldown_s: 900
+    message: "Drone at {value:.0f} m, above the {limit:.0f} m site ceiling, {time}."
+    recommendation: "Descend to patrol altitude; review the mission plan for the bad waypoint."
+
+  - id: high_wind
+    type: telemetry
+    title: High wind
+    field: wind_mps
+    op: gt
+    limit: max_wind_mps
+    sustained_s: 10
+    severity: medium
+    cooldown_s: 1800
+    message: "Wind {value:.1f} m/s exceeds the {limit:.0f} m/s limit, {time}."
+    recommendation: "Shorten the sortie and keep the drone low and close to the dock until wind drops."
+
+  - id: gps_degraded
+    type: telemetry
+    title: GPS degraded
+    field: gps_sats
+    op: lt
+    limit: min_gps_sats
+    sustained_s: 5
+    severity: medium
+    cooldown_s: 900
+    message: "Only {value:.0f} GPS satellites in view (minimum {limit:.0f}), {time}."
+    recommendation: "Hold position in ATTI-safe mode and return to dock if it does not recover within 30 s."
+
+  - id: link_degraded
+    type: telemetry
+    title: Link degraded
+    field: link_quality
+    op: lt
+    limit: min_link_quality
+    sustained_s: 3
+    severity: high
+    cooldown_s: 900
+    message: "Command link quality {value:.2f} (minimum {limit:.2f}), {time}."
+    recommendation: "Expect failsafe RTB; avoid the north side of the warehouse where the link shadow is."
