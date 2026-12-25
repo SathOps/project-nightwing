@@ -4,4 +4,4 @@ Telemetry + video -> detections -> tracked entities -> alerts, with a frame-by-f
 index and a LangChain analyst on top. See README.md and docs/ARCHITECTURE.md.
 """
 
-__version__ = "0.4.0"
+__version__ = "1.0.0"
