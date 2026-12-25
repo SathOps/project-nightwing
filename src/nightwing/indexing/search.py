@@ -84,9 +84,16 @@ class ParsedQuery:
 
 
 class SearchEngine:
-    def __init__(self, index: FrameIndex, parser: CaptionParser | None = None):
+    """`focused=True` limits everything without an explicit start time to `FrameIndex.focus_start()`:
+    the last 24 hours on a live index, no limit on a recorded one. The HTTP API passes False."""
+
+    def __init__(self, index: FrameIndex, parser: CaptionParser | None = None, focused: bool = True):
         self.index = index
         self.parser = parser or CaptionParser()
+        self.focused = focused
+
+    def _start(self, start: datetime | None) -> datetime | None:
+        return start or (self.index.focus_start() if self.focused else None)
 
     # ------------------------------------------------------------- structured
     def search(self, f: QueryFilter, limit: int = 5000) -> list[dict[str, Any]]:
@@ -100,8 +107,8 @@ class SearchEngine:
             val = getattr(f, col)
             if val:
                 sql.append(f"AND lower(d.{col}) = lower(?)"); args.append(val)
-        if f.start:
-            sql.append("AND d.ts >= ?"); args.append(ts_str(f.start))
+        if start := self._start(f.start):
+            sql.append("AND d.ts >= ?"); args.append(ts_str(start))
         if f.end:
             sql.append("AND d.ts < ?"); args.append(ts_str(f.end))
         if f.min_confidence:
@@ -160,7 +167,7 @@ class SearchEngine:
                "bm25(frames_fts) AS score FROM frames_fts JOIN frames f ON f.frame_id = frames_fts.rowid "
                "WHERE frames_fts MATCH ?")
         args: list[Any] = [match]
-        if start:
+        if start := self._start(start):
             sql += " AND f.ts >= ?"; args.append(ts_str(start))
         if end:
             sql += " AND f.ts < ?"; args.append(ts_str(end))
@@ -170,9 +177,11 @@ class SearchEngine:
 
     # ------------------------------------------------------------------ other
     def alerts(self, min_severity: Severity | str | None = None, start: datetime | None = None,
-               end: datetime | None = None, category: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
+               end: datetime | None = None, category: str | None = None, limit: int = 1000, offset: int = 0,
+               newest_first: bool = False) -> list[dict[str, Any]]:
         sql = "SELECT * FROM alerts WHERE 1=1"
         args: list[Any] = []
+        start = self._start(start)
         if min_severity:
             sql += " AND severity_rank >= ?"; args.append(Severity.parse(min_severity).rank)
         if start:
@@ -181,20 +190,26 @@ class SearchEngine:
             sql += " AND ts < ?"; args.append(ts_str(end))
         if category:
             sql += " AND category = ?"; args.append(category)
-        sql += " ORDER BY ts LIMIT ?"
-        args.append(limit)
+        sql += " ORDER BY ts DESC, alert_id DESC" if newest_first else " ORDER BY ts, alert_id"
+        sql += " LIMIT ? OFFSET ?"
+        args += [limit, offset]
         rows = [dict(r) for r in self.index.query(sql, args)]
         for r in rows:
             r["frame_ids"] = json.loads(r["frame_ids"] or "[]")
         return rows
 
     def entities(self, object_class: str | None = None) -> list[dict[str, Any]]:
-        sql = "SELECT * FROM entities" + (" WHERE object_class = ?" if object_class else "") + " ORDER BY first_seen"
-        return [_decode_entity(r) for r in self.index.query(sql, (object_class,) if object_class else ())]
+        since = self._start(None)
+        sql, args = "SELECT * FROM entities WHERE 1=1", []
+        if object_class:
+            sql += " AND object_class = ?"; args.append(object_class)
+        if since:
+            sql += " AND last_seen >= ?"; args.append(ts_str(since))
+        return [decode_entity(r, since) for r in self.index.query(sql + " ORDER BY first_seen", args)]
 
     def entity(self, entity_id: str) -> dict[str, Any] | None:
         rows = self.index.query("SELECT * FROM entities WHERE entity_id = ?", (entity_id,))
-        return _decode_entity(rows[0]) if rows else None
+        return decode_entity(rows[0], self._start(None)) if rows else None
 
     def resolve_entity(self, text: str) -> list[dict[str, Any]]:
         """Entities matching a free-text description such as 'blue F150' or 'person in a hoodie'."""
@@ -230,7 +245,7 @@ class SearchEngine:
         return fr
 
     def stats(self, start: datetime | None = None, end: datetime | None = None) -> dict[str, Any]:
-        where, args = _range("ts", start, end)
+        where, args = _range("ts", self._start(start), end)
         by_class = {r[0]: r[1] for r in self.index.query(
             f"SELECT object_class, COUNT(DISTINCT entity_id) FROM detections {where} GROUP BY object_class", args)}
         by_zone = {r[0]: r[1] for r in self.index.query(
@@ -395,10 +410,16 @@ class NLQueryParser:
         return None, None
 
 
-def _decode_entity(row) -> dict[str, Any]:
+def decode_entity(row, since: datetime | None = None) -> dict[str, Any]:
+    """Entity row with its JSON columns decoded, and only the visits that reach past `since`."""
     r = dict(row)
     for key in ("visits", "descriptors", "actions"):
         r[key] = json.loads(r[key] or "[]")
+    if since:
+        r["visits"] = [v for v in r["visits"] if v["end"] >= ts_str(since)]
+        r["n_visits"] = len(r["visits"])
+        if r["visits"]:
+            r["first_seen"] = max(r["first_seen"], r["visits"][0]["start"])
     return r
 
 
