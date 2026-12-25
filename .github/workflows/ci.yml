@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv lock --check
+      - run: uvx ruff@0.17.6 check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    env:
+      NIGHTWING_LLM: offline
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --frozen --extra api --extra ui --extra gemini --extra anthropic --extra dev
+      - run: uv run --no-sync pytest -m "not models" --cov=nightwing --cov-report=term
+      - run: uv run --no-sync nightwing check-config
+      # detection and alerting quality is a regression like any other
+      - run: uv run --no-sync python scripts/check_quality.py
+
+  # what a user gets from `pip install`, away from the repository
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv build
+      - run: |
+          uv venv /tmp/clean
+          VIRTUAL_ENV=/tmp/clean uv pip install "$(ls "$PWD"/dist/*.whl)[api]"
+          mkdir /tmp/elsewhere && cd /tmp/elsewhere
+          /tmp/clean/bin/nightwing check-config
+          NIGHTWING_LLM=offline /tmp/clean/bin/nightwing run --no-events
+          NIGHTWING_LLM=offline /tmp/clean/bin/nightwing ask "How many times did the blue Ford F150 enter?" | grep -q "2 time"
+
+  # build the image, start the whole stack and push a simulated day through it
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      NIGHTWING_API_KEY: ci-only-key
+      NIGHTWING_LLM: offline
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: replay a simulated day
+        run: |
+          docker compose exec -T api nightwing replay | tee replay.log
+          grep -q "4439 frames .* 0 duplicates, 16 alerts" replay.log
+      - name: requests without the key are refused
+        run: test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v1/alerts)" = 401
+      - name: dashboard is up
+        run: curl -sf localhost:8501/_stcore/health
+      - name: alerts survive a restart
+        run: |
+          docker compose restart api && docker compose up --detach --wait --wait-timeout 60
+          curl -sf -H "Authorization: Bearer $NIGHTWING_API_KEY" localhost:8000/v1/alerts > alerts.json
+          python3 -c 'import json; assert len(json.load(open("alerts.json"))) == 16'
+      - if: failure()
+        run: docker compose logs
