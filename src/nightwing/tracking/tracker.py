@@ -64,6 +64,37 @@ class Tracker:
         self._recent: dict[str, dict[str, datetime]] = {}
         self._now: datetime | None = None
 
+    # -------------------------------------------------- continuing earlier work
+    def start_after(self, counters: dict[str, int]) -> None:
+        """Number new entities after the ids an index already holds, so runs never overwrite each other."""
+        for prefix, n in counters.items():
+            self._counters[prefix] = max(self._counters.get(prefix, 0), n)
+
+    def restore(self, entities: list[Entity]) -> None:
+        """Pick up known entities after a restart: a truck seen before it is still the same truck.
+
+        Dwell clocks restart, because nobody was watching in between.
+        """
+        for ent in entities:
+            self.entities[ent.entity_id] = ent
+            self._index_entity(ent)
+            self._recent.setdefault(ent.object_class, {})[ent.entity_id] = ent.last_seen
+
+    def forget(self, before: datetime) -> int:
+        """Drop entities not seen since `before`, so memory stays flat in a service that runs for months."""
+        old = {eid for eid, e in self.entities.items() if e.last_seen < before}
+        for eid in old:
+            del self.entities[eid]
+            self._history.pop(eid, None)
+        for recent in self._recent.values():
+            for eid in old & recent.keys():
+                del recent[eid]
+        for key in list(self._attr_index):
+            self._attr_index[key] -= old
+            if not self._attr_index[key]:
+                del self._attr_index[key]
+        return len(old)
+
     # ------------------------------------------------------------------ public
     def update(self, detections: list[Detection], ts: datetime) -> list[Event]:
         events: list[Event] = []
@@ -180,7 +211,8 @@ class Tracker:
 
     def _match(self, det: Detection, ts: datetime, claimed: set[str]) -> Entity | None:
         best: tuple[float, float, Entity] | None = None
-        for ent in self._candidates(det, ts):
+        # oldest entity first, so a tie never depends on set order (which changes with every process)
+        for ent in sorted(self._candidates(det, ts), key=lambda e: (e.first_seen, len(e.entity_id), e.entity_id)):
             if ent.entity_id in claimed or ent.object_class != det.object_class:
                 continue
             if not _compatible(ent, det):
