@@ -15,13 +15,15 @@ Layout:
   summaries     15-minute window digests used by the agent's memory
   embeddings    optional CLIP vectors for semantic / text-to-image search
 
-Timestamps are stored as ISO-8601 text ('YYYY-MM-DD HH:MM:SS'), which sorts
-correctly, is time-zone neutral and is readable in any SQLite browser.
+Timestamps are stored as site-local ISO-8601 text ('YYYY-MM-DD HH:MM:SS'), which
+sorts correctly and is readable in any SQLite browser. Values that carry a UTC
+offset must go through `PropertyMap.to_local_time` first; the live API does this.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import threading
 from collections.abc import Iterable
@@ -31,7 +33,10 @@ from typing import Any
 
 from ..models import Alert, Detection, Entity, Event, Frame, Telemetry
 
+SCHEMA_VERSION = 1
+
 SCHEMA = """
+PRAGMA busy_timeout = 10000;
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 PRAGMA temp_store = MEMORY;
@@ -134,9 +139,15 @@ class FrameIndex:
                     p = Path(self.path + suffix)
                     if p.exists():
                         p.unlink()
-        self.conn = sqlite3.connect(self.path, check_same_thread=False)
+        self.conn = sqlite3.connect(self.path, check_same_thread=False, timeout=10)
         self.conn.row_factory = sqlite3.Row
+        version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+        if version > SCHEMA_VERSION:
+            self.conn.close()
+            raise ValueError(f"{self.path} was written by a newer Nightwing (index schema {version}, "
+                             f"this version reads {SCHEMA_VERSION})")
         self.conn.executescript(SCHEMA)
+        self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         self.batch_size = batch_size
         self._lock = threading.RLock()
         self._buf: dict[str, list[tuple]] = {k: [] for k in ("frames", "fts", "det", "events", "alerts", "tel")}
@@ -221,32 +232,40 @@ class FrameIndex:
             self.conn.commit()
 
     def get_meta(self, key: str, default: Any = None) -> Any:
-        row = self.conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
-        return json.loads(row[0]) if row else default
+        rows = self.query("SELECT value FROM meta WHERE key=?", (key,))
+        return json.loads(rows[0][0]) if rows else default
 
     def flush(self) -> None:
+        """Write everything buffered in one transaction: all of it lands, or none of it does."""
         with self._lock:
-            b = self._buf
-            cur = self.conn.cursor()
-            if b["frames"]:
-                cur.executemany("INSERT OR IGNORE INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", b["frames"])
-                cur.executemany("INSERT OR IGNORE INTO frames_fts(rowid, description) VALUES (?,?)", b["fts"])
-            if b["det"]:
-                cur.executemany(
-                    "INSERT INTO detections(frame_id, ts, object_class, subtype, color, make, model, plate, action, "
-                    "zone, zone_source, entity_id, label, descriptors, count, confidence) "
-                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", b["det"])
-            if b["events"]:
-                cur.executemany("INSERT INTO events(ts, kind, entity_id, zone, frame_id, message) VALUES (?,?,?,?,?,?)",
-                                b["events"])
-            if b["alerts"]:
-                cur.executemany("INSERT OR REPLACE INTO alerts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", b["alerts"])
-            if b["tel"]:
-                cur.executemany("INSERT OR REPLACE INTO telemetry VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", b["tel"])
-            self.conn.commit()
-            for v in b.values():
-                v.clear()
-            self._pending = 0
+            try:
+                self._write_buffers()
+            except sqlite3.Error:
+                self.conn.rollback()      # buffers are kept, so the next flush retries them
+                raise
+
+    def _write_buffers(self) -> None:
+        b = self._buf
+        cur = self.conn.cursor()
+        if b["frames"]:
+            cur.executemany("INSERT OR IGNORE INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", b["frames"])
+            cur.executemany("INSERT OR IGNORE INTO frames_fts(rowid, description) VALUES (?,?)", b["fts"])
+        if b["det"]:
+            cur.executemany(
+                "INSERT INTO detections(frame_id, ts, object_class, subtype, color, make, model, plate, action, "
+                "zone, zone_source, entity_id, label, descriptors, count, confidence) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", b["det"])
+        if b["events"]:
+            cur.executemany("INSERT INTO events(ts, kind, entity_id, zone, frame_id, message) VALUES (?,?,?,?,?,?)",
+                            b["events"])
+        if b["alerts"]:
+            cur.executemany("INSERT OR REPLACE INTO alerts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", b["alerts"])
+        if b["tel"]:
+            cur.executemany("INSERT OR REPLACE INTO telemetry VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", b["tel"])
+        self.conn.commit()
+        for v in b.values():
+            v.clear()
+        self._pending = 0
 
     def _bump(self, n: int = 1) -> None:
         self._pending += n
@@ -266,6 +285,55 @@ class FrameIndex:
         if not row[0]:
             return None
         return ts_parse(row[0]), ts_parse(row[1])
+
+    # ------------------------------------------------------- continuing an index
+    def last_alert_number(self) -> int:
+        """Highest N among the ALT-N ids already stored (0 for a fresh index)."""
+        return self.query("SELECT COALESCE(MAX(CAST(substr(alert_id, 5) AS INTEGER)), 0) FROM alerts")[0][0]
+
+    def entity_counters(self, namespace: str = "") -> dict[str, int]:
+        """{'veh': 12, 'per': 4, ...} for the ids already used under `namespace`."""
+        out: dict[str, int] = {}
+        for (eid,) in self.query("SELECT entity_id FROM entities UNION SELECT DISTINCT entity_id FROM detections "
+                                 "WHERE entity_id IS NOT NULL"):
+            m = re.fullmatch(r"([a-z]+)-(\d+)(.*)", eid)
+            if m and m.group(3) == namespace:
+                out[m.group(1)] = max(out.get(m.group(1), 0), int(m.group(2)))
+        return out
+
+    def focus_start(self) -> datetime | None:
+        """Start of the window the analyst talks about: the last 24 h on a live index, None (everything) otherwise.
+
+        Answers cite times as HH:MM, so on an index holding weeks of footage they are only
+        unambiguous when they are limited to one day.
+        """
+        if self.get_meta("source") != "live":
+            return None
+        v = self.get_meta("day_start")
+        return datetime.fromisoformat(v) if v else None
+
+    def prune(self, before: datetime) -> dict[str, int]:
+        """Delete everything older than `before` (retention). Returns rows removed per table."""
+        cut = (ts_str(before),)
+        self.flush()
+        removed: dict[str, int] = {}
+        with self._lock:
+            cur = self.conn.cursor()
+            try:
+                # an external-content FTS table has to be told the old text of each row it forgets
+                cur.execute("INSERT INTO frames_fts(frames_fts, rowid, description) "
+                            "SELECT 'delete', frame_id, description FROM frames WHERE ts < ?", cut)
+                cur.execute("DELETE FROM embeddings WHERE frame_id IN (SELECT frame_id FROM frames WHERE ts < ?)", cut)
+                removed["embeddings"] = cur.rowcount
+                for table, col in (("detections", "ts"), ("events", "ts"), ("alerts", "ts"), ("telemetry", "ts"),
+                                   ("summaries", "window_end"), ("entities", "last_seen"), ("frames", "ts")):
+                    cur.execute(f"DELETE FROM {table} WHERE {col} < ?", cut)  # noqa: S608 - names are literals above
+                    removed[table] = cur.rowcount
+                self.conn.commit()
+            except sqlite3.Error:
+                self.conn.rollback()
+                raise
+        return removed
 
     def close(self) -> None:
         self.flush()
