@@ -8,6 +8,7 @@ geo-projection still places detections on the property map.
 from __future__ import annotations
 
 import json
+import logging
 import math
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import cv2
 
-from ..config import rel
+from ..config import ConfigError, rel
 from ..indexing.store import FrameIndex
 from ..models import FlightMode, Frame, Telemetry
 from ..perception.video import parse_dji_srt, sample_keyframes, video_info
@@ -24,6 +25,9 @@ from ..perception.vlm import VLM, VLMResult
 from ..site import PropertyMap, bearing_deg
 from .runner import Pipeline
 from .sinks import Sink
+
+log = logging.getLogger(__name__)
+MAX_CONSECUTIVE_FAILURES = 5     # after this many, the backend is down rather than hiccuping
 
 # CLIP tags worth turning into words the caption parser understands
 _TAG_OBJECTS = {"a parked car", "a moving car on a road", "a pickup truck", "a van", "a bus", "a person walking",
@@ -98,6 +102,10 @@ def ingest_video(
     on_record=None,
 ) -> IngestReport:
     path = Path(path)
+    if not path.is_file():
+        raise ConfigError(f"video not found: {path}")
+    if zone not in prop.zones:
+        raise ConfigError(f"zone {zone!r} is not on the site map (expected {', '.join(prop.zones)})")
     out = Path(out_dir) / f"{path.stem}_{vlm.name}"
     (out / "frames").mkdir(parents=True, exist_ok=True)
     info = video_info(path)
@@ -112,6 +120,7 @@ def ingest_video(
     records: list[KeyframeRecord] = []
     images, ids = [], []
     vlm_total = 0.0
+    failed_in_a_row = 0
 
     for n, kf in enumerate(sample_keyframes(path, every_s=every_s, min_change=min_change, max_gap_s=max_gap_s,
                                             max_frames=max_frames)):
@@ -120,7 +129,16 @@ def ingest_video(
         img_path = out / "frames" / f"{fid:06d}.jpg"
         cv2.imwrite(str(img_path), kf.image, [cv2.IMWRITE_JPEG_QUALITY, 82])
 
-        result = vlm.describe(kf.image)
+        try:
+            result = vlm.describe(kf.image)
+            failed_in_a_row = 0
+        except Exception as exc:  # noqa: BLE001 - one bad frame must not throw away the rest of the clip
+            failed_in_a_row += 1
+            log.warning("%s failed on keyframe at %.1fs: %s: %s", vlm.name, kf.t_s, type(exc).__name__, exc)
+            if failed_in_a_row >= MAX_CONSECUTIVE_FAILURES:
+                log.error("%d keyframes failed in a row; stopping here and keeping what was indexed", failed_in_a_row)
+                break
+            result = VLMResult(caption="")
         vlm_total += result.latency_s
         if srt:
             near = min(srt, key=lambda s: abs(s["t_s"] - kf.t_s))

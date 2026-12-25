@@ -6,6 +6,7 @@ import cv2
 import numpy as np
 import pytest
 
+from nightwing.config import ConfigError
 from nightwing.indexing.store import FrameIndex
 from nightwing.models import Frame
 from nightwing.perception.perceiver import Perceiver
@@ -118,3 +119,41 @@ def test_truncated_vlm_json_salvages_caption():
     caption, objs = parse_vlm_json('{"caption": "A white van parked by the gate", "objects": [{"class": "vehi')
     assert caption == "A white van parked by the gate" and objs == []
     assert parse_vlm_json("{")[0] == ""
+
+
+class FlakyVLM:
+    """Fails on the chosen calls (1-based), like a model server that times out."""
+
+    name, model_id = "flaky", "flaky"
+
+    def __init__(self, fail_on):
+        self.fail_on, self.calls = fail_on, 0
+
+    def describe(self, image):
+        self.calls += 1
+        if self.calls in self.fail_on:
+            raise TimeoutError("model did not answer")
+        return VLMResult(caption="A red car parked in the driveway.")
+
+
+def test_one_failed_vlm_call_does_not_lose_the_clip(clip, prop, tmp_path):
+    index = FrameIndex(":memory:")
+    rep = ingest_video(clip, prop, index, FlakyVLM({2}), datetime(2026, 11, 30, 10), every_s=0.2, min_change=0,
+                       out_dir=tmp_path, embed=False)
+    assert rep.keyframes == 20 and index.count("frames") == 20
+    assert [bool(r.caption) for r in rep.records[:3]] == [True, False, True]
+
+
+def test_a_dead_vlm_stops_early_and_keeps_what_was_indexed(clip, prop, tmp_path):
+    index, vlm = FrameIndex(":memory:"), FlakyVLM(set(range(4, 100)))
+    rep = ingest_video(clip, prop, index, vlm, datetime(2026, 11, 30, 10), every_s=0.2, min_change=0,
+                       out_dir=tmp_path, embed=False)
+    assert vlm.calls == 8                          # 3 good, then 5 failures in a row
+    assert rep.records[2].caption and (tmp_path / "clip_flaky" / "report.json").exists()
+
+
+def test_ingest_names_the_mistake(clip, prop, tmp_path):
+    index = FrameIndex(":memory:")
+    for path, zone, message in ((tmp_path / "no.mp4", "parking", "video not found"), (clip, "roof", "not on the site map")):
+        with pytest.raises(ConfigError, match=message):
+            ingest_video(path, prop, index, FlakyVLM(set()), datetime(2026, 11, 30, 10), zone=zone, out_dir=tmp_path)
