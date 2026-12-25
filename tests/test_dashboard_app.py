@@ -67,3 +67,26 @@ def test_bad_index_path_shows_an_error_not_a_crash(monkeypatch, tmp_path):
     assert not at.exception
     assert at.error and "nightwing run" in at.error[0].value
 
+
+
+def test_a_live_index_with_a_few_minutes_of_footage_renders(monkeypatch, tmp_path):
+    """Less than an hour of data once crashed the replay tab: a slider cannot span a single value."""
+    from datetime import datetime, timedelta
+
+    from nightwing.agent.llm import LLMChoice
+    from nightwing.models import Frame
+    from nightwing.service.live import LiveService
+
+    svc = LiveService(tmp_path / "live.db", llm=LLMChoice("offline", None, None, "test"))
+    svc.ingest([], [(None, Frame(frame_id=0, ts=datetime(2026, 11, 30, 10) + timedelta(seconds=4 * i),
+                                 description="Grey smoke rising at the warehouse.")) for i in range(5)])
+    monkeypatch.setenv("NIGHTWING_LLM", "offline")
+    monkeypatch.setattr(sys, "argv", ["app.py", "--db", str(tmp_path / "live.db")])
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+def test_the_page_loads_nothing_from_other_hosts():
+    source = Path(APP).read_text()
+    assert "http://" not in source and "https://" not in source

@@ -26,9 +26,11 @@ from nightwing.agent import summarizer
 from nightwing.agent.analyst import SecurityAnalyst
 from nightwing.agent.llm import make_chat_model
 from nightwing.agent.toolkit import AnalystToolkit
-from nightwing.config import DEFAULT_DB, RESULTS_DIR, ROOT, load_dotenv, resolve
+from nightwing.config import DATA_DIR, DEFAULT_DB, RESULTS_DIR, ConfigError, load_dotenv, resolve
 from nightwing.dashboard import scene3d
-from nightwing.indexing.store import FrameIndex
+from nightwing.indexing.store import FrameIndex, ts_str
+from nightwing.logs import setup_logging
+from nightwing.rules.engine import load_rules
 from nightwing.site import PropertyMap
 
 ASSETS = Path(__file__).parent / "assets"
@@ -36,6 +38,7 @@ LOGO_SVG = ASSETS / "nightwing_logo.svg"
 LOGO_PNG = ASSETS / "nightwing_logo.png"
 
 load_dotenv()
+setup_logging()
 st.set_page_config(page_title="Nightwing · Drone security analyst", page_icon=str(LOGO_PNG), layout="wide",
                    initial_sidebar_state="expanded")
 
@@ -49,10 +52,10 @@ PROVIDERS = {"auto": "Auto (from .env)", "ollama": "Local · Ollama", "gemini": 
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+/* local fonts only: the page must not call out to a font CDN */
 :root { --nw-bg: #0b0e13; --nw-card: #131821; --nw-card2: #182030; --nw-line: #232b38; --nw-line2: #2e3a4c;
         --nw-ink: #e6e8eb; --nw-ink2: #94a0b0; --nw-accent: #3987e5; --nw-accent2: #7cb4f5;
-        --nw-font: 'Inter', 'Source Sans Pro', -apple-system, 'Segoe UI', sans-serif;
+        --nw-font: 'Inter', 'Source Sans', -apple-system, 'Segoe UI', sans-serif;
         --nw-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace; }
 html, body, .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button,
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp [data-testid="stMarkdownContainer"] { font-family: var(--nw-font); }
@@ -213,7 +216,7 @@ def _warm(chat) -> None:
         pass
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=15)       # short, because a live index keeps growing
 def query_df(db: str, sql: str, params: tuple = ()) -> pd.DataFrame:
     rows = load_toolkit(db).index.query(sql, params)
     return pd.DataFrame([dict(r) for r in rows])
@@ -224,7 +227,7 @@ def security_indexes() -> list[str]:
     """Indexes under data/ that hold patrol footage (several sorties of telemetry); single-clip video indexes and
     scratch/test DBs are left out."""
     out = []
-    for p in sorted((ROOT / "data").glob("*.db")):
+    for p in sorted(DATA_DIR.glob("*.db")):
         if p.stem.startswith(("test", "check", "dryrun", "tmp")):
             continue
         try:
@@ -239,11 +242,8 @@ def security_indexes() -> list[str]:
 @st.cache_data(show_spinner=False)
 def rule_count() -> int:
     try:
-        import yaml
-
-        doc = yaml.safe_load((ROOT / "config" / "rules.yaml").read_text())
-        return sum(len(v) for v in doc.values() if isinstance(v, list))
-    except Exception:  # noqa: BLE001 - informational only
+        return len(load_rules())
+    except ConfigError:      # informational only
         return 0
 
 
@@ -369,12 +369,14 @@ if not Path(db).exists():
 try:
     tk = load_toolkit(db)
     idx, prop = tk.index, tk.prop
-    span = idx.time_span()
+    span = tk.span()
+    live = idx.get_meta("source") == "live"
 except Exception as exc:  # noqa: BLE001 - a broken or foreign DB should not crash the page
     st.error(f"Could not open `{Path(db).name}` as a Nightwing index ({type(exc).__name__}: {exc}).")
     st.stop()
 if span is None:
-    st.warning("The index is empty. Run `nightwing run` to fill it.")
+    st.warning("No frames yet. Send some to the running service, then reload." if live else
+               "The index is empty. Run `nightwing run` to fill it.")
     st.stop()
 
 stats = tk.search.stats()
@@ -436,7 +438,8 @@ with tabs[0]:
     with left:
         section("Where activity happened", "column height = distinct people and vehicles seen per zone")
         act = query_df(db, "SELECT zone, COUNT(DISTINCT entity_id) AS n FROM detections "
-                           "WHERE entity_id IS NOT NULL AND object_class != 'animal' GROUP BY zone")
+                           "WHERE entity_id IS NOT NULL AND object_class != 'animal' AND ts >= ? GROUP BY zone",
+                       (ts_str(span[0]),))
         by_zone = dict(zip(act["zone"], act["n"], strict=True)) if not act.empty else {}
         worst: dict[str, str] = {}
         for a in alerts:
@@ -456,7 +459,7 @@ with tabs[0]:
 
     section("Activity by hour", "distinct entities seen in each hour of the day")
     det = query_df(db, "SELECT substr(ts, 1, 13) AS hour, object_class, COUNT(DISTINCT entity_id) AS n "
-                       "FROM detections WHERE entity_id IS NOT NULL GROUP BY 1, 2")
+                       "FROM detections WHERE entity_id IS NOT NULL AND ts >= ? GROUP BY 1, 2", (ts_str(span[0]),))
     if not det.empty:
         det["cls"] = det["object_class"].where(det["object_class"].isin(["vehicle", "person"]), "other")
         det = det.groupby(["hour", "cls"], as_index=False)["n"].sum()
@@ -478,8 +481,9 @@ with tabs[0]:
 with tabs[1]:
     hours = int((span[1] - span[0]).total_seconds() // 3600) + 1
     c1, c2, c3 = st.columns([4, 1.2, 1.2])
-    h0 = c1.slider("Window start (hours into the footage)", 0, max(0, hours - 1), min(18, max(0, hours - 1)),
-                   help="18 h in = midnight on the scripted day: the loitering incident.")
+    # a slider needs at least two positions, and a new index may hold less than an hour
+    h0 = c1.slider("Window start (hours into the footage)", 0, hours - 1, hours - 1 if live else min(18, hours - 1),
+                   help=None if live else "18 h in = midnight on the scripted day: the loitering incident.") if hours > 1 else 0
     dur = c2.selectbox("Window", [15, 30, 60, 120], index=1, format_func=lambda m: f"{m} min")
     view = c3.segmented_control("View", ["3D", "2D"], default="3D") or "3D"
     w0 = span[0] + timedelta(hours=h0)
@@ -540,8 +544,9 @@ with tabs[1]:
         if win_alerts:
             alert_feed(win_alerts, with_rec=False, height=260)
         else:
-            st.markdown('<div class="nw-empty">No alerts in this window. Try 18 h in: midnight, when the loitering '
-                        'incident happens.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nw-empty">No alerts in this window.'
+                        + ('' if live else ' Try 18 h in: midnight, when the loitering incident happens.')
+                        + '</div>', unsafe_allow_html=True)
         section("Frames", "newest first")
         only_active = st.toggle("Only frames with objects", value=True)
         frames = idx.query("SELECT frame_id, ts, description, n_objects FROM frames WHERE ts >= ? AND ts < ? "
@@ -600,7 +605,7 @@ with tabs[2]:
 
     # CLIP text-to-image search: on this index if it has embeddings, else on the real-video index
     sem_db = db if idx.count("embeddings") else next(
-        (str(p) for p in [ROOT / "data" / "video.db"] if p.exists()), None)
+        (str(p) for p in [DATA_DIR / "video.db"] if p.exists()), None)
     if sem_db:
         section("Semantic search over real drone frames", f"CLIP image embeddings · {Path(sem_db).name}")
         with st.form("nw_sem", border=False):
@@ -748,7 +753,7 @@ with tabs[4]:
 # --------------------------------------------------------------- flight safety
 with tabs[5]:
     tel = query_df(db, "SELECT ts, mission_id, x_m, y_m, alt_m, battery_pct, wind_mps, gps_sats, link_quality "
-                       "FROM telemetry WHERE mode != 'docked'")
+                       "FROM telemetry WHERE mode != 'docked' AND ts >= ?", (ts_str(span[0]),))
     if tel.empty:
         st.markdown('<div class="nw-empty">No flight telemetry in this index.</div>', unsafe_allow_html=True)
     else:
