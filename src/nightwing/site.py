@@ -11,17 +11,18 @@ from __future__ import annotations
 
 import math
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import datetime, time
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import yaml
 
+from .config import ConfigError, property_path
 from .models import Detection, Entity, Telemetry
 
 EARTH_M_PER_DEG = 111_320.0
-DEFAULT_PROPERTY = Path(__file__).resolve().parents[2] / "config" / "property.yaml"
 
 Point = tuple[float, float]
 
@@ -91,11 +92,22 @@ class PropertyMap:
     # ------------------------------------------------------------------ loading
     @classmethod
     def load(cls, path: str | Path | None = None) -> PropertyMap:
-        data = yaml.safe_load(Path(path or DEFAULT_PROPERTY).read_text())
-        return cls.from_dict(data)
+        p = Path(path) if path else property_path()
+        try:
+            data = yaml.safe_load(p.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError) as exc:
+            raise ConfigError(f"cannot read {p}: {exc}") from exc
+        try:
+            return cls.from_dict(data)
+        except ConfigError as exc:
+            raise ConfigError(f"{p}: {exc}") from exc
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> PropertyMap:
+        """Build and validate a site. Raises ConfigError naming everything that is wrong."""
+        problems = _property_problems(data)
+        if problems:
+            raise ConfigError("; ".join(problems))
         zones = {
             key: Zone(
                 key=key,
@@ -105,7 +117,7 @@ class PropertyMap:
             )
             for key, z in data["zones"].items()
         }
-        quiet = data.get("quiet_hours", {})
+        quiet = data.get("quiet_hours") or {}
         return cls(
             name=data.get("name", "Property"),
             origin_lat=float(data["origin"]["lat"]),
@@ -115,9 +127,9 @@ class PropertyMap:
             dock=(float(data.get("dock", {}).get("x", 0)), float(data.get("dock", {}).get("y", 0))),
             quiet_start=_parse_hhmm(quiet.get("start", "22:00")),
             quiet_end=_parse_hhmm(quiet.get("end", "06:00")),
-            limits=FlightLimits(**data.get("flight_limits", {})),
-            allowlist=[KnownEntity(**e) for e in data.get("allowlist", [])],
-            watchlist=[KnownEntity(**e) for e in data.get("watchlist", [])],
+            limits=FlightLimits(**(data.get("flight_limits") or {})),
+            allowlist=[KnownEntity(**e) for e in data.get("allowlist") or []],
+            watchlist=[KnownEntity(**e) for e in data.get("watchlist") or []],
             timezone=data.get("timezone", "UTC"),
         )
 
@@ -157,6 +169,15 @@ class PropertyMap:
         return self.zone_at(gx, gy)
 
     # -------------------------------------------------------------------- time
+    def to_local_time(self, ts: datetime) -> datetime:
+        """Timestamps inside the pipeline are naive site-local time, because quiet hours are.
+
+        Anything that carries a UTC offset is converted; a naive value is taken as already local.
+        """
+        if ts.tzinfo is None:
+            return ts
+        return ts.astimezone(ZoneInfo(self.timezone)).replace(tzinfo=None)
+
     def is_quiet(self, ts: datetime) -> bool:
         now = ts.time()
         if self.quiet_start <= self.quiet_end:
@@ -219,6 +240,70 @@ def bearing_deg(x1: float, y1: float, x2: float, y2: float) -> float:
 def _parse_hhmm(value: str) -> time:
     hh, mm = str(value).split(":")
     return time(int(hh), int(mm))
+
+
+_MATCH_KEYS = {"object_class", "subtype", "color", "make", "model", "plate", "descriptors"}
+
+
+def _property_problems(data: Any) -> list[str]:
+    if not isinstance(data, dict):
+        return ["the file is empty or not a YAML mapping"]
+    out: list[str] = []
+
+    def polygon(name: str, value: Any) -> None:
+        try:
+            pts = [(float(x), float(y)) for x, y in value]
+        except (TypeError, ValueError):
+            out.append(f"{name} must be a list of [x, y] pairs in metres")
+            return
+        if len(pts) < 3:
+            out.append(f"{name} needs at least 3 points, has {len(pts)}")
+
+    origin = data.get("origin")
+    try:
+        lat, lon = float(origin["lat"]), float(origin["lon"])
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            out.append(f"origin ({lat}, {lon}) is not a valid latitude/longitude")
+    except (TypeError, KeyError, ValueError):
+        out.append("origin must have numeric lat and lon")
+
+    zones = data.get("zones")
+    if not isinstance(zones, dict) or not zones:
+        out.append("zones must define at least one zone")
+    else:
+        for key, z in zones.items():
+            polygon(f"zones.{key}.polygon", z.get("polygon") if isinstance(z, dict) else None)
+    polygon("geofence", data.get("geofence"))
+
+    known_limits = {f.name for f in fields(FlightLimits)}
+    limits = data.get("flight_limits") or {}
+    for key, value in limits.items():
+        if key not in known_limits:
+            out.append(f"flight_limits.{key} is not a known limit (expected {', '.join(sorted(known_limits))})")
+        elif not isinstance(value, (int, float)):
+            out.append(f"flight_limits.{key} must be a number")
+
+    quiet = data.get("quiet_hours") or {}
+    for edge in ("start", "end"):
+        if edge in quiet:
+            try:
+                _parse_hhmm(quiet[edge])
+            except ValueError:
+                out.append(f'quiet_hours.{edge} must be a quoted "HH:MM" string, got {quiet[edge]!r}')
+    try:
+        ZoneInfo(str(data.get("timezone", "UTC")))
+    except (ValueError, OSError, LookupError):
+        out.append(f"timezone {data.get('timezone')!r} is not an IANA name such as Europe/London")
+
+    for group in ("allowlist", "watchlist"):
+        for i, e in enumerate(data.get(group) or []):
+            match = e.get("match") if isinstance(e, dict) else None
+            if not isinstance(match, dict) or not match or "label" not in e:
+                out.append(f"{group}[{i}] needs a label and a non-empty match")
+                continue
+            for key in sorted(set(match) - _MATCH_KEYS):
+                out.append(f"{group}[{i}].match.{key} is not an attribute (expected {', '.join(sorted(_MATCH_KEYS))})")
+    return out
 
 
 def _norm_plate(p: str) -> str:
