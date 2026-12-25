@@ -1,0 +1,62 @@
+# The live service and its dashboard for one site.
+#
+#   cp .env.example .env      # set NIGHTWING_API_KEY
+#   docker compose up -d
+#   docker compose --profile llm up -d    # also run Ollama for the local analyst model
+#
+# Ports are published on loopback only. To reach them from elsewhere, put a reverse proxy with
+# TLS in front (and a login for the dashboard, which has none): see docs/DEPLOYMENT.md.
+
+x-nightwing: &nightwing
+  build: .
+  image: nightwing:local
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - data:/data
+    - ./config:/config:ro
+
+services:
+  api:
+    <<: *nightwing
+    environment: &env
+      NIGHTWING_CONFIG_DIR: /config
+      NIGHTWING_API_KEY: ${NIGHTWING_API_KEY:?set NIGHTWING_API_KEY in .env}
+      NIGHTWING_LLM: ${NIGHTWING_LLM:-auto}
+      NIGHTWING_MODEL: ${NIGHTWING_MODEL:-}
+      OLLAMA_HOST: ${NIGHTWING_DOCKER_OLLAMA:-http://ollama:11434}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      NIGHTWING_WEBHOOK_URL: ${NIGHTWING_WEBHOOK_URL:-}
+      NIGHTWING_WEBHOOK_MIN_SEVERITY: ${NIGHTWING_WEBHOOK_MIN_SEVERITY:-high}
+      NIGHTWING_RETENTION_DAYS: ${NIGHTWING_RETENTION_DAYS:-30}
+    ports: ["127.0.0.1:8000:8000"]
+    stop_grace_period: 30s      # time to deliver queued webhooks and write the last batch
+
+  dashboard:
+    <<: *nightwing
+    command: ["nightwing", "dashboard", "--host", "0.0.0.0", "--db", "/data/data/live.db"]
+    environment:
+      <<: *env
+      HOME: /tmp
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [llm]
+    restart: unless-stopped
+    volumes: ["ollama:/root/.ollama"]
+
+volumes:
+  data:
+  ollama:
