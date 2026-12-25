@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Nightwing - Drone Security Analyst Agent - Technical report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+  /* ---------- page frame ---------- */
+  @page {
+    size: A4; margin: 21mm 18mm 19mm 18mm;
+    @top-left { content: "PROJECT NIGHTWING"; font-family: Inter, Arial, sans-serif; font-size: 7pt; font-weight: 700;
+                letter-spacing: 0.14em; color: #2f74d0; vertical-align: bottom; padding-bottom: 5mm; }
+    @top-right { content: "Technical report · Drone security analyst agent"; font-family: Inter, Arial, sans-serif;
+                 font-size: 7pt; color: #9aa3af; vertical-align: bottom; padding-bottom: 5mm; }
+    @bottom-left { content: "Sathwik Naag Sankuru · Project Nightwing"; font-family: Inter, Arial, sans-serif;
+                   font-size: 7pt; color: #9aa3af; vertical-align: top; padding-top: 5mm; }
+    @bottom-right { content: counter(page) "  /  " counter(pages); font-family: Inter, Arial, sans-serif; font-size: 7.5pt;
+                    font-weight: 600; color: #4b5563; vertical-align: top; padding-top: 5mm; }
+  }
+  @page cover { margin: 0; @top-left { content: none } @top-right { content: none }
+                @bottom-left { content: none } @bottom-right { content: none } }
+
+  :root { --ink:#111827; --ink2:#4b5563; --ink3:#6b7280; --rule:#e5e9f0; --rule2:#d5dce7; --accent:#2f74d0;
+          --accent2:#1f5fb8; --soft:#f4f7fb; --tint:#eef4fd; --crit:#d03b3b; --navy:#0b111b; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Source Serif 4", Charter, Georgia, serif; color: var(--ink); font-size: 10pt; line-height: 1.55;
+         margin: 0; background: #fff; font-optical-sizing: auto; }
+  h1, h2, h3, h4, table, figcaption, .kpi, .toc, .qa, .callout b, .panel, .vcard, .vid, .tag, .lead-in, .eyebrow {
+    font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent2); text-decoration: none; }
+  b, strong { font-weight: 600; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 9pt; padding-left: 15pt; }
+  li { margin-bottom: 3pt; }
+  li::marker { color: var(--accent); font-family: Inter, Arial, sans-serif; font-weight: 600; }
+
+  /* ---------- headings ---------- */
+  h2 { font-size: 17pt; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; margin: 26pt 0 10pt;
+       padding-bottom: 7pt; border-bottom: 1px solid var(--rule2); break-after: avoid; display: flex; align-items: baseline; gap: 10pt; }
+  h2 .no { font-size: 9.5pt; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px;
+           padding: 2.5pt 6pt; letter-spacing: 0.04em; position: relative; top: -2pt; font-variant-numeric: tabular-nums; }
+  h2.major { break-before: page; margin-top: 0; }
+  h3 { font-size: 11.6pt; font-weight: 700; letter-spacing: -0.01em; margin: 17pt 0 6pt; break-after: avoid; color: var(--ink); }
+  h3 .no { color: var(--accent); margin-right: 6pt; font-variant-numeric: tabular-nums; }
+  h4 { font-size: 8pt; font-weight: 700; margin: 12pt 0 4pt; color: var(--accent2); letter-spacing: 0.12em;
+       text-transform: uppercase; break-after: avoid; }
+
+  /* ---------- code and logs ---------- */
+  code { font-family: "JetBrains Mono", Menlo, monospace; font-size: 8pt; background: #eff3f8; color: #1d3b66;
+         padding: 0.5pt 3.5pt; border-radius: 3px; }
+  pre { font-family: "JetBrains Mono", Menlo, monospace; font-size: 7.2pt; line-height: 1.55; background: var(--navy);
+        color: #cfd8e3; padding: 10pt 12pt; border-radius: 7px; white-space: pre-wrap; break-inside: avoid;
+        margin: 6pt 0 11pt; border: 1px solid #1c2636; }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  pre .ts { color: #7f93ad; } pre .log { color: #8b9bb0; } pre .alert { color: #e6edf5; font-weight: 600; }
+  pre .s-critical { color: #ff7a7a; font-weight: 600; } pre .s-high { color: #f6a27a; font-weight: 600; }
+  pre .s-medium { color: #f7c95c; font-weight: 600; } pre .s-low { color: #8bb8f0; font-weight: 600; }
+  pre .rec { color: #7cc4a3; } pre .cm { color: #6f8199; }
+
+  /* ---------- tables ---------- */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 6pt 0 12pt; font-size: 8.1pt; line-height: 1.42;
+          border: 1px solid var(--rule2); border-radius: 7px; overflow: hidden; }
+  tr { break-inside: avoid; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { text-align: left; font-weight: 700; font-size: 6.9pt; letter-spacing: 0.06em; text-transform: uppercase; color: #3b4a60;
+       background: #eef2f8; border-bottom: 1px solid var(--rule2); padding: 5pt 7pt; }
+  td { border-bottom: 1px solid #edf0f5; padding: 4.5pt 7pt; vertical-align: top; color: #1f2937; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #fafbfd; }
+  table.num td:not(:first-child), table.num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  td code { font-size: 7.4pt; }
+
+  /* ---------- figures ---------- */
+  figure { margin: 8pt 0 14pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; border-radius: 6px; }
+  figcaption { font-size: 7.9pt; line-height: 1.45; color: var(--ink3); margin-top: 5pt; }
+  figcaption b:first-child { color: var(--ink); }
+  figure.center-fig { width: 80%; margin: 6pt auto 14pt; }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt 14pt; margin: 10pt 0 12pt; }
+  .dgrid figure { margin: 0; }
+  .dgrid img { border: 1px solid var(--rule2); box-shadow: 0 2px 8px rgba(15, 23, 42, .10); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: start; }
+  .mermaid { break-inside: avoid; margin: 8pt 0 6pt; text-align: center; padding: 8pt; border: 1px solid var(--rule);
+             border-radius: 8px; background: linear-gradient(180deg, #fbfcfe, #f6f8fc); }
+  .mermaid svg { max-width: 100% !important; max-height: 118mm; height: auto; }
+  .mermaid.tall svg { max-height: 150mm; }
+
+  /* ---------- callouts, Q&A, VLM cards ---------- */
+  .callout { position: relative; background: linear-gradient(180deg, #f5f9ff, #edf4fd); border: 1px solid #d4e3f7;
+             border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 9pt 12pt; margin: 8pt 0 12pt;
+             break-inside: avoid; font-size: 10.2pt; }
+  .callout b:first-child { display: block; font-size: 7pt; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent2);
+                           font-weight: 700; margin-bottom: 3pt; }
+  .qa { border: 1px solid var(--rule2); border-radius: 8px; margin: 7pt 0; break-inside: avoid; font-size: 8.6pt;
+        line-height: 1.5; overflow: hidden; }
+  .qa .q { font-weight: 700; font-size: 8.6pt; padding: 6pt 10pt; background: #f1f5fb; border-bottom: 1px solid var(--rule); }
+  .qa .q::before { content: "Q"; display: inline-block; width: 13pt; height: 13pt; line-height: 13pt; text-align: center;
+                   background: var(--accent); color: #fff; border-radius: 3px; font-size: 7pt; margin-right: 7pt; }
+  .qa .a { padding: 7pt 10pt 2pt; color: #1f2937; }
+  .qa .meta { font-family: "JetBrains Mono", Menlo, monospace; font-size: 6.6pt; color: #5b8a6f; padding: 3pt 10pt 7pt; }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0 12pt; }
+  .vcard { border: 1px solid var(--rule2); border-radius: 8px; padding: 6pt; break-inside: avoid; font-size: 7.6pt; line-height: 1.4; }
+  .vcard img { width: 100%; border-radius: 5px; margin-bottom: 5pt; }
+  .vcard .cap { margin-bottom: 3pt; color: #374151; }
+  .vcard .cap b { color: var(--accent2); }
+  .tag { font-size: 6.8pt; font-weight: 700; padding: 0.5pt 4.5pt; border-radius: 3px; color: #fff; letter-spacing: 0.04em; }
+  .crit { background: var(--crit); } .high { background: #e57745; } .med { background: #c98500; } .low { background: #5d9be6; }
+  .muted { color: var(--ink3); font-size: 9pt; }
+  .pb { break-before: page; }
+  p:has(+ pre), p:has(+ table), p:has(+ figure) { break-after: avoid; }
+
+  /* ---------- cover ---------- */
+  .cover { page: cover; width: 210mm; height: 297mm; position: relative; overflow: hidden; color: #e8eef6; break-after: page;
+           background: radial-gradient(170mm 120mm at 85% 8%, rgba(57,135,229,.30), transparent 65%),
+                       linear-gradient(180deg, #0f1724 0%, #0a0f17 100%);
+           font-family: Inter, -apple-system, Arial, sans-serif; }
+  .cover .inner { position: absolute; inset: 0; padding: 20mm 22mm 18mm; display: flex; flex-direction: column; }
+  .cover .top { display: flex; justify-content: space-between; align-items: center; }
+  .cover .brand { display: flex; align-items: center; gap: 9pt; }
+  .cover .brand img { width: 30px; height: 30px; }
+  .cover .brand span { font-size: 8pt; font-weight: 800; letter-spacing: 0.22em; color: #ffffff; }
+  .cover .doc { font-size: 7.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #8193ab; font-weight: 600; }
+  .cover .kicker { margin-top: 24mm; font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: #6fa8ee; }
+  .cover h1 { font-size: 44pt; line-height: 1.0; letter-spacing: -0.035em; font-weight: 800; margin: 7pt 0 0; color: #ffffff; }
+  .cover .sub { font-size: 17pt; font-weight: 500; letter-spacing: -0.01em; color: #a9c8ef; margin-top: 6pt; }
+  .cover .rule { width: 34pt; height: 3px; border-radius: 2px; background: #3987e5; margin: 14pt 0 12pt; }
+  .cover .lede { font-size: 10.5pt; line-height: 1.6; color: #9fb0c5; max-width: 128mm; margin: 0; }
+  .cover .hero { margin: 6mm 0 6mm; height: 106mm; display: flex; justify-content: center; }
+  .cover .hero .frame { position: relative; height: 100%; }
+  .cover .hero img { height: 100%; width: auto; display: block; }
+  .cover .hero .frame::after { content: ""; position: absolute; inset: -1px;
+      background: linear-gradient(180deg, #0c121c 0%, rgba(12,18,28,0) 12%, rgba(12,18,28,0) 88%, #0b1019 100%); }
+  .cover .kpis { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr);
+                 border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  .cover .kpi { padding: 10pt 0 10pt 12pt; border-left: 1px solid rgba(255,255,255,.10); }
+  .cover .kpi:first-child { border-left: none; padding-left: 0; }
+  .cover .kpi b { display: block; font-size: 20pt; font-weight: 800; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+  .cover .kpi span { display: block; font-size: 7.4pt; color: #8fa2ba; margin-top: 2pt; }
+  .cover .meta { margin-top: 9mm; display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; gap: 12pt; }
+  .cover .meta div { font-size: 8.2pt; line-height: 1.5; color: #d7e0ea; }
+  .cover .meta small { display: block; font-size: 6.6pt; letter-spacing: 0.15em; text-transform: uppercase; color: #6f829b; font-weight: 700; margin-bottom: 2pt; }
+  .cover .meta a { color: #9ec7ff; }
+
+  /* ---------- contents page ---------- */
+  .eyebrow { font-size: 7.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4pt; }
+  .toc-title { font-family: Inter, Arial, sans-serif; font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8pt; }
+  .toc { font-size: 9.4pt; margin: 0 0 12pt; }
+  .toc a { color: var(--ink); display: flex; align-items: baseline; gap: 6pt; }
+  .toc .l1 { font-weight: 650; padding: 4pt 0 1.5pt; margin-top: 2pt; border-top: 1px solid var(--rule); }
+  .toc .l1:first-child { border-top: none; }
+  .toc .l2 { font-size: 8.4pt; color: var(--ink2); padding: 0.6pt 0 0.6pt 25pt; }
+  .toc .l2 a { color: var(--ink2); }
+  .toc .no { width: 19pt; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .toc .l2 .no { width: auto; min-width: 19pt; font-weight: 600; }
+  .toc .fill { flex: 1; border-bottom: 1px dotted #c3cad6; transform: translateY(-3pt); }
+  .toc .pg { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink2); min-width: 12pt; text-align: right; }
+  .panel { border: 1px solid var(--rule2); border-radius: 10px; overflow: hidden; break-inside: avoid; }
+  .panel .ph { background: var(--navy); color: #fff; padding: 7pt 12pt; font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .panel .pb2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .panel .cell { padding: 9pt 12pt; font-size: 8.3pt; line-height: 1.5; border-top: 1px solid var(--rule); }
+  .panel .cell:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .panel .cell small { display: block; font-size: 6.8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); font-weight: 700; margin-bottom: 2pt; }
+  .panel .cell code { font-size: 7.3pt; }
+
+  /* ---------- demo video cards ---------- */
+  .arch { margin: 8pt 0 12pt; font-family: Inter, Arial, sans-serif; break-inside: avoid; }
+  .arch .lane { border-radius: 9px; padding: 6pt 8pt 8pt; border: 1px solid; }
+  .arch .lbl { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 5pt; }
+  .arch .row { display: flex; gap: 5pt; align-items: stretch; }
+  .arch .row.two-up > .bx { flex: 1; }
+  .arch .row.col { flex-direction: column; }
+  .arch .row i { font-style: normal; align-self: center; font-weight: 800; font-size: 11pt; color: #8a97ab; }
+  .arch .bx { flex: 1; background: #fff; border: 1px solid #d5dce7; border-radius: 6px; padding: 5pt 6pt; min-width: 0; }
+  .arch .bx.wide { flex: 1.7; }
+  .arch .bx b { display: block; font-size: 8.2pt; font-weight: 700; color: #111827; }
+  .arch .bx small { display: block; font-size: 6.9pt; line-height: 1.35; color: #5b6576; margin-top: 1.5pt; }
+  .arch .arr { text-align: center; font-size: 8pt; color: #8a97ab; line-height: 1; margin: 3pt 0; letter-spacing: 3pt; }
+  .arch .split { display: grid; grid-template-columns: 2.35fr 1fr; gap: 8pt; }
+  .arch .l-in { background: #f6f7fa; border-color: #dde2ea; } .arch .l-in .lbl { color: #5b6576; }
+  .arch .l-hot { background: #eef4fd; border-color: #c7daf5; } .arch .l-hot .lbl { color: #1f5fb8; }
+  .arch .l-hot .bx { border-color: #c7daf5; }
+  .arch .l-store { background: #f3f5f8; border-color: #dde2ea; } .arch .l-store .lbl { color: #4b5563; }
+  .arch .l-an { background: #f3f0fd; border-color: #d9d0f6; } .arch .l-an .lbl { color: #5b3fc4; }
+  .arch .l-out { background: #fdf1f0; border-color: #f3cfcb; } .arch .l-out .lbl { color: #b42f2f; }
+  .arch .l-ui { background: #f6f7fa; border-color: #dde2ea; } .arch .l-ui .lbl { color: #5b6576; }
+  .vref { font-family: Inter, Arial, sans-serif; font-size: 7.4pt; font-weight: 700; color: #fff !important; background: var(--accent);
+          padding: 1pt 5pt; border-radius: 3px; white-space: nowrap; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "base",
+    themeVariables: { fontFamily: "Inter, Helvetica Neue, Arial, sans-serif", fontSize: "15px",
+      primaryColor: "#eef4fd", primaryBorderColor: "#2f74d0", primaryTextColor: "#111827",
+      lineColor: "#5b6b82", secondaryColor: "#f4f7fb", tertiaryColor: "#ffffff",
+      clusterBkg: "#f7f9fc", clusterBorder: "#c9d5e6", edgeLabelBackground: "#ffffff" },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: "basis" } });
+</script>
+</head>
+<body>
+
+<section class="cover">
+  <div class="inner">
+    <div class="top">
+      <div class="brand"><img src="../src/nightwing/dashboard/assets/nightwing_logo.svg" alt=""><span>NIGHTWING</span></div>
+      <div class="doc">Technical report · December 2026</div>
+    </div>
+    <div class="kicker">Open source · MIT licence</div>
+    <h1>Project Nightwing</h1>
+    <div class="sub">A drone security analyst agent</div>
+    <div class="rule"></div>
+    <p class="lede">Turns a docked drone's telemetry and video into real-time security and safety alerts, a searchable frame-by-frame index, and an analyst you can question in plain English. Runs fully on-device by default.</p>
+    <div class="hero"><div class="frame"><img src="figures/cover_hero.jpg" alt="3D replay of the midnight loitering incident"></div></div>
+    <div class="kpis">
+      <div class="kpi"><b>15 / 15</b><span>expected alerts fired</span></div>
+      <div class="kpi"><b>0.956</b><span>detection F1</span></div>
+      <div class="kpi"><b>99.9%</b><span>zone accuracy, geo only</span></div>
+      <div class="kpi"><b>~1.1k</b><span>tokens of agent context</span></div>
+    </div>
+    <div class="meta">
+      <div><small>Author</small>Sathwik Naag Sankuru<br><a href="https://github.com/SathOps">github.com/SathOps</a></div>
+      <div><small>Repository</small><a href="https://github.com/SathOps/project-nightwing">github.com/SathOps/project-nightwing</a></div>
+      <div><small>Version</small>1.0.0</div>
+    </div>
+  </div>
+</section>
+
+<div class="toc-title">Contents</div>
+{{TOC}}
+<div class="panel">
+  <div class="ph">At a glance</div>
+  <div class="pb2">
+    <div class="cell"><small>What it is</small>An agent for a docked patrol drone: deterministic real-time alerts, a frame-by-frame SQLite index, and a LangChain analyst on a local LLM, with Gemini or Claude optional.</div>
+    <div class="cell"><small>Deploy it</small>An HTTP service with authentication, metrics, webhooks and retention; <code>docker compose up</code> starts it with the dashboard.</div>
+    <div class="cell"><small>Run it</small><code>pip install -e ".[all]"</code> then <code>nightwing run</code>, <code>nightwing chat</code>, <code>nightwing dashboard</code>. No key or GPU needed.</div>
+    <div class="cell"><small>Evidence</small>An automated test suite, a ground-truth evaluator, noise and ablation sweeps, a 200k-frame benchmark, and real footage through three VLM backends.</div>
+  </div>
+</div>
+
+<h2>1. Summary</h2>
+<p>Nightwing is an agent that watches a docked drone's telemetry and video, logs what it sees with context, raises real-time alerts, indexes footage frame by frame, summarises it and answers follow-up questions. I spent most of my effort on two things that I think decide whether a system like this is useful in practice: <b>keeping the alert path deterministic and fast</b>, and <b>measuring everything against ground truth</b> instead of judging it by eye.</p>
+<p>The system has two halves. A real-time path parses each frame, places detections on the property map by projecting the camera's line of sight from telemetry, re-identifies vehicles and people across patrol passes, and evaluates 15 declarative rules. It takes about 20 µs per frame and never waits for a language model. An analyst path sits on top of a SQLite index of every frame: a LangChain tool-calling agent, given a bounded situation brief instead of raw footage, answers questions, writes the one-sentence summary and recommends actions. It runs on a local 7B model by default, can switch to Gemini or Claude, and falls back to a deterministic analyst when no model is available.</p>
+<p>Because no labelled drone-security dataset exists for this task, I built a simulator that flies the drone over a mapped property and renders VLM-style captions with realistic noise, keeping ground truth for every frame. That made it possible to score detection, zoning, entity resolution and alerting, to stress-test them, and to catch several bugs that looked fine in the logs. The same pipeline also runs on real drone footage through three vision-language backends.</p>
+<div class="callout"><b>One-sentence summary of the simulated day, generated by the system:</b><br>{{SUMMARY_SENTENCE}}</div>
+
+<h2>2. Problem and feature spec</h2>
+<p><b>Value to property owners.</b> A docked drone can patrol every half hour, day and night, but nobody watches the footage. Nightwing turns that footage into an always-on analyst: it alerts within seconds when something matters, remembers every visitor and how often they came, and answers questions about any moment of the day. It also watches the drone itself, raising flight-safety alerts before a fault turns into a lost aircraft.</p>
+<h4>Key requirements</h4>
+<ol>
+  <li><b>Real-time detection and alerting.</b> Process telemetry and frames as they arrive, tolerating late, duplicated or missing data. Raise security alerts (loitering, perimeter breach, after-hours presence, unknown vehicles, watchlist matches, repeat visitors, unattended objects, fire/smoke) and flight-safety alerts (battery, geofence, altitude, wind, GNSS, link), each with severity, place, evidence frames and a recommended action. <i>Acceptance:</i> every scripted incident alerts within 10 minutes and nothing else alerts.</li>
+  <li><b>Logged with context, indexed frame by frame.</b> Every frame stored with time, pose, camera zone and caption; every detection resolved to an entity with a visit history. Queryable by time, object, attribute and place in plain English. <i>Acceptance:</i> "show all truck events" returns only the truck's sightings; interactive latency at 200k frames.</li>
+  <li><b>An analyst the owner can talk to.</b> Follow-up questions with memory, a one-sentence summary, prioritised recommendations, and no invented facts. Must work without internet access. <i>Acceptance:</i> scored question set; every cited time and frame number traceable to evidence.</li>
+</ol>
+<p class="muted">The full spec, users and success metrics are in <code>docs/FEATURE_SPEC.md</code>.</p>
+
+<h2>3. Architecture</h2>
+<div class="arch">
+  <div class="lane l-in"><div class="lbl">Inputs</div>
+    <div class="row two-up">
+      <div class="bx"><b>Telemetry · 1 Hz</b><small>pose, altitude, heading, gimbal, battery, GNSS, wind, link</small></div>
+      <div class="bx"><b>Video frames</b><small>simulated captions, or keyframes from real clips described by a VLM</small></div>
+    </div></div>
+  <div class="arr">▼</div>
+  <div class="lane l-hot"><div class="lbl">Hot path · deterministic · <span style="text-transform:none;letter-spacing:0.02em">about 20 µs per frame</span></div>
+    <div class="row flow">
+      <div class="bx"><b>Reorder buffer</b><small>5 s watermark; drops duplicates</small></div><i>›</i>
+      <div class="bx"><b>Perceiver</b><small>caption parser or VLM objects, output guard</small></div><i>›</i>
+      <div class="bx"><b>Geo-projection</b><small>camera ray to ground zone</small></div><i>›</i>
+      <div class="bx"><b>Tracker</b><small>entities, visits, dwell</small></div><i>›</i>
+      <div class="bx"><b>15 rules</b><small>security + flight safety</small></div>
+    </div></div>
+  <div class="split">
+    <div><div class="arr">▼</div>
+      <div class="lane l-store"><div class="lbl">Storage and memory</div>
+        <div class="row flow">
+          <div class="bx"><b>15-minute digests</b><small>written while the pipeline runs</small></div><i>›</i>
+          <div class="bx wide"><b>SQLite index (WAL)</b><small>frames + FTS5, detections, entities, alerts, telemetry, CLIP vectors</small></div>
+        </div></div>
+      <div class="arr">▲▼</div>
+      <div class="lane l-an"><div class="lbl">Analyst path · on demand</div>
+        <div class="row flow">
+          <div class="bx wide"><b>LangChain analyst</b><small>8 tools, bounded brief, follow-up threads, grounding check</small></div><i>⇄</i>
+          <div class="bx"><b>LLM</b><small>qwen2.5 local (default), Gemini, Claude, offline</small></div>
+        </div></div>
+    </div>
+    <div><div class="arr">▼</div>
+      <div class="lane l-out"><div class="lbl">Alerts out</div>
+        <div class="row col">
+          <div class="bx"><b>Console log</b><small>severity, place, evidence frame</small></div>
+          <div class="bx"><b>JSONL + webhook</b><small>for the operator's systems</small></div>
+          <div class="bx"><b>Recommended action</b><small>from the rule, not the LLM</small></div>
+        </div></div>
+      <div class="arr">▼</div>
+      <div class="lane l-ui"><div class="lbl">Operator</div>
+        <div class="row col"><div class="bx"><b>CLI and dashboard</b><small>search, chat, 3D replay, real video</small></div></div></div>
+    </div>
+  </div>
+</div>
+<p>The defining choice is <b>two speeds</b>. Everything above the database is the hot path: deterministic, millisecond-scale and testable. Everything below it is the analyst path: on demand, seconds-scale, and allowed to use an LLM. An alert can never be delayed by a slow, rate-limited or unavailable model. The LLM adds value where judgement and language matter: explaining, summarising and recommending.</p>
+<p>The second choice is that <b>text is the contract between perception and reasoning</b>. Every frame reaches the pipeline as a caption, with a structured object list when a VLM returns JSON. That made the simulator a faithful stand-in for a VLM, lets any VLM be swapped in without touching tracking or rules, and gives full-text search and the agent the same evidence a human would read.</p>
+
+<h2>4. Assumptions</h2>
+<ul>
+  <li><b>Dataset.</b> No public dataset pairs drone-security footage with telemetry and incident labels, so the primary dataset is simulated: a 24-hour day at a fictional estate with 48 patrol sorties, 15 scripted actors and 6 injected telemetry faults, with ground truth per frame. For real footage I used two Creative Commons drone clips from Wikimedia Commons (a train station with parking, and a residential street) to exercise the VLM path.</li>
+  <li><b>Frames as text.</b> Simulated frames are text descriptions. The simulator writes them the way a VLM would, with a 6% miss rate, 15% attribute dropout (doubled in IR), 20% of captions without a location, 1.5% distractors and hallucinations, and colourless IR at night, so the downstream logic is tested against realistic imperfection.</li>
+  <li><b>Patrol model.</b> A dock-based drone flying a 6-minute perimeter patrol every 30 minutes at 35 m with a -45° gimbal, plus a longer night-watch sortie. Coverage is therefore intermittent, which shapes the tracker design.</li>
+  <li><b>Site knowledge.</b> The installer provides a zone map, quiet hours, an allowlist (owner's car, guard, gardener) and a watchlist (one flagged plate). Real deployments have this from onboarding.</li>
+  <li><b>VLM selection.</b> Local first: BLIP + CLIP as a fast baseline and qwen2.5-VL 3B via Ollama as the generative VLM, because they run on a laptop without a key; Gemini as the hosted option. Section 6 explains why.</li>
+  <li><b>No bounding boxes, no faces.</b> The prototype reasons over descriptions and attributes. It never identifies people by face; identity means "the same person in a dark hoodie", not a name.</li>
+</ul>
+
+<h2>5. How it works</h2>
+<h3>5.1 Simulator and site model</h3>
+
+<p>The property is a set of zone polygons in metres from the dock (gate, driveway, garage, lawns, warehouse, parking, three fence lines) plus a geofence. A simple but consistent flight model flies each sortie: take off, transit at 8 m/s to a stand-off point for each zone, hold with the gimbal at -45° aimed at the zone, return and land, draining the battery at about 0.025% per second.</p>
+<p>Each frame's camera ray is projected onto the ground, and the caption describes only the scripted actors inside that zone at that moment. That is what makes geo-projection testable end to end: the zone a frame describes is the zone the camera physically points at.</p>
+<p>Telemetry faults are injected on top: an altitude excursion, wind gust, GNSS loss, link drop, a 90 m position jump and a failing battery cell.</p>
+<figure class="center-fig"><img src="figures/site_3d.png"><figcaption>Figure 1. The site model in 3D (height exaggerated 1.5&times;). Two sorties at their true altitude; each cyan line is where the camera was pointing during a hover of the 02:30 patrol, which is exactly the geo-projection the pipeline uses to place detections. The dashboard renders the same scene interactively (WebGL), with detections and alert beacons on top.</figcaption></figure>
+<div style="clear:both"></div>
+
+<h3>5.2 Perception: captions to detections, and where they are</h3>
+<p>The caption parser is lexicon driven and anchors on object nouns ("pickup truck", "F150", "person", "smoke"). The text between neighbouring anchors supplies each object's attributes: colour, make and model (a model implies its make and body type, so "F150" means a Ford pickup), plate, clothing, carried items, action and place. Several verbs in one clause resolve by security salience (climbing over walking), negations ("no vehicles") are ignored, and hedges ("possibly...") or IR footage lower confidence for their clause. It parses a caption in about 20 µs, so it can sit on the hot path. Structured objects from a VLM, when present, take priority.</p>
+<p>A detection without a place in its caption gets one from the latest fresh telemetry sample: the camera ray from the drone's position, altitude, heading and gimbal pitch is intersected with the ground and looked up in the zone map. On the scripted day, 16% of detections were zoned this way; with every location word removed from every caption, zone accuracy is still 99.9%.</p>
+
+<h3>5.3 Entity resolution across patrol passes</h3>
+<p>A patrol drone sees each zone for under a minute every half hour, so frame-to-frame tracking does not apply. The tracker re-identifies the way a person would: a detection matches an entity when no attribute conflicts (a blue truck is never a red truck) and they share distinguishing attributes, ranked by attribute score, then place, then recency. Attribute-less detections ("a sedan" in IR) may only attach to something seen recently in the same place, or to something that was <i>stationary</i> there and has not been seen leaving: a parked car is still the same car after a 90-minute gap in coverage. An inverted attribute index keeps matching cost flat as entities accumulate.</p>
+<p>The tracker also owns the temporal facts the rules need: <b>visits</b> (a new visit starts on an entry after an exit, or after a long absence, but never from a sighting of something leaving) and <b>dwell</b> (continuous presence in a zone, tolerant of short gaps). Two safeguards target VLM hallucinations: detections below 0.6 confidence are indexed but never tracked, and an entity is only announced once a second frame confirms it. A periodic consolidation pass merges attribute-less fragments into the one well-described entity they were always co-located with.</p>
+
+<h3>5.4 Alerts</h3>
+<p>Fifteen rules in <code>config/rules.yaml</code> map to seven evaluator types: action, dwell, presence, visit count, watchlist, sustained telemetry threshold and geofence. One function handles all firing, with per-entity cooldowns, de-duplication and escalation (a loiterer becomes <span class="tag high">HIGH</span> at 5 minutes and <span class="tag crit">CRITICAL</span> at 10). Safety rules require the condition to be sustained (3 s for battery) and only apply in flight. Messages and recommendations are templates, so the wording can change without code changes. A typical message: <code>Person loitering at main gate, 00:01 (on scene 5 min).</code></p>
+
+<h3>5.5 The frame index</h3>
+<p>SQLite in WAL mode holds frames (with time, mission, pose, camera zone and caption), an FTS5 full-text index over captions with Porter stemming and BM25 ranking, detections with composite indexes on <code>(class, time)</code>, <code>(zone, time)</code> and <code>(entity, time)</code>, entities with their visit log, events, alerts, 1 Hz telemetry, 15-minute digests and optional CLIP vectors. Queries come in four forms: structured filters, plain English parsed into filters (objects, colours, makes, places and time phrases like "after 10pm" or "last night"), full-text fallback, and CLIP semantic search. Results are collapsed into <b>sightings</b>, so "show all truck events" returns six rows for one truck instead of forty near-identical frames.</p>
+
+<h3>5.6 The analyst agent and context management</h3>
+<div class="mermaid">
+flowchart LR
+  DIG[("digests, alerts,<br/>entities")] --> BRIEF["Situation brief<br/>&lt;= 1,200 tokens,<br/>rebuilt every call"]
+  BRIEF --> M(("LLM"))
+  SYS["System prompt:<br/>role + grounding rules"] --> M
+  HIST["Thread history<br/>(checkpointer)"] --> M
+  M <--> TOOLS["8 retrieval tools"] <--> IDX[("Index")]
+  HIST -. "past 5k tokens" .-> CE["clear old tool output"]
+  HIST -. "past 7k tokens" .-> SM["summarise old turns"]
+  M --> ANS["Answer"] --> GC{"cited times and<br/>frames in evidence?"}
+</div>
+<p>The analyst is a LangChain <code>create_agent</code> agent with a LangGraph checkpointer (one thread per conversation, so follow-ups work) and eight tools: footage search, structured sightings, alerts, entity profile, entity list, frame details, timeline and recommendations. Context is managed in layers so behaviour does not change with footage length. <b>Hierarchical memory</b>: 15-minute windows are digested while the pipeline runs. A <b>bounded brief</b> is rebuilt for every model call and filled greedily by priority (site, worst alerts, important entities, recent windows, salient older windows, a count of routine ones) up to a token budget; at 1,165 tokens for 11 hours of footage and 1,130 for 222 hours, it is flat. <b>Retrieval</b>: specifics come from tools that return short, citation-rich text. <b>Conversation hygiene</b>: middleware clears stale tool outputs, summarises long histories and caps tool loops.</p>
+<p>Three mechanisms keep answers honest. For the two intents where the local 7B model proved unreliable at choosing a tool (advice and drone health), the tool is <b>routed deterministically</b>: it runs first and its output is attached to the question, and the model still decides how to answer. A <b>grounding check</b> extracts every time of day and frame number an answer cites and verifies each appears in the tool outputs, user turns or brief the model was actually given; unverifiable citations are flagged in the UI. The <b>one-sentence summary</b> is composed deterministically from the index, and an LLM rewrite is accepted only if every time and number survives it.</p>
+
+<h3>5.7 Real footage and VLMs</h3>
+<p>Video is sampled at 1 fps, and a frame becomes a keyframe only if its 64-bit difference hash changed by at least 20 bits since the last keyframe, with a heartbeat every 8 s so a slow change is not missed. That cut VLM calls by 97.9% and 97.1% on the two clips. Each keyframe goes to one of three backends with the same output shape (caption plus optional object list), then into exactly the same pipeline as simulated frames. Without a DJI <code>.SRT</code> telemetry sidecar, the clip is treated as a hover over a chosen zone. CLIP image embeddings of every keyframe power text-to-image search.</p>
+<figure><img src="figures/keyframes.png"><figcaption>Figure 2. Keyframe selection on the two sample clips (BLIP runs at default settings).</figcaption></figure>
+
+<h3>5.8 Running it live</h3>
+<p><code>nightwing serve</code> wraps the same pipeline in an HTTP service for one site. Telemetry and captions are posted in batches, processed in time order under one lock, and committed before the response returns, so an alert is in the reply, on the webhook and in the index at the same time. Replaying the simulated day over HTTP raises exactly the same 16 alerts as the batch run. After a crash the tracker is rebuilt from the index and resent frames are recognised by their id. Requests need an API key, webhooks are retried on a background thread that cannot delay alerting, old footage is removed after a retention period, and <code>/metrics</code> reports the failures an operator would otherwise not see, such as a dock that went silent. <code>docs/DEPLOYMENT.md</code> lists the limits: one drone per service, no login on the dashboard, and cooldowns that restart with the process.</p>
+
+<h2>6. Tool and configuration choices</h2>
+<table>
+<thead><tr><th style="width:21%">Choice</th><th style="width:22%">Alternatives considered</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><b>Deterministic rules for alerts</b></td><td>LLM decides what is alarming</td><td>Alerts need millisecond latency, exact reproducibility, an audit trail and must survive model outages. Rules are YAML, so operators can tune them; the LLM explains instead.</td></tr>
+<tr><td><b>LangChain 1.x <code>create_agent</code> + middleware</b></td><td>Hand-written tool loop; LangGraph graph from scratch</td><td><code>create_agent</code> gives a tested tool loop, checkpointed threads for follow-ups, and ready-made middleware for exactly the context-management problems this agent has (dynamic prompt, tool-output clearing, summarisation, call limits).</td></tr>
+<tr><td><b>Eight coarse tools</b></td><td>Raw SQL tool; many fine-grained tools</td><td>A small local model chose the right tool reliably from a short menu with clear contracts. Raw SQL invites wrong joins and leaks schema details into answers.</td></tr>
+<tr><td><b>qwen2.5:7b via Ollama (default LLM)</b></td><td>Gemini, Claude, Llama 3.1 8B</td><td>Strong tool calling for its size, runs on a 16 GB laptop, keeps footage on-site, no key or rate limit, so anyone can reproduce the results. Hosted models are one environment variable away; section 7.4 compares the local model with the offline analyst.</td></tr>
+<tr><td><b>BLIP + CLIP (fast local VLM)</b></td><td>BLIP alone; CLIP alone</td><td><i>Why CLIP vs BLIP:</i> they answer different questions. BLIP is a captioner: it writes a sentence, but a generic one ("an aerial view of a neighborhood"). CLIP cannot write; it scores image-text similarity, which makes it good for zero-shot tags ("a parked car", "a group of people") and for embeddings that power semantic search. Together they give a 0.3 s per frame, fully local baseline.</td></tr>
+<tr><td><b>qwen2.5-VL 3B via Ollama (generative VLM)</b></td><td>Florence-2, LLaVA, Moondream, Gemini</td><td>Follows a structured prompt and returns JSON objects with colours, actions and positions, which a security log needs, while still fitting comfortably on a 16 GB laptop next to the 7B text model. About 30× slower than BLIP, hence keyframe selection.</td></tr>
+<tr><td><b>SQLite + FTS5</b></td><td>Postgres, Elasticsearch, vector DB</td><td>Embedded on the dock computer with zero operations, one file to back up, concurrent reads during writes in WAL mode, full-text search built in. Measured at 6,600 frames/s and 147 MB for 200k frames.</td></tr>
+<tr><td><b>dHash keyframes</b></td><td>Fixed-rate sampling; optical flow; SSIM</td><td>Cheap (a 9×8 grayscale resize and 64 comparisons per frame), robust to compression noise, sensitive to layout change. A heartbeat covers slow changes.</td></tr>
+<tr><td><b>Attribute re-identification</b></td><td>IoU / Kalman tracking; appearance embeddings</td><td>No continuous track exists between patrol passes. Attributes are what captions provide; appearance embeddings are the next step (section 9).</td></tr>
+<tr><td><b>Key thresholds</b></td><td></td><td>Loitering 5 min (escalate at 10); two-frame confirmation; tracking confidence 0.6; dwell gap 7 min for people; stationary re-match 4 h for vehicles; 5 s reorder watermark; brief budget 1,200 tokens. Each was set against the evaluator, not guessed.</td></tr>
+</tbody>
+</table>
+
+<h2>7. Results</h2>
+<h3>7.1 The simulated day</h3>
+<figure><img src="figures/timeline.png"><figcaption>Figure 3. All 48 sorties and the 16 alerts of the scripted day. The same incident escalating (loitering) appears twice.</figcaption></figure>
+<p>Excerpt of the live log (<code>nightwing run</code>).</p>
+<pre>08:01:00  LOG    Blue Ford F150 first seen at main gate, 08:01.
+08:31:40  LOG    Blue Ford F150 spotted at garage, 08:31.
+11:31:36  ALERT  LOW       Unattended Brown package at garage for 29 min, 11:31.
+14:30:20  ALERT  HIGH      Watchlisted Grey Hyundai Creta (Flagged grey Hyundai Creta ...) seen at main gate, 14:30.
+16:02:52  ALERT  CRITICAL  Grey smoke detected at warehouse, 16:02.
+           -> Call the fire service, keep the drone on station for situational awareness and check the warehouse sprinklers.
+17:30:12  ALERT  MEDIUM    Blue Ford F150 entered twice today (08:01, 17:30).
+21:03:01  ALERT  CRITICAL  Drone left the geofence at (101, 3) m, 21:03.
+23:56:04  ALERT  HIGH      Person in dark hoodie on the property after hours at main gate, 23:56.
+00:01:00  ALERT  HIGH      Person loitering at main gate, 00:01 (on scene 5 min).
+00:06:00  ALERT  CRITICAL  Person loitering at main gate, 00:06 (on scene 10 min).
+02:33:32  ALERT  CRITICAL  Person climbing the east fence - possible intrusion, 02:33.
+04:01:02  ALERT  HIGH      Drone battery at 22% (limit 25%), 04:01.</pre>
+<p>Frame descriptions and their parsed detections, for four representative frames:</p>
+<table>
+<thead><tr><th>Frame (simulated caption)</th><th>Parsed detection</th></tr></thead>
+<tbody>
+<tr><td><code>Frame 365: A blue Ford F150 pickup truck pulling in at the main gate; birds circling above the main gate.</code></td><td>vehicle · pickup truck · blue · Ford F150 · entering · main gate (from caption) + a bird (background, not tracked as a threat)</td></tr>
+<tr><td><code>Frame 467: A blue Ford F150 pickup truck parked, plate MH12 AB 4521.</code></td><td>vehicle · Ford F150 · plate MH12 AB 4521 · parked · <b>garage, from geo-projection</b> (the caption names no place)</td></tr>
+<tr><td><code>Frame 3371: Low-light IR view: A figure in a dark hoodie lingering by the main gate.</code></td><td>person · "dark hoodie" · loitering · main gate · confidence 0.70 (IR)</td></tr>
+<tr><td><code>Frame 3875: Low-light IR view: A figure climbing a fence.</code></td><td>person · climbing · <b>east fence, from geo-projection</b> · triggered the critical perimeter-breach alert</td></tr>
+</tbody>
+</table>
+<p>Search over the index: <code>nightwing query "show all truck events"</code> returns six sightings of one entity (08:01 gate to driveway, 08:31 garage, 09:01 gate, 17:30 gate, 18:01 garage, 18:30 gate); <code>"people at the main gate after 10pm"</code> returns the night guard (allowlisted) and the 23:56-00:06 loiterer.</p>
+
+<h3>7.2 Ground-truth evaluation</h3>
+<p>The simulator records which actors are truly inside the camera footprint of every frame, so the whole chain can be scored. Each seed re-draws the caption noise for the same scripted day.</p>
+{{EVAL_TABLE}}
+<p>All 15 expected alerts fired on every seed. The only extra alerts were occasional duplicates: an intruder re-seen in IR without clothing details briefly became a separate fragment and raised a second after-hours alert before the consolidation pass merged it. Purity of 1.000 means no entity ever combined two real actors; the system errs towards splitting, never merging.</p>
+
+<h3>7.3 Robustness and the geo-projection ablation</h3>
+<div class="two">
+<figure><img src="figures/robustness.png"><figcaption>Figure 4. All noise rates multiplied together. At ×4, 24% of visible objects are missed and 60% of attributes dropped.</figcaption></figure>
+<div>{{NOISE_TABLE}}
+<p>Alert recall holds at 100% because every scripted incident is visible over several frames. Precision degrades gracefully, almost entirely through the duplicate-on-re-acquisition effect above. Removing location words from all captions changes nothing material: telemetry fusion fully replaces them.</p></div>
+</div>
+
+<h3>7.4 Analyst answers: offline analyst vs. local LLM</h3>
+<p>A fixed set of ten questions (objects, visit counts, a follow-up, after-hours activity, a time-bounded question, critical alerts, a watchlist question, a recommendation, a night summary, flight safety), each with the facts a correct answer must contain, asked of every available backend in one conversation thread.</p>
+{{LLM_SECTION}}
+<p>How to read this. The first run exposed three gaps in the offline analyst (it did not understand "after-hours" as a time range, routed "summarize the night between..." to full-text search, and had no route for flight-safety questions) and two in the LLM (for advice and drone-health questions it answered from the brief instead of calling a tool). I fixed the query parser and the offline routing, and added two tool-use rules to the prompt. That moved the LLM only from 0.81 to 0.83-0.88 across two runs: the 7B model still sometimes answered advice and drone-health questions from memory, or told the user to "call recommend_actions" instead of calling it. The fix that worked was architectural. For those two intents the tool now runs deterministically and its output is attached to the question, and the model decides how to answer (and may call more tools). That brought it to the score in the table. A repeat with identical prompts before release scored 0.95 (it left the 03:30 SUV out of the night summary), so read the score as 0.95-0.98: the model varies between runs even at temperature 0. <b>The offline analyst's 1.00 is therefore partly fitted to these ten questions</b>; it is exact on question shapes it knows and brittle outside them. The LLM handles open phrasing and writes richer answers, at 3-32 s per answer on a laptop in the final run.</p>
+<p>Two errors are worth showing rather than hiding. In the night summary above, the model reports the 00:06 loitering alert as "another person"; it is the same person, escalated after ten minutes. The prompt says escalations are the same incident, and the fact-based score still gives the answer full marks, which is a limit of keyword scoring that a human reviewer would catch. The other is from an intermediate run. Asked "What should I do first?" straight after a question about the flagged Creta, qwen2.5:7b stayed anchored on the Creta instead of calling <code>recommend_actions</code>, and invented a frame number ("review frame #12345"). The first version of the grounding check only verified times of day, so this slipped through; it now verifies frame numbers too. Earlier, the same model had counted patrol passes as entries ("the F150 entered 4 times"); the fix there was a clearer tool contract, not a bigger model. No hosted model was measured, because no API key was used for this project. The same ten questions run against Gemini or Claude with <code>python scripts/compare_llms.py --providers offline,ollama,gemini</code> once a key is set, which is the obvious next comparison.</p>
+
+<h3>7.5 Real footage: frame descriptions from VLMs</h3>
+<p>Keyframes from the two Creative Commons clips, described by each backend (<code>scripts/compare_vlms.py</code>). Full ingest runs (sampling every 2 s for qwen2.5-VL, 1 s for BLIP): Glencoe station {{QWEN_GLENCOE}} with qwen2.5-VL and {{KF_GLENCOE}} with BLIP; Oak Park {{QWEN_OAK}} and {{KF_OAK}}. Latency below is from the prompt-v2 comparison run; on this laptop it varied between about 10 and 22 s per frame with other load.</p>
+{{VLM_SECTION}}
+<p>Examples from the full qwen2.5-VL ingest, showing the caption and what the pipeline parsed from it:</p>
+{{VLM_INGEST_EXAMPLES}}
+<p>BLIP's captions are fluent but generic ("an aerial view of a small town") and never name a colour or an action, so on their own they rarely produce detections; the CLIP tags fill part of that gap. qwen2.5-VL describes what a security log needs: it correctly identifies the red caboose at Glencoe station that BLIP calls "a small town", names vehicle colours and states, and its JSON objects map straight onto detections. It is also wrong in characteristic ways, so I measured them. With my first prompt it sometimes copied the JSON schema back verbatim, returned "no vehicles visible" in the caption alongside a car in the object list, or emitted placeholder objects with a count of zero. It also reports a parked car on almost every residential frame, and lists houses and trees as "objects". I added an <b>output guard</b> in the perceiver (reject schema echoes, self-contradictions and empty claims; non-security classes are already ignored) and a second prompt that defines each field in prose, gives one concrete example and allows an empty list:</p>
+{{GUARD_TABLE}}
+{{GUARD_FINDING}}
+<p>The revised prompt also changed what the model reports, not only how. On the Oak Park clip it listed a vehicle in 47 of 69 keyframes instead of 60; the first prompt's single-car example seems to have nudged the model into reporting a parked car on almost every residential frame. Without labelled frames I cannot prove which count is right, so I report it as an observation, not an improvement. Per-frame time was about the same for both prompts on the full ingest (14-22 s per frame on this laptop, depending on other load). The 10 s against 18 s gap on the 12 comparison frames came from other load on the machine, not from the prompt. A 3B model is clearly the floor for this task; it is useful because the guard and the deterministic pipeline behind it do not trust it blindly.</p>
+
+<h3>7.6 Scalability</h3>
+<figure><img src="figures/scalability.png"><figcaption>Figure 5. Synthetic patrol footage with a rotating cast of 800 vehicles and people, end to end through the pipeline into a fresh index.</figcaption></figure>
+{{BENCH_TABLE}}
+<p>Ingest slows modestly as the entity table grows (the inverted attribute index keeps matching sub-linear). Query time grows with the number of <i>matching</i> rows (nine days of trucks is a lot of trucks), not with index size. Most importantly for an LLM-backed agent, the context it receives does not grow at all.</p>
+
+<h3>7.7 Dashboard</h3>
+<p>Everything above is reachable from the command line, but a security operator would not live in a terminal, and several results are spatial or visual. <code>nightwing dashboard</code> opens a Streamlit app with six tabs: Overview, 3D replay, Search, Analyst (the chat), Real video and Flight safety. The 3D views are deck.gl scenes rendered in the browser with WebGL: no extra install, no map service and no internet connection, since the property is fictional and is drawn on a blank background. A link such as <code>?tab=replay</code> opens a tab directly.</p>
+<div class="dgrid">
+  <figure><img src="figures/dashboard_overview.jpg"><figcaption><b>Overview.</b> KPIs, the one-sentence summary, a severity-ranked alert feed with recommended actions, and a 3D view of the site where column height is the number of distinct people and vehicles seen in a zone and colour is the worst alert raised there.</figcaption></figure>
+  <figure><img src="figures/dashboard_replay.jpg"><figcaption><b>3D replay</b> of 00:00-00:30. The drone's path at true altitude, cyan camera sight-lines (the geo-projection of section 5.2, made visible), person markers at the main gate and the red loitering beacon, next to that window's alerts and frames. A playhead scrubs the drone's position.</figcaption></figure>
+  <figure><img src="figures/dashboard_safety.jpg"><figcaption><b>Flight safety.</b> Every flight of the day in 3D, coloured by how close a metric came to its limit (here battery). The 04:01 battery-fault sortie is drawn in red on top of routine flights; the altitude excursion and the geofence jump stand out as outliers.</figcaption></figure>
+  <figure><img src="figures/dashboard_video.jpg"><figcaption><b>Real video.</b> The clip plays with the VLM's captions as a subtitle track, timed to the keyframe each describes, plus a second track of parsed detections.</figcaption></figure>
+</div>
+<p>Two design choices are deliberate. 3D is used only where height carries meaning (altitude, building height, the camera's line of sight); counts over time and metric traces stay as 2D charts, because 3D bars and lines make values harder to read. And the dashboard adds no logic of its own: every number it shows comes from the same index, toolkit and evaluator as the CLI, so the two can never disagree. Building the 3D views surfaced three rendering defects that are now pinned by tests: the app silently loading a real city basemap under the fictional site, hovering drone positions producing zero-length path segments that deck.gl rendered as large spikes, and string settings being serialised as JavaScript expressions.</p>
+
+<h2>8. What broke, and what I learned from it</h2>
+<p>Building the evaluator before tuning anything was the most valuable decision in the project. These defects all produced plausible-looking logs, and each was caught by a number or a test, not by reading output. Most surfaced during development, the last two while preparing the public release:</p>
+<ol>
+  <li><b>Hedges leaked across clauses.</b> "A figure in a dark hoodie...; possibly a person..." lowered confidence for the whole caption, so the real loiterer dropped below the tracking threshold in those frames. Fixed by scoping hedges to their clause.</li>
+  <li><b>IR fragmented the owner's car.</b> At night "a sedan" with no colour became a new, non-allowlisted entity and raised false after-hours alerts. Fixed with stationary re-matching and fragment consolidation: alert precision on the reference seed went from 0.88 to 1.00.</li>
+  <li><b>An exit after a coverage gap started a new visit</b>, which would have fired "entered twice" for a single visit. Caught by a unit test; seeing something leave can no longer start a visit.</li>
+  <li><b>The grounding check could never fire</b>, because it counted the model's own answer as evidence. Caught by the test written to prove it worked.</li>
+  <li><b>The local LLM miscounted visits.</b> Fixed through the tool contract (section 7.4).</li>
+  <li><b>The grounding check missed an invented frame number.</b> It only verified times of day; it now verifies frame references too (section 7.4).</li>
+  <li><b>The VLM contradicted itself and echoed the schema.</b> Measured on real footage, then handled with an output guard and a second prompt (section 7.5).</li>
+  <li><b>The same footage could give different alerts.</b> When two entities matched a detection equally well, Python's per-process set order decided. It never showed at default noise; re-running the noise sweep gave a different precision at ×2. Ties now go to the entity seen first.</li>
+  <li><b>A second run into an index overwrote the first run's alerts</b>, because alert numbers restarted at 1. A test now runs two sessions into one index.</li>
+</ol>
+<p>The broader lesson: with AI tools, writing code is cheap and verifying it is the bottleneck. Ground truth and a scoring harness turn "looks right" into a number that generated code has to meet.</p>
+
+<h2>9. What I would do with more time</h2>
+<ul>
+  <li><b>Real labelled footage.</b> Annotate a few hundred real patrol frames and report detection metrics on them as well. The simulator models the main failure modes, but real VLMs fail less predictably.</li>
+  <li><b>A detector in front of the VLM.</b> A YOLO-class detector for boxes and counts, plate OCR on vehicle crops, and the VLM only describing detector-triggered crops: cheaper per frame and more precise.</li>
+  <li><b>Appearance-based re-identification.</b> CLIP or re-ID embeddings of each detection crop, combined with attributes, to remove the re-acquisition duplicates that account for most of the precision loss under noise.</li>
+  <li><b>Richer video summarisation.</b> Today the summary is computed over the index. A per-clip VLM pass over the keyframe sequence ("a white car arrives, parks, two people walk to the house") would give a narrative second level, and a more capable VLM (Gemini or a 7B+ local VL model) would sharpen captions.</li>
+  <li><b>Closed loop.</b> Let the agent re-task the drone (hold over a zone, spotlight, speaker) behind a human-approval gate, with every tool call written to an audit log.</li>
+  <li><b>Longer memory.</b> A weekly digest tier for patterns ("this van comes every Tuesday") and per-site baselines so "unusual" is learned rather than configured.</li>
+  <li><b>Production plumbing.</b> MQTT and RTSP ingestion next to the HTTP service, users and roles, Postgres plus object storage behind the edge SQLite, and sqlite-vec or FAISS once vectors pass a few million.</li>
+</ul>
+
+<h2>10. How AI tools assisted</h2>
+<p>I used <b>Claude Code</b> throughout as a pair programmer, in a tight loop: describe the design and the constraint, let it draft, run the result, read it critically, and push back. In practice my time went into architecture decisions, reviewing output and defining what "correct" meant (the scenario's expected alerts, the evaluator's metrics, the test cases). Most of the typing was done by the tool.</p>
+<table class="keep">
+<thead><tr><th style="width:24%">Area</th><th>How the tool was used</th><th style="width:32%">How the result was checked or changed</th></tr></thead>
+<tbody>
+<tr><td>Architecture</td><td>Laid out and compared options: the two-speed split, text as the perception interface, SQLite at the edge versus a server database.</td><td>Requirements and acceptance criteria were fixed before tuning; every design choice is backed by a measurement in section 7.</td></tr>
+<tr><td>Simulator</td><td>Generated the flight model, ground projection and caption writer from a description of the patrol and noise model.</td><td>Aligned scripted events with patrol coverage; checked projection maths with tests.</td></tr>
+<tr><td>Object detection logic (generated component)</td><td>Generated the lexicon and anchor-based caption parser.</td><td>Found the hedge-scoping bug through the evaluator; added salience ordering.</td></tr>
+<tr><td>Alert rules (generated component)</td><td>Drafted all 15 rules and their messages in YAML.</td><td>Tuned thresholds and confirmations against the expected alerts, not by eye.</td></tr>
+<tr><td>LangChain agent</td><td>Wrote the tool definitions and <code>create_agent</code> wiring against the installed LangChain 1.x API, including middleware.</td><td>Rewrote tool contracts after the visit-count failure; added the grounding check.</td></tr>
+<tr><td>Indexing</td><td>Explained FTS5 external-content tables and BM25, and produced the schema and the natural-language query parser.</td><td>Benchmarked to 200k frames; added the attribute index when matching cost grew.</td></tr>
+<tr><td>VLM integration</td><td>Produced BLIP/CLIP, Ollama and Gemini backends plus the dHash keyframe sampler.</td><td>Measured keyframe thresholds on the real clips; compared backends side by side; a premature claim about the revised prompt was withdrawn and re-tested on the full footage.</td></tr>
+<tr><td>Dashboard</td><td>Generated the Streamlit app, the deck.gl scene builder and the video player with caption tracks.</td><td>Checked every view in a browser; the basemap, path-spike and serialisation defects were found that way and turned into tests.</td></tr>
+<tr><td>Tests and docs</td><td>Drafted most of the tests from a list of behaviours, and first drafts of the docs.</td><td>Every number in this report comes from a script in the repo.</td></tr>
+</tbody>
+</table>
+<p>The biggest speed-up was in breadth: a simulator, a parser, a tracker, a rule engine, an index, an agent, three VLM backends, a dashboard, an evaluator and a benchmark would have taken one person far longer by hand. The biggest risk was confident code with subtle bugs, which is why the evaluator and tests came early and why section 8 exists.</p>
+
+<h2 class="pb">Appendix: Reproducing everything</h2>
+<pre>python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install -e ".[all]"
+ollama pull qwen2.5:7b &amp;&amp; ollama pull qwen2.5vl:3b      # optional: local LLM and VLM
+nightwing run                                             # simulate + process the 24 h scenario
+nightwing evaluate --seeds 10 --out results/eval_default.json
+for n in 0 1 2 3 4; do
+  nightwing evaluate --seeds 5 --noise $n --out results/eval_noise_x$n.json
+done
+nightwing evaluate --seeds 5 --zone-omit 1.0 --out results/eval_geo_only.json
+nightwing bench --frames 10000,50000,200000
+bash scripts/fetch_sample_videos.sh
+nightwing ingest-video data/videos/glencoe_station.webm \
+    --vlm ollama --every 2 --db data/video.db --zone parking --reset
+nightwing ingest-video data/videos/oak_park_residential.webm \
+    --vlm ollama --every 2 --db data/video.db --zone driveway
+nightwing ingest-video data/videos/glencoe_station.webm --vlm blip --db data/video_blip.db --reset
+python scripts/compare_vlms.py &amp;&amp; python scripts/compare_llms.py
+python scripts/vlm_guard_stats.py results/video/*_ollama/report.json
+pytest
+python report/make_figures.py &amp;&amp; python report/build_pdf.py</pre>
+<p class="muted">Sample footage: "Glencoe ON train station 360 drone 4k 2017-10-18" by SoftwareSimian (CC BY-SA 4.0) and "Drone video of residential neighborhood near Frank Lloyd Wright's home and studio in Oak Park, IL" by JeffSq (CC BY 3.0), both via Wikimedia Commons. The simulated property, people, vehicles and plates are fictional.</p>
+</body>
+</html>
