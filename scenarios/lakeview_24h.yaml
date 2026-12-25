@@ -1,0 +1,230 @@
+# A 24-hour day at Lakeview Estate, 06:00 -> 06:00.
+#
+# The dock flies a short perimeter patrol every 30 minutes and an extended
+# night-watch sortie before midnight. Actors are scripted with timed steps;
+# the simulator renders whatever is inside the camera footprint into a
+# caption, with VLM-like noise (missed objects, dropped attributes, IR frames).
+#
+# `expected_alerts` is the ground truth the evaluator scores against.
+
+name: lakeview_24h
+description: Typical weekday with two visits by a blue Ford F150, a midnight loiterer, a fence climber and several telemetry faults.
+start: "2026-11-30T06:00:00"
+duration_h: 24
+seed: 7
+frame_interval_s: 4
+patrol_altitude_m: 35
+
+noise:
+  miss_rate: 0.06            # object present but not mentioned
+  attribute_dropout: 0.15    # make/model/clothing omitted
+  zone_omit_rate: 0.2        # caption says nothing about where (geo-projection fills in)
+  distractor_rate: 0.015
+  night_ir_rate: 0.75        # share of dark-hours frames rendered as IR (no colour)
+
+routes:
+  patrol:
+    - [main_gate, 48]
+    - [driveway, 24]
+    - [garage, 36]
+    - [parking, 36]
+    - [warehouse, 36]
+    - [east_fence, 28]
+    - [north_fence, 24]
+    - [backyard, 32]
+    - [west_fence, 28]
+    - [front_lawn, 28]
+  night_watch:
+    - [main_gate, 960]
+    - [west_fence, 120]
+    - [front_lawn, 60]
+    - [driveway, 60]
+
+missions:
+  - { every_min: 30, from: "06:00", to: "05:30", route: patrol }
+  - { at: "23:50", route: night_watch, id: night-watch }
+
+actors:
+  - id: f150
+    kind: vehicle
+    attrs: { color: blue, make: Ford, model: F150, subtype: pickup_truck, plate: "MH12 AB 4521" }
+    appearances:
+      - steps:
+          - { at: "08:01", zone: main_gate, action: entering }
+          - { at: "08:03", zone: driveway, action: moving }
+          - { at: "08:05", zone: garage, action: parked }
+          - { at: "08:59", zone: driveway, action: moving }
+          - { at: "09:01", zone: main_gate, action: exiting }
+        end: "09:03"
+      - steps:
+          - { at: "17:30", zone: main_gate, action: entering }
+          - { at: "17:32", zone: driveway, action: moving }
+          - { at: "17:34", zone: garage, action: parked }
+          - { at: "18:29", zone: main_gate, action: exiting }
+        end: "18:32"
+
+  - id: owner_tesla
+    kind: vehicle
+    attrs: { color: white, make: Tesla, model: Model 3, subtype: sedan }
+    appearances:
+      - steps:
+          - { at: "06:00", zone: parking, action: parked }
+          - { at: "08:28", zone: driveway, action: moving }
+          - { at: "08:30", zone: main_gate, action: exiting }
+        end: "08:32"
+      - steps:
+          - { at: "19:00", zone: main_gate, action: entering }
+          - { at: "19:02", zone: parking, action: parked }
+        end: "06:00"
+
+  - id: courier_van
+    kind: vehicle
+    attrs: { color: white, make: Maruti, model: Eeco, subtype: van }
+    appearances:
+      - steps:
+          - { at: "11:00", zone: main_gate, action: entering }
+          - { at: "11:01", zone: driveway, action: parked }
+          - { at: "11:12", zone: main_gate, action: exiting }
+        end: "11:14"
+
+  - id: courier
+    kind: person
+    attrs: { subtype: courier, descriptors: ["brown uniform"] }
+    appearances:
+      - steps:
+          - { at: "11:01:10", zone: driveway, action: walking }
+          - { at: "11:01:40", zone: garage, action: delivering }
+          - { at: "11:09", zone: driveway, action: walking }
+        end: "11:11"
+
+  - id: parcel
+    kind: package
+    attrs: { subtype: package, color: brown }
+    appearances:
+      - steps:
+          - { at: "11:02", zone: garage, action: null }
+        end: "13:40"
+
+  - id: gardener
+    kind: person
+    attrs: { descriptors: ["green overalls"] }
+    appearances:
+      - steps:
+          - { at: "09:00", zone: backyard, action: walking }
+          - { at: "10:40", zone: front_lawn, action: walking }
+        end: "12:10"
+
+  - id: visitor_city
+    kind: vehicle
+    attrs: { color: red, make: Honda, model: City, subtype: sedan }
+    appearances:
+      - steps:
+          - { at: "13:00", zone: main_gate, action: entering }
+          - { at: "13:02", zone: driveway, action: parked }
+          - { at: "13:58", zone: main_gate, action: exiting }
+        end: "14:00"
+
+  - id: visitor
+    kind: person
+    attrs: { descriptors: ["white shirt"] }
+    appearances:
+      - steps:
+          - { at: "13:03", zone: front_lawn, action: walking }
+          - { at: "13:20", zone: backyard, action: standing }
+          - { at: "13:50", zone: driveway, action: walking }
+        end: "13:57"
+
+  - id: flagged_creta
+    kind: vehicle
+    attrs: { color: grey, make: Hyundai, model: Creta, subtype: suv, plate: "MH14 KD 7781" }
+    appearances:
+      - steps:
+          - { at: "14:28", zone: main_gate, action: parked }
+        end: "14:42"
+
+  - id: smoke
+    kind: hazard
+    attrs: { subtype: smoke }
+    appearances:
+      - steps:
+          - { at: "16:02", zone: warehouse, action: burning }
+        end: "16:24"
+
+  - id: guard
+    kind: person
+    attrs: { subtype: guard, descriptors: ["security uniform"] }
+    appearances:
+      - steps:
+          - { at: "22:00", zone: main_gate, action: standing }
+          - { at: "22:40", zone: parking, action: walking }
+          - { at: "23:10", zone: warehouse, action: walking }
+          - { at: "23:40", zone: driveway, action: walking }
+          - { at: "01:00", zone: main_gate, action: standing }
+          - { at: "03:50", zone: parking, action: walking }
+          - { at: "04:30", zone: main_gate, action: standing }
+        end: "06:00"
+
+  - id: loiterer
+    kind: person
+    attrs: { descriptors: ["dark hoodie"] }
+    appearances:
+      - steps:
+          - { at: "23:56", zone: main_gate, action: standing }
+          - { at: "00:03", zone: main_gate, action: loitering }
+          - { at: "00:10", zone: west_fence, action: walking }
+        end: "00:16"
+
+  - id: climber
+    kind: person
+    attrs: { descriptors: ["black jacket"] }
+    appearances:
+      - steps:
+          - { at: "02:33:15", zone: east_fence, action: climbing }
+          - { at: "02:34", zone: warehouse, action: crouching }
+          - { at: "03:03:20", zone: east_fence, action: running }
+        end: "03:04:10"
+
+  - id: night_suv
+    kind: vehicle
+    attrs: { color: black, make: Mahindra, model: Scorpio, subtype: suv }
+    appearances:
+      - steps:
+          - { at: "03:29", zone: main_gate, action: parked }
+        end: "03:42"
+
+  - id: stray_dog
+    kind: animal
+    attrs: { subtype: dog, color: brown }
+    appearances:
+      - steps:
+          - { at: "07:00", zone: backyard, action: walking }
+        end: "07:25"
+      - steps:
+          - { at: "20:00", zone: front_lawn, action: walking }
+        end: "20:20"
+
+# Telemetry faults injected on top of the nominal flight model.
+anomalies:
+  - { at: "10:31", duration_s: 40, type: altitude, value: 72 }
+  - { at: "15:01", duration_s: 90, type: wind, value: 14.5 }
+  - { at: "16:31", duration_s: 45, type: gps, value: 4 }
+  - { at: "20:01", duration_s: 15, type: link, value: 0.18 }
+  - { at: "21:03", duration_s: 30, type: drift, value: 90 }
+  - { at: "04:01", duration_s: 400, type: battery_fault, value: 22 }
+
+expected_alerts:
+  - { rule: altitude_ceiling, at: "10:31" }
+  - { rule: repeat_vehicle, at: "17:30" }
+  - { rule: unattended_object, at: "11:31" }
+  - { rule: watchlist_match, at: "14:30" }
+  - { rule: high_wind, at: "15:01" }
+  - { rule: hazard, at: "16:02" }
+  - { rule: gps_degraded, at: "16:31" }
+  - { rule: link_degraded, at: "20:01" }
+  - { rule: geofence_breach, at: "21:03" }
+  - { rule: after_hours_person, at: "23:56" }
+  - { rule: loitering, at: "00:01" }
+  - { rule: perimeter_breach, at: "02:33" }
+  - { rule: after_hours_person, at: "02:33" }
+  - { rule: unknown_vehicle_after_hours, at: "03:29" }
+  - { rule: low_battery, at: "04:01" }
