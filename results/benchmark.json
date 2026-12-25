@@ -2,40 +2,40 @@
   {
     "frames": 10000,
     "footage_hours": 11.1,
-    "ingest_fps": 11264,
-    "index_mb": 11.1,
+    "ingest_fps": 10589,
+    "index_mb": 11.0,
     "entities": 189,
     "q_nl_trucks_ms": 2.43,
-    "q_people_gate_night_ms": 0.25,
-    "q_fulltext_ms": 0.69,
+    "q_people_gate_night_ms": 0.26,
+    "q_fulltext_ms": 0.68,
     "q_entity_profile_ms": 0.03,
-    "brief_build_ms": 0.71,
-    "brief_tokens": 1168
+    "brief_build_ms": 1.79,
+    "brief_tokens": 1165
   },
   {
     "frames": 50000,
     "footage_hours": 55.6,
-    "ingest_fps": 9463,
-    "index_mb": 38.6,
+    "ingest_fps": 8730,
+    "index_mb": 39.6,
     "entities": 1002,
-    "q_nl_trucks_ms": 16.1,
-    "q_people_gate_night_ms": 11.98,
-    "q_fulltext_ms": 3.65,
+    "q_nl_trucks_ms": 16.98,
+    "q_people_gate_night_ms": 12.52,
+    "q_fulltext_ms": 3.78,
     "q_entity_profile_ms": 0.15,
-    "brief_build_ms": 6.96,
-    "brief_tokens": 1159
+    "brief_build_ms": 11.68,
+    "brief_tokens": 1154
   },
   {
     "frames": 200000,
     "footage_hours": 222.2,
-    "ingest_fps": 7324,
-    "index_mb": 147.9,
+    "ingest_fps": 6616,
+    "index_mb": 146.8,
     "entities": 4754,
-    "q_nl_trucks_ms": 61.53,
-    "q_people_gate_night_ms": 66.39,
-    "q_fulltext_ms": 15.49,
-    "q_entity_profile_ms": 1.0,
-    "brief_build_ms": 55.61,
-    "brief_tokens": 1137
+    "q_nl_trucks_ms": 58.43,
+    "q_people_gate_night_ms": 64.65,
+    "q_fulltext_ms": 14.84,
+    "q_entity_profile_ms": 1.02,
+    "brief_build_ms": 119.12,
+    "brief_tokens": 1130
   }
 ]
