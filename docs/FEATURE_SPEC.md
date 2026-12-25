@@ -29,21 +29,21 @@ In one sentence: **Nightwing turns patrol footage into an always-on security ana
 - Process telemetry and frames as they arrive, tolerating late, duplicated or missing data.
 - Raise security alerts (loitering, perimeter breach, after-hours presence, unknown vehicles, watchlist matches, repeat visitors, unattended objects, fire/smoke) and flight-safety alerts (battery, geofence, altitude, wind, GNSS, link).
 - Alerts carry severity, location, time, evidence frames and a recommended action; duplicates are suppressed and worsening situations escalate.
-- *Acceptance:* on the scripted 24-hour scenario every expected alert fires within 10 minutes of the scripted event (achieved: 15/15, mean delay 18 s over 10 seeds) and no unexpected alert fires (achieved on the reference seed; 0.988 precision over 10 noise seeds).
+- *Acceptance:* on the scripted 24-hour scenario every expected alert fires within 10 minutes of the scripted event (achieved: 15/15, mean delay 18 s over 10 seeds) and no unexpected alert fires (achieved on the reference seed; 0.994 precision over 10 noise seeds).
 
 **R2. Logging with context and a searchable frame index.**
 - Every frame is stored with timestamp, mission, drone pose, camera zone and caption; every detection with class, attributes, action, zone and resolved entity.
 - Queries by time, object, attribute, place and free text, in plain English.
-- *Acceptance:* "show all truck events" returns the F150's sightings and nothing else; queries stay interactive at 200k frames (achieved: 15-66 ms).
+- *Acceptance:* "show all truck events" returns the F150's sightings and nothing else; queries stay interactive at 200k frames (achieved: 15-65 ms).
 
 **R3. An analyst the owner can talk to.**
 - Answers follow-up questions with conversation memory ("When was the second time?").
 - Produces a one-sentence summary of any span of footage.
 - Gives prioritised recommendations grounded in the day's alerts.
-- Never invents facts: answers are checked against the evidence the model was given.
+- Flags unsupported facts: times and frame numbers in answers are checked against the evidence the model was given.
 - Works without internet or API keys (local model or offline mode).
 
-## Non-goals for the prototype
+## Non-goals
 
 - Training or fine-tuning detection models.
 - Face recognition or identifying individuals by name.
@@ -54,9 +54,9 @@ In one sentence: **Nightwing turns patrol footage into an always-on security ana
 | Metric | Target | Measured (10 seeds) |
 |---|---|---|
 | Alert recall on scripted events | 100% | 100% |
-| Alert precision | > 95% | 98.8% |
+| Alert precision | > 95% | 99.4% |
 | Detection F1 from captions | > 0.9 | 0.956 |
 | Zone accuracy | > 95% | 100% (99.9% with geo-projection only) |
 | Entity purity (no mixed identities) | 100% | 100% |
-| Hot-path latency p95 | < 100 ms | 0.12 ms |
-| Agent context size vs footage length | flat | 1,168 tokens at 11 h, 1,137 at 222 h |
+| Hot-path latency p95 | < 100 ms | 0.13 ms |
+| Agent context size vs footage length | flat | 1,165 tokens at 11 h, 1,130 at 222 h |

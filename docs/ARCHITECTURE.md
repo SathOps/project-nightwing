@@ -2,7 +2,7 @@
 
 This document describes how Nightwing is put together and why. The README has the short version; this is the long one.
 
-**How the architecture was arrived at.** I used Claude Code to lay out and compare the main options before writing the pipeline: an LLM in the alert path versus deterministic rules with the LLM on top (the two-speed split), raw pixels versus text as the interface between perception and reasoning, and SQLite at the edge versus a server database. The requirements and acceptance criteria in [FEATURE_SPEC.md](FEATURE_SPEC.md) were fixed first, and each choice was then validated by measurement rather than taken on trust: alert latency and accuracy against the simulator's ground truth, zone accuracy with and without geo-projection, and index size and query latency up to 200k frames (section 8 and [TESTING.md](TESTING.md)).
+**How the architecture was arrived at.** The main options were compared before writing the pipeline: an LLM in the alert path versus deterministic rules with the LLM on top (the two-speed split), raw pixels versus text as the interface between perception and reasoning, and SQLite at the edge versus a server database. The requirements and acceptance criteria in [FEATURE_SPEC.md](FEATURE_SPEC.md) were fixed first, and each choice was then validated by measurement rather than taken on trust: alert latency and accuracy against the simulator's ground truth, zone accuracy with and without geo-projection, and index size and query latency up to 200k frames (section 8 and [TESTING.md](TESTING.md)).
 
 - [1. System overview](#1-system-overview)
 - [2. Life of a frame](#2-life-of-a-frame)
@@ -12,7 +12,7 @@ This document describes how Nightwing is put together and why. The README has th
 - [6. The analyst agent and context management](#6-the-analyst-agent-and-context-management)
 - [7. Real footage and VLMs](#7-real-footage-and-vlms)
 - [8. Design decisions](#8-design-decisions)
-- [9. Production path](#9-production-path)
+- [9. Beyond one site](#9-beyond-one-site)
 
 ## 1. System overview
 
@@ -95,7 +95,7 @@ sequenceDiagram
     T->>M: events -> 15-minute digest
 ```
 
-Measured on the 24-hour scenario: median frame latency **0.02 ms**, p95 **0.12 ms**, about **9,000 frames/s** sustained. The frame interval is 4 seconds, so the hot path uses well under 0.01% of its budget.
+Measured on the 24-hour scenario: median frame latency **0.02 ms**, p95 **0.13 ms**, about **8,400 frames/s** sustained. The frame interval is 4 seconds, so the hot path uses well under 0.01% of its budget.
 
 ## 3. Data model and index
 
@@ -211,10 +211,10 @@ flowchart LR
     TOOLS --> HIST
     HIST -- "> 5k tokens:<br/>clear old tool outputs" --> CE["ContextEditing"]
     HIST -- "> 7k tokens:<br/>summarise old turns" --> SUM["Summarization"]
-    ANS["Answer"] --> GC{"Grounding check:<br/>every HH:MM cited<br/>appears in evidence?"}
+    ANS["Answer"] --> GC{"Grounding check:<br/>every time and frame<br/>cited is in evidence?"}
 ```
 
-1. **Bounded situation brief.** Built from the stored 15-minute digests. Lines carry priorities (header > alerts > entities > recent windows > salient old windows > routine-window count) and the lowest-priority lines are dropped until the budget is met. Measured size: 1,168 tokens at 11 hours of footage, 1,137 tokens at 222 hours.
+1. **Bounded situation brief.** Built from the stored 15-minute digests. Lines carry priorities (header > alerts > entities > recent windows > salient old windows > routine-window count) and the lowest-priority lines are dropped until the budget is met. Measured size: 1,165 tokens at 11 hours of footage, 1,130 tokens at 222 hours.
 2. **Retrieval instead of stuffing.** Specifics come from tools, which return short, citation-rich text (times, frame numbers), not raw rows.
 3. **Tool-output pruning** (`ContextEditingMiddleware`) once the thread passes 5k tokens.
 4. **Summarisation** (`SummarizationMiddleware`) of older turns past 7k tokens, keeping the last 10 messages verbatim.
@@ -253,22 +253,26 @@ Each decision lists the alternative considered and why it lost.
 
 **D4. Confirm before announcing.** A single frame never creates a logged entity or a presence alert (two-frame confirmation; low-confidence detections are indexed but not tracked). This is the main defence against VLM hallucinations, and it costs one frame interval (4 s) of latency.
 
-**D5. SQLite + FTS5 at the edge.** *Alternatives:* Postgres, Elasticsearch, a vector database. *Why SQLite:* zero operations on a dock computer, single file to back up, WAL mode for concurrent read/write, FTS5 built in. Measured: 148 MB and 7,300 frames/s ingest at 200k frames (about 9 days of patrols), with interactive query latency. The production path (section 9) shows where it would be swapped out.
+**D5. SQLite + FTS5 at the edge.** *Alternatives:* Postgres, Elasticsearch, a vector database. *Why SQLite:* zero operations on a dock computer, single file to back up, WAL mode for concurrent read/write, FTS5 built in. Measured: 147 MB and 6,600 frames/s ingest at 200k frames (about 9 days of patrols), with interactive query latency. Section 9 shows where it would be swapped out.
 
-**D6. Local LLM by default.** The default analyst runs qwen2.5:7b on Ollama: property footage never leaves the site, there is no per-call cost, no rate limit, and the evaluator can reproduce results without an API key. Gemini or Claude can be switched on with one environment variable when quality matters more than locality. `results/llm_comparison.md` compares the local model with the offline analyst; a hosted-model run needs only a key and `scripts/compare_llms.py --providers offline,ollama,gemini`.
+**D6. Local LLM by default.** The default analyst runs qwen2.5:7b on Ollama: property footage never leaves the site, there is no per-call cost, no rate limit, and anyone can reproduce the results without an API key. Gemini or Claude can be switched on with one environment variable when quality matters more than locality. `results/llm_comparison.md` compares the local model with the offline analyst; a hosted-model run needs only a key and `scripts/compare_llms.py --providers offline,ollama,gemini`.
 
 **D7. Geo-projection from telemetry.** Projecting the camera's optical axis onto the site map gives every detection a zone even when the caption does not mention one, which is the normal case for real VLM output. With location words removed from all captions, zone accuracy stays at 99.9%.
 
 **D8. Watermark reorder buffer.** Telemetry and video come from different subsystems and can arrive out of order. A 5-second watermark buffer restores time order before processing. Tests show identical alerts with shuffled delivery.
 
-## 9. Production path
+## 9. Beyond one site
 
-| Concern | Prototype | Production |
+`nightwing serve` wraps the same pipeline for live use: batches arrive over HTTP, are sorted, processed under one lock and committed before the response is sent, so readers see new data at once. On startup the tracker is rebuilt from the index. [DEPLOYMENT.md](DEPLOYMENT.md) covers running it.
+
+It is built for one drone at one site. What would change beyond that:
+
+| Concern | Today | At larger scale |
 |---|---|---|
-| Transport | in-process generators | MQTT / gRPC from the dock, RTSP video |
+| Transport | HTTP batches; captions produced by the sender | MQTT / gRPC from the dock, RTSP video with a VLM worker |
 | Detection | caption parsing / VLM per keyframe | on-board detector (YOLO-class) for boxes, VLM for description on detector triggers |
 | Re-identification | attribute matching | attribute matching + appearance embeddings, plate OCR |
-| Storage | SQLite single file | SQLite at the edge, replicated to Postgres + object storage for footage |
+| Storage | one SQLite file per site | SQLite at the edge, replicated to Postgres + object storage for footage |
 | Vector search | NumPy brute force | sqlite-vec / FAISS past a few million frames |
-| Agent | single process | API service, per-site threads, audit log of tool calls |
-| Actions | recommendations | closed loop: dispatch the drone to a zone, spotlight/speaker, guard paging |
+| Access | one API key, no users | users and roles, per-site tenancy, audit log of questions and tool calls |
+| Actions | recommendations | closed loop: dispatch the drone to a zone, spotlight/speaker, guard paging, each behind human approval |
