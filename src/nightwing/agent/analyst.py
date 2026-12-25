@@ -19,8 +19,11 @@ If no LLM is configured (or the call fails) the OfflineAnalyst answers instead.
 
 from __future__ import annotations
 
+import logging
 import re
+import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 
 from langchain_core.messages import AIMessage
@@ -30,6 +33,9 @@ from .llm import LLMChoice, make_chat_model
 from .offline import OfflineAnalyst
 from .toolkit import AnalystToolkit
 from .tools import build_tools
+
+log = logging.getLogger(__name__)
+MAX_THREADS = 200        # conversations kept in memory; the least recently used one is forgotten first
 
 SYSTEM_PROMPT = """You are Nightwing, the security analyst for a property patrolled by a docked drone.
 You answer questions about the drone's footage, the alerts it raised and what the owner should do next.
@@ -98,6 +104,9 @@ class SecurityAnalyst:
         self.llm = llm if llm is not None else make_chat_model()
         self.brief_budget = brief_budget
         self.offline = OfflineAnalyst(toolkit)
+        self._threads: OrderedDict[str, None] = OrderedDict()
+        self._threads_lock = threading.Lock()
+        self._saver = None
         self.agent = self._build_agent() if self.llm.chat is not None else None
 
     @property
@@ -129,8 +138,19 @@ class SecurityAnalyst:
             SummarizationMiddleware(model=self.llm.chat, trigger=("tokens", 7000), keep=("messages", 10)),
             ModelCallLimitMiddleware(run_limit=8, exit_behavior="end"),
         ]
-        return create_agent(self.llm.chat, build_tools(tk), middleware=middleware, checkpointer=InMemorySaver(),
+        self._saver = InMemorySaver()
+        return create_agent(self.llm.chat, build_tools(tk), middleware=middleware, checkpointer=self._saver,
                             name="nightwing_analyst")
+
+    def _touch_thread(self, thread_id: str) -> None:
+        with self._threads_lock:
+            self._threads[thread_id] = None
+            self._threads.move_to_end(thread_id)
+            old = [self._threads.popitem(last=False)[0] for _ in range(len(self._threads) - MAX_THREADS)]
+        for tid in old:
+            self.offline.threads.pop(tid, None)
+            if self._saver is not None:
+                self._saver.delete_thread(tid)
 
     # --------------------------------------------------------------- public
     def _prefetch(self, question: str) -> tuple[str, list[str]]:
@@ -149,6 +169,7 @@ class SecurityAnalyst:
 
     def ask(self, question: str, thread_id: str = "default") -> Answer:
         t0 = time.perf_counter()
+        self._touch_thread(thread_id)
         if self.agent is not None:
             try:
                 content, prefetched = self._prefetch(question)
@@ -170,6 +191,7 @@ class SecurityAnalyst:
                     text = _text(final)
                     return Answer(text, self.mode, calls, time.perf_counter() - t0, check_citations(text, evidence))
             except Exception as exc:  # noqa: BLE001 - degrade to offline rather than fail the user
+                log.exception("%s failed; answering offline", self.mode)
                 text, calls = self.offline.ask(question, thread_id)
                 return Answer(text, f"offline (LLM error: {type(exc).__name__})", calls, time.perf_counter() - t0)
         text, calls = self.offline.ask(question, thread_id)
