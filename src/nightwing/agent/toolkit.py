@@ -19,7 +19,6 @@ from typing import Any
 from ..indexing.search import QueryFilter, SearchEngine, Sighting
 from ..indexing.store import FrameIndex, ts_parse
 from ..models import Severity
-from ..rules.engine import load_rules
 from ..site import PropertyMap
 from .memory import SituationMemory
 
@@ -33,7 +32,6 @@ class AnalystToolkit:
         self.search = SearchEngine(index)
         self.search.parser = self.search.parser.for_property(prop)
         self.memory = memory or SituationMemory(prop, index)
-        self._rules = {r.id: r for r in load_rules()}
 
     # ---------------------------------------------------------------- helpers
     def zname(self, key: str | None) -> str:
@@ -45,6 +43,11 @@ class AnalystToolkit:
             return datetime.fromisoformat(v)
         span = self.index.time_span()
         return span[0] if span else datetime.now()
+
+    def span(self) -> tuple[datetime, datetime] | None:
+        """First and last frame time, within the focus window on a live index."""
+        span, since = self.index.time_span(), self.index.focus_start()
+        return (max(span[0], since), span[1]) if span and since else span
 
     def clock(self, hhmm: str | None) -> datetime | None:
         """'23:30' -> datetime inside the indexed day (rolls past midnight)."""
@@ -163,7 +166,7 @@ class AnalystToolkit:
                 f"{pose}.\nCaption: {fr['description']}\nDetections: {dets}")
 
     def timeline(self, start_time: str | None = None, end_time: str | None = None) -> str:
-        start, end = self.clock(start_time), self.clock(end_time)
+        start, end = self.clock(start_time) or self.index.focus_start(), self.clock(end_time)
         rows = self.index.query("SELECT window_start, text, salience FROM summaries ORDER BY window_start")
         rows = [r for r in rows if (not start or ts_parse(r[0]) >= start - timedelta(minutes=15))
                 and (not end or ts_parse(r[0]) < end)]
@@ -176,7 +179,7 @@ class AnalystToolkit:
 
     def site_overview(self) -> str:
         st = self.search.stats()
-        span = self.index.time_span()
+        span = self.span()
         ents = self.search.entities()
         confirmed = Counter(e["object_class"] for e in ents if e["sightings"] >= 2 or e["object_class"] == "hazard")
         span_txt = f"{span[0]:%Y-%m-%d %H:%M} to {span[1]:%Y-%m-%d %H:%M}" if span else "no footage"
