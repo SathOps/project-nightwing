@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Downloads the two CC-licensed drone clips used for the real-video demo (~24 MB total)
-# from Wikimedia Commons (480p transcodes). Attribution: see README "Data and licences".
+# from Wikimedia Commons (480p transcodes). Attribution: see README "Licence, data and models".
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p data/videos
-UA="nightwing-demo/0.4"
+UA="nightwing-sample-fetch/1.0"
 base="https://upload.wikimedia.org/wikipedia/commons/transcoded"
 curl -fL -A "$UA" -o data/videos/glencoe_station.webm \
   "$base/4/4b/Glencoe_ON_train_station_360_drone_4k_2017-10-18.webm/Glencoe_ON_train_station_360_drone_4k_2017-10-18.webm.480p.vp9.webm"
