@@ -29,6 +29,11 @@ from typing import Any, Protocol
 import cv2
 import numpy as np
 
+from ..agent.llm import DEFAULT_ANTHROPIC_MODEL, DEFAULT_GEMINI_MODEL, DEFAULT_OLLAMA_VLM, ollama_models, ollama_url
+from ..config import ConfigError
+
+VLM_TIMEOUT_S = 180.0
+
 SECURITY_PROMPT = """You are the camera analyst on a security patrol drone looking down at a property.
 Describe this aerial frame for the security log.
 
@@ -228,19 +233,30 @@ def make_vlm(name: str | None = None) -> VLM:
     if name == "ollama":
         from langchain_ollama import ChatOllama
 
-        model = os.environ.get("NIGHTWING_VLM_MODEL") or "qwen2.5vl:3b"
-        return ChatVLM("ollama", ChatOllama(model=model, temperature=0, format="json", num_ctx=4096, keep_alive="15m"), model)
+        model = os.environ.get("NIGHTWING_VLM_MODEL") or DEFAULT_OLLAMA_VLM
+        available = ollama_models()
+        if not available:
+            raise ConfigError(f"Ollama is not running at {ollama_url()} (start it, or use --vlm blip)")
+        if model not in available and f"{model}:latest" not in available:
+            raise ConfigError(f"Ollama model '{model}' is not pulled (run: ollama pull {model})")
+        chat = ChatOllama(model=model, temperature=0, format="json", num_ctx=4096, keep_alive="15m",
+                          base_url=ollama_url(), client_kwargs={"timeout": VLM_TIMEOUT_S})
+        return ChatVLM("ollama", chat, model)
     if name in ("gemini", "google"):
         from langchain_google_genai import ChatGoogleGenerativeAI
 
         key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
         if not key:
-            raise RuntimeError("GOOGLE_API_KEY is not set")
-        model = os.environ.get("NIGHTWING_VLM_MODEL") or "gemini-3.5-flash"
-        return ChatVLM("gemini", ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, max_retries=4), model)
+            raise ConfigError("GOOGLE_API_KEY is not set")
+        model = os.environ.get("NIGHTWING_VLM_MODEL") or DEFAULT_GEMINI_MODEL
+        chat = ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, max_retries=4,
+                                      timeout=VLM_TIMEOUT_S)
+        return ChatVLM("gemini", chat, model)
     if name == "anthropic":
         from langchain_anthropic import ChatAnthropic
 
-        model = os.environ.get("NIGHTWING_VLM_MODEL") or "claude-opus-5-5"
-        return ChatVLM("anthropic", ChatAnthropic(model=model, max_tokens=1024), model)
-    raise ValueError(f"unknown VLM backend: {name}")
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise ConfigError("ANTHROPIC_API_KEY is not set")
+        model = os.environ.get("NIGHTWING_VLM_MODEL") or DEFAULT_ANTHROPIC_MODEL
+        return ChatVLM("anthropic", ChatAnthropic(model=model, max_tokens=1024, timeout=VLM_TIMEOUT_S), model)
+    raise ConfigError(f"unknown VLM backend: {name} (expected ollama, blip, gemini or anthropic)")
