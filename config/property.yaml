@@ -1,0 +1,81 @@
+# Site model for the monitored property.
+#
+# Coordinates are a local east/north frame in metres with the drone dock at (0, 0).
+# Zones are polygons; the first zone that contains a point wins, so keep them
+# non-overlapping. `origin` anchors the local frame to WGS84 for telemetry.
+
+name: Lakeview Estate
+timezone: Asia/Kolkata
+origin: { lat: 18.52040, lon: 73.85670 }
+
+dock: { x: 0.0, y: 0.0 }
+
+# Hard flight boundary. Leaving it is a critical safety alert.
+geofence: [[-70, -75], [85, -75], [85, 70], [-70, 70]]
+
+flight_limits:
+  max_altitude_m: 60        # site policy, well under the 120 m regulatory ceiling
+  min_battery_pct: 25       # return-to-base threshold
+  critical_battery_pct: 15
+  max_wind_mps: 12
+  min_gps_sats: 6
+  min_link_quality: 0.35
+
+# Hours during which any human presence is unexpected.
+quiet_hours: { start: "22:00", end: "06:00" }
+
+zones:
+  main_gate:
+    name: main gate
+    kind: entry
+    polygon: [[-10, -60], [10, -60], [10, -46], [-10, -46]]
+  driveway:
+    name: driveway
+    kind: access
+    polygon: [[-6, -46], [6, -46], [6, -10], [-6, -10]]
+  garage:
+    name: garage
+    kind: building
+    polygon: [[6, -24], [28, -24], [28, -6], [6, -6]]
+  front_lawn:
+    name: front lawn
+    kind: open
+    polygon: [[-44, -46], [-6, -46], [-6, -14], [-44, -14]]
+  backyard:
+    name: backyard
+    kind: open
+    polygon: [[-44, 16], [26, 16], [26, 44], [-44, 44]]
+  warehouse:
+    name: warehouse
+    kind: building
+    polygon: [[30, -8], [60, -8], [60, 30], [30, 30]]
+  parking:
+    name: parking lot
+    kind: access
+    polygon: [[30, -46], [60, -46], [60, -12], [30, -12]]
+  east_fence:
+    name: east fence
+    kind: perimeter
+    polygon: [[60, -60], [68, -60], [68, 52], [60, 52]]
+  west_fence:
+    name: west fence
+    kind: perimeter
+    polygon: [[-52, -60], [-44, -60], [-44, 52], [-52, 52]]
+  north_fence:
+    name: north fence
+    kind: perimeter
+    polygon: [[-44, 44], [60, 44], [60, 52], [-44, 52]]
+
+# Known entities. Allow-listed entities never raise visit/after-hours alerts;
+# watch-listed entities raise an alert the first time they are seen.
+allowlist:
+  - label: Owner's white Tesla Model 3
+    match: { object_class: vehicle, color: white, make: Tesla }
+  - label: Night guard
+    match: { object_class: person, descriptors: ["security uniform"] }
+  - label: Gardener
+    match: { object_class: person, descriptors: ["green overalls"] }
+
+watchlist:
+  - label: Flagged grey Hyundai Creta (reported tailgating last week)
+    match: { object_class: vehicle, plate: "MH14 KD 7781" }
