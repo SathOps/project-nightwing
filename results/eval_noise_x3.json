@@ -1,0 +1,1065 @@
+{
+  "scenario": "scenarios/lakeview_24h.yaml",
+  "seeds": 5,
+  "noise": 3.0,
+  "zone_omit": null,
+  "aggregate": {
+    "detection_precision": [
+      0.9268,
+      0.922
+    ],
+    "detection_recall": [
+      0.8172,
+      0.805
+    ],
+    "detection_f1": [
+      0.8686,
+      0.862
+    ],
+    "zone_accuracy": [
+      1.0,
+      1.0
+    ],
+    "entity_coverage": [
+      0.973,
+      0.961
+    ],
+    "entity_purity": [
+      1.0,
+      1.0
+    ],
+    "entities_per_actor": [
+      1.1067,
+      1.2
+    ],
+    "alert_recall": [
+      1.0,
+      1.0
+    ],
+    "alert_precision": [
+      0.9058,
+      0.833
+    ],
+    "alert_delay_s": [
+      19.68,
+      27.2
+    ]
+  },
+  "runs": [
+    {
+      "detection": {
+        "animal": {
+          "precision": 1.0,
+          "recall": 0.882,
+          "f1": 0.938,
+          "tp": 15,
+          "fp": 0,
+          "fn": 2
+        },
+        "hazard": {
+          "precision": 1.0,
+          "recall": 0.889,
+          "f1": 0.941,
+          "tp": 8,
+          "fp": 0,
+          "fn": 1
+        },
+        "package": {
+          "precision": 1.0,
+          "recall": 0.917,
+          "f1": 0.957,
+          "tp": 44,
+          "fp": 0,
+          "fn": 4
+        },
+        "person": {
+          "precision": 0.862,
+          "recall": 0.797,
+          "f1": 0.828,
+          "tp": 368,
+          "fp": 59,
+          "fn": 94
+        },
+        "vehicle": {
+          "precision": 1.0,
+          "recall": 0.797,
+          "f1": 0.887,
+          "tp": 318,
+          "fp": 0,
+          "fn": 81
+        },
+        "overall": {
+          "precision": 0.927,
+          "recall": 0.805,
+          "f1": 0.862,
+          "tp": 753,
+          "fp": 59,
+          "fn": 182
+        }
+      },
+      "zone_accuracy": 1.0,
+      "entity": {
+        "actors": 15,
+        "entities_per_actor": {
+          "owner_tesla": 1,
+          "stray_dog": 1,
+          "f150": 1,
+          "gardener": 1,
+          "courier_van": 1,
+          "courier": 1,
+          "parcel": 1,
+          "visitor_city": 1,
+          "visitor": 1,
+          "flagged_creta": 1,
+          "smoke": 1,
+          "guard": 1,
+          "loiterer": 1,
+          "climber": 2,
+          "night_suv": 1
+        },
+        "dominant_entity_coverage": {
+          "owner_tesla": 1.0,
+          "stray_dog": 1.0,
+          "f150": 1.0,
+          "gardener": 1.0,
+          "courier_van": 1.0,
+          "courier": 1.0,
+          "parcel": 1.0,
+          "visitor_city": 1.0,
+          "visitor": 1.0,
+          "flagged_creta": 1.0,
+          "smoke": 1.0,
+          "guard": 1.0,
+          "loiterer": 1.0,
+          "climber": 0.75,
+          "night_suv": 1.0
+        },
+        "mean_coverage": 0.983,
+        "purity": 1.0
+      },
+      "alerts": {
+        "expected": 15,
+        "hits": 15,
+        "misses": [],
+        "unexpected": [
+          {
+            "rule": "after_hours_person",
+            "at": "03:02",
+            "message": "Person on the property after hours at warehouse, 03:02."
+          },
+          {
+            "rule": "after_hours_person",
+            "at": "03:03",
+            "message": "Person on the property after hours at east fence, 03:03."
+          }
+        ],
+        "recall": 1.0,
+        "precision": 0.882,
+        "matched": [
+          {
+            "rule": "altitude_ceiling",
+            "expected": "10:31",
+            "fired": "10:31:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "repeat_vehicle",
+            "expected": "17:30",
+            "fired": "17:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "unattended_object",
+            "expected": "11:31",
+            "fired": "11:31:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "watchlist_match",
+            "expected": "14:30",
+            "fired": "14:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "high_wind",
+            "expected": "15:01",
+            "fired": "15:01:09",
+            "delay_s": 9
+          },
+          {
+            "rule": "hazard",
+            "expected": "16:02",
+            "fired": "16:02:52",
+            "delay_s": 52
+          },
+          {
+            "rule": "gps_degraded",
+            "expected": "16:31",
+            "fired": "16:31:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "link_degraded",
+            "expected": "20:01",
+            "fired": "20:01:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "geofence_breach",
+            "expected": "21:03",
+            "fired": "21:03:01",
+            "delay_s": 1
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "23:56",
+            "fired": "23:56:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "loitering",
+            "expected": "00:01",
+            "fired": "00:01:00",
+            "delay_s": 0
+          },
+          {
+            "rule": "perimeter_breach",
+            "expected": "02:33",
+            "fired": "02:33:28",
+            "delay_s": 28
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "02:33",
+            "fired": "02:33:32",
+            "delay_s": 32
+          },
+          {
+            "rule": "unknown_vehicle_after_hours",
+            "expected": "03:29",
+            "fired": "03:30:20",
+            "delay_s": 80
+          },
+          {
+            "rule": "low_battery",
+            "expected": "04:01",
+            "fired": "04:01:02",
+            "delay_s": 2
+          }
+        ]
+      },
+      "seed": 7,
+      "throughput_fps": 4173.3
+    },
+    {
+      "detection": {
+        "animal": {
+          "precision": 1.0,
+          "recall": 0.765,
+          "f1": 0.867,
+          "tp": 13,
+          "fp": 0,
+          "fn": 4
+        },
+        "hazard": {
+          "precision": 1.0,
+          "recall": 0.667,
+          "f1": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "fn": 3
+        },
+        "package": {
+          "precision": 1.0,
+          "recall": 0.812,
+          "f1": 0.897,
+          "tp": 39,
+          "fp": 0,
+          "fn": 9
+        },
+        "person": {
+          "precision": 0.868,
+          "recall": 0.81,
+          "f1": 0.838,
+          "tp": 374,
+          "fp": 57,
+          "fn": 88
+        },
+        "vehicle": {
+          "precision": 1.0,
+          "recall": 0.815,
+          "f1": 0.898,
+          "tp": 325,
+          "fp": 0,
+          "fn": 74
+        },
+        "overall": {
+          "precision": 0.93,
+          "recall": 0.81,
+          "f1": 0.866,
+          "tp": 757,
+          "fp": 57,
+          "fn": 178
+        }
+      },
+      "zone_accuracy": 1.0,
+      "entity": {
+        "actors": 15,
+        "entities_per_actor": {
+          "owner_tesla": 1,
+          "stray_dog": 2,
+          "f150": 1,
+          "gardener": 1,
+          "courier_van": 1,
+          "courier": 1,
+          "parcel": 1,
+          "visitor_city": 1,
+          "visitor": 1,
+          "flagged_creta": 1,
+          "smoke": 1,
+          "guard": 1,
+          "loiterer": 1,
+          "climber": 1,
+          "night_suv": 1
+        },
+        "dominant_entity_coverage": {
+          "owner_tesla": 1.0,
+          "stray_dog": 0.538,
+          "f150": 1.0,
+          "gardener": 1.0,
+          "courier_van": 1.0,
+          "courier": 1.0,
+          "parcel": 1.0,
+          "visitor_city": 1.0,
+          "visitor": 1.0,
+          "flagged_creta": 1.0,
+          "smoke": 1.0,
+          "guard": 1.0,
+          "loiterer": 1.0,
+          "climber": 1.0,
+          "night_suv": 1.0
+        },
+        "mean_coverage": 0.969,
+        "purity": 1.0
+      },
+      "alerts": {
+        "expected": 15,
+        "hits": 15,
+        "misses": [],
+        "unexpected": [
+          {
+            "rule": "loitering",
+            "at": "23:58",
+            "message": "Person loitering at main gate, 23:58 (on scene 5 min)."
+          }
+        ],
+        "recall": 1.0,
+        "precision": 0.938,
+        "matched": [
+          {
+            "rule": "altitude_ceiling",
+            "expected": "10:31",
+            "fired": "10:31:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "repeat_vehicle",
+            "expected": "17:30",
+            "fired": "17:30:12",
+            "delay_s": 12
+          },
+          {
+            "rule": "unattended_object",
+            "expected": "11:31",
+            "fired": "11:31:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "watchlist_match",
+            "expected": "14:30",
+            "fired": "14:30:12",
+            "delay_s": 12
+          },
+          {
+            "rule": "high_wind",
+            "expected": "15:01",
+            "fired": "15:01:09",
+            "delay_s": 9
+          },
+          {
+            "rule": "hazard",
+            "expected": "16:02",
+            "fired": "16:03:00",
+            "delay_s": 60
+          },
+          {
+            "rule": "gps_degraded",
+            "expected": "16:31",
+            "fired": "16:31:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "link_degraded",
+            "expected": "20:01",
+            "fired": "20:01:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "geofence_breach",
+            "expected": "21:03",
+            "fired": "21:03:01",
+            "delay_s": 1
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "23:56",
+            "fired": "23:56:00",
+            "delay_s": 0
+          },
+          {
+            "rule": "loitering",
+            "expected": "00:01",
+            "fired": "00:03:04",
+            "delay_s": 124
+          },
+          {
+            "rule": "perimeter_breach",
+            "expected": "02:33",
+            "fired": "02:33:32",
+            "delay_s": 32
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "02:33",
+            "fired": "02:33:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "unknown_vehicle_after_hours",
+            "expected": "03:29",
+            "fired": "03:30:16",
+            "delay_s": 76
+          },
+          {
+            "rule": "low_battery",
+            "expected": "04:01",
+            "fired": "04:01:02",
+            "delay_s": 2
+          }
+        ]
+      },
+      "seed": 8,
+      "throughput_fps": 4605.0
+    },
+    {
+      "detection": {
+        "animal": {
+          "precision": 1.0,
+          "recall": 0.588,
+          "f1": 0.741,
+          "tp": 10,
+          "fp": 0,
+          "fn": 7
+        },
+        "hazard": {
+          "precision": 1.0,
+          "recall": 0.778,
+          "f1": 0.875,
+          "tp": 7,
+          "fp": 0,
+          "fn": 2
+        },
+        "package": {
+          "precision": 1.0,
+          "recall": 0.938,
+          "f1": 0.968,
+          "tp": 45,
+          "fp": 0,
+          "fn": 3
+        },
+        "person": {
+          "precision": 0.858,
+          "recall": 0.864,
+          "f1": 0.861,
+          "tp": 399,
+          "fp": 66,
+          "fn": 63
+        },
+        "vehicle": {
+          "precision": 1.0,
+          "recall": 0.794,
+          "f1": 0.885,
+          "tp": 317,
+          "fp": 0,
+          "fn": 82
+        },
+        "overall": {
+          "precision": 0.922,
+          "recall": 0.832,
+          "f1": 0.875,
+          "tp": 778,
+          "fp": 66,
+          "fn": 157
+        }
+      },
+      "zone_accuracy": 1.0,
+      "entity": {
+        "actors": 15,
+        "entities_per_actor": {
+          "owner_tesla": 1,
+          "stray_dog": 1,
+          "f150": 1,
+          "gardener": 1,
+          "courier_van": 1,
+          "courier": 1,
+          "parcel": 1,
+          "visitor_city": 1,
+          "visitor": 3,
+          "flagged_creta": 1,
+          "smoke": 1,
+          "guard": 1,
+          "loiterer": 1,
+          "climber": 2,
+          "night_suv": 1
+        },
+        "dominant_entity_coverage": {
+          "owner_tesla": 1.0,
+          "stray_dog": 1.0,
+          "f150": 1.0,
+          "gardener": 1.0,
+          "courier_van": 1.0,
+          "courier": 1.0,
+          "parcel": 1.0,
+          "visitor_city": 1.0,
+          "visitor": 0.667,
+          "flagged_creta": 1.0,
+          "smoke": 1.0,
+          "guard": 1.0,
+          "loiterer": 1.0,
+          "climber": 0.75,
+          "night_suv": 1.0
+        },
+        "mean_coverage": 0.961,
+        "purity": 1.0
+      },
+      "alerts": {
+        "expected": 15,
+        "hits": 15,
+        "misses": [],
+        "unexpected": [
+          {
+            "rule": "after_hours_person",
+            "at": "03:03",
+            "message": "Person on the property after hours at east fence, 03:03."
+          }
+        ],
+        "recall": 1.0,
+        "precision": 0.938,
+        "matched": [
+          {
+            "rule": "altitude_ceiling",
+            "expected": "10:31",
+            "fired": "10:31:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "repeat_vehicle",
+            "expected": "17:30",
+            "fired": "17:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "unattended_object",
+            "expected": "11:31",
+            "fired": "11:31:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "watchlist_match",
+            "expected": "14:30",
+            "fired": "14:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "high_wind",
+            "expected": "15:01",
+            "fired": "15:01:09",
+            "delay_s": 9
+          },
+          {
+            "rule": "hazard",
+            "expected": "16:02",
+            "fired": "16:02:52",
+            "delay_s": 52
+          },
+          {
+            "rule": "gps_degraded",
+            "expected": "16:31",
+            "fired": "16:31:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "link_degraded",
+            "expected": "20:01",
+            "fired": "20:01:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "geofence_breach",
+            "expected": "21:03",
+            "fired": "21:03:01",
+            "delay_s": 1
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "23:56",
+            "fired": "23:56:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "loitering",
+            "expected": "00:01",
+            "fired": "00:01:00",
+            "delay_s": 0
+          },
+          {
+            "rule": "perimeter_breach",
+            "expected": "02:33",
+            "fired": "02:33:28",
+            "delay_s": 28
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "02:33",
+            "fired": "02:33:32",
+            "delay_s": 32
+          },
+          {
+            "rule": "unknown_vehicle_after_hours",
+            "expected": "03:29",
+            "fired": "03:30:16",
+            "delay_s": 76
+          },
+          {
+            "rule": "low_battery",
+            "expected": "04:01",
+            "fired": "04:01:02",
+            "delay_s": 2
+          }
+        ]
+      },
+      "seed": 9,
+      "throughput_fps": 5140.0
+    },
+    {
+      "detection": {
+        "animal": {
+          "precision": 1.0,
+          "recall": 0.588,
+          "f1": 0.741,
+          "tp": 10,
+          "fp": 0,
+          "fn": 7
+        },
+        "hazard": {
+          "precision": 1.0,
+          "recall": 0.889,
+          "f1": 0.941,
+          "tp": 8,
+          "fp": 0,
+          "fn": 1
+        },
+        "package": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857,
+          "tp": 36,
+          "fp": 0,
+          "fn": 12
+        },
+        "person": {
+          "precision": 0.865,
+          "recall": 0.818,
+          "f1": 0.841,
+          "tp": 378,
+          "fp": 59,
+          "fn": 84
+        },
+        "vehicle": {
+          "precision": 1.0,
+          "recall": 0.845,
+          "f1": 0.916,
+          "tp": 337,
+          "fp": 0,
+          "fn": 62
+        },
+        "overall": {
+          "precision": 0.929,
+          "recall": 0.822,
+          "f1": 0.872,
+          "tp": 769,
+          "fp": 59,
+          "fn": 166
+        }
+      },
+      "zone_accuracy": 1.0,
+      "entity": {
+        "actors": 15,
+        "entities_per_actor": {
+          "owner_tesla": 1,
+          "stray_dog": 1,
+          "f150": 1,
+          "gardener": 1,
+          "courier_van": 1,
+          "courier": 1,
+          "parcel": 1,
+          "visitor_city": 1,
+          "visitor": 1,
+          "flagged_creta": 1,
+          "smoke": 1,
+          "guard": 1,
+          "loiterer": 1,
+          "climber": 2,
+          "night_suv": 1
+        },
+        "dominant_entity_coverage": {
+          "owner_tesla": 1.0,
+          "stray_dog": 1.0,
+          "f150": 1.0,
+          "gardener": 1.0,
+          "courier_van": 1.0,
+          "courier": 1.0,
+          "parcel": 1.0,
+          "visitor_city": 1.0,
+          "visitor": 1.0,
+          "flagged_creta": 1.0,
+          "smoke": 1.0,
+          "guard": 1.0,
+          "loiterer": 1.0,
+          "climber": 0.579,
+          "night_suv": 1.0
+        },
+        "mean_coverage": 0.972,
+        "purity": 1.0
+      },
+      "alerts": {
+        "expected": 15,
+        "hits": 15,
+        "misses": [],
+        "unexpected": [
+          {
+            "rule": "after_hours_person",
+            "at": "00:02",
+            "message": "Person on the property after hours at main gate, 00:02."
+          },
+          {
+            "rule": "after_hours_person",
+            "at": "03:02",
+            "message": "Person on the property after hours at warehouse, 03:02."
+          },
+          {
+            "rule": "after_hours_person",
+            "at": "03:03",
+            "message": "Person on the property after hours at east fence, 03:03."
+          }
+        ],
+        "recall": 1.0,
+        "precision": 0.833,
+        "matched": [
+          {
+            "rule": "altitude_ceiling",
+            "expected": "10:31",
+            "fired": "10:31:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "repeat_vehicle",
+            "expected": "17:30",
+            "fired": "17:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "unattended_object",
+            "expected": "11:31",
+            "fired": "11:31:40",
+            "delay_s": 40
+          },
+          {
+            "rule": "watchlist_match",
+            "expected": "14:30",
+            "fired": "14:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "high_wind",
+            "expected": "15:01",
+            "fired": "15:01:09",
+            "delay_s": 9
+          },
+          {
+            "rule": "hazard",
+            "expected": "16:02",
+            "fired": "16:02:52",
+            "delay_s": 52
+          },
+          {
+            "rule": "gps_degraded",
+            "expected": "16:31",
+            "fired": "16:31:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "link_degraded",
+            "expected": "20:01",
+            "fired": "20:01:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "geofence_breach",
+            "expected": "21:03",
+            "fired": "21:03:01",
+            "delay_s": 1
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "23:56",
+            "fired": "23:56:00",
+            "delay_s": 0
+          },
+          {
+            "rule": "loitering",
+            "expected": "00:01",
+            "fired": "00:00:08",
+            "delay_s": -52
+          },
+          {
+            "rule": "perimeter_breach",
+            "expected": "02:33",
+            "fired": "02:33:28",
+            "delay_s": 28
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "02:33",
+            "fired": "02:33:32",
+            "delay_s": 32
+          },
+          {
+            "rule": "unknown_vehicle_after_hours",
+            "expected": "03:29",
+            "fired": "03:30:20",
+            "delay_s": 80
+          },
+          {
+            "rule": "low_battery",
+            "expected": "04:01",
+            "fired": "04:01:02",
+            "delay_s": 2
+          }
+        ]
+      },
+      "seed": 10,
+      "throughput_fps": 4242.5
+    },
+    {
+      "detection": {
+        "animal": {
+          "precision": 1.0,
+          "recall": 0.647,
+          "f1": 0.786,
+          "tp": 11,
+          "fp": 0,
+          "fn": 6
+        },
+        "hazard": {
+          "precision": 1.0,
+          "recall": 0.889,
+          "f1": 0.941,
+          "tp": 8,
+          "fp": 0,
+          "fn": 1
+        },
+        "package": {
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "tp": 40,
+          "fp": 0,
+          "fn": 8
+        },
+        "person": {
+          "precision": 0.862,
+          "recall": 0.825,
+          "f1": 0.843,
+          "tp": 381,
+          "fp": 61,
+          "fn": 81
+        },
+        "vehicle": {
+          "precision": 1.0,
+          "recall": 0.812,
+          "f1": 0.896,
+          "tp": 324,
+          "fp": 0,
+          "fn": 75
+        },
+        "overall": {
+          "precision": 0.926,
+          "recall": 0.817,
+          "f1": 0.868,
+          "tp": 764,
+          "fp": 61,
+          "fn": 171
+        }
+      },
+      "zone_accuracy": 1.0,
+      "entity": {
+        "actors": 15,
+        "entities_per_actor": {
+          "owner_tesla": 1,
+          "stray_dog": 2,
+          "f150": 1,
+          "gardener": 2,
+          "courier_van": 1,
+          "courier": 1,
+          "parcel": 1,
+          "visitor_city": 1,
+          "visitor": 1,
+          "flagged_creta": 1,
+          "smoke": 1,
+          "guard": 1,
+          "loiterer": 1,
+          "climber": 1,
+          "night_suv": 1
+        },
+        "dominant_entity_coverage": {
+          "owner_tesla": 1.0,
+          "stray_dog": 0.818,
+          "f150": 1.0,
+          "gardener": 0.882,
+          "courier_van": 1.0,
+          "courier": 1.0,
+          "parcel": 1.0,
+          "visitor_city": 1.0,
+          "visitor": 1.0,
+          "flagged_creta": 1.0,
+          "smoke": 1.0,
+          "guard": 1.0,
+          "loiterer": 1.0,
+          "climber": 1.0,
+          "night_suv": 1.0
+        },
+        "mean_coverage": 0.98,
+        "purity": 1.0
+      },
+      "alerts": {
+        "expected": 15,
+        "hits": 15,
+        "misses": [],
+        "unexpected": [
+          {
+            "rule": "after_hours_person",
+            "at": "03:02",
+            "message": "Person on the property after hours at warehouse, 03:02."
+          }
+        ],
+        "recall": 1.0,
+        "precision": 0.938,
+        "matched": [
+          {
+            "rule": "altitude_ceiling",
+            "expected": "10:31",
+            "fired": "10:31:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "repeat_vehicle",
+            "expected": "17:30",
+            "fired": "17:30:12",
+            "delay_s": 12
+          },
+          {
+            "rule": "unattended_object",
+            "expected": "11:31",
+            "fired": "11:31:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "watchlist_match",
+            "expected": "14:30",
+            "fired": "14:30:16",
+            "delay_s": 16
+          },
+          {
+            "rule": "high_wind",
+            "expected": "15:01",
+            "fired": "15:01:09",
+            "delay_s": 9
+          },
+          {
+            "rule": "hazard",
+            "expected": "16:02",
+            "fired": "16:02:52",
+            "delay_s": 52
+          },
+          {
+            "rule": "gps_degraded",
+            "expected": "16:31",
+            "fired": "16:31:04",
+            "delay_s": 4
+          },
+          {
+            "rule": "link_degraded",
+            "expected": "20:01",
+            "fired": "20:01:02",
+            "delay_s": 2
+          },
+          {
+            "rule": "geofence_breach",
+            "expected": "21:03",
+            "fired": "21:03:01",
+            "delay_s": 1
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "23:56",
+            "fired": "23:56:00",
+            "delay_s": 0
+          },
+          {
+            "rule": "loitering",
+            "expected": "00:01",
+            "fired": "00:00:44",
+            "delay_s": -16
+          },
+          {
+            "rule": "perimeter_breach",
+            "expected": "02:33",
+            "fired": "02:33:36",
+            "delay_s": 36
+          },
+          {
+            "rule": "after_hours_person",
+            "expected": "02:33",
+            "fired": "02:33:40",
+            "delay_s": 40
+          },
+          {
+            "rule": "unknown_vehicle_after_hours",
+            "expected": "03:29",
+            "fired": "03:30:16",
+            "delay_s": 76
+          },
+          {
+            "rule": "low_battery",
+            "expected": "04:01",
+            "fired": "04:01:02",
+            "delay_s": 2
+          }
+        ]
+      },
+      "seed": 11,
+      "throughput_fps": 4648.6
+    }
+  ]
+}
