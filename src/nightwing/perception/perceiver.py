@@ -8,6 +8,7 @@ when present; the caption parser fills in anything they leave out.
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -41,8 +42,8 @@ class Perceiver:
             if not hit:
                 return None
             cls, sub = hit
-            obj.setdefault("subtype", sub)
-        sub = obj.get("subtype")
+            obj = {"subtype": sub, **obj}
+        sub = obj.get("subtype") or None
         if sub:
             sub = str(sub).lower().replace(" ", "_")
             mapped = L.OBJECT_NOUNS.get(sub.replace("_", " "))
@@ -55,19 +56,32 @@ class Perceiver:
         zone = self.parser.zone_in(str(zone_hint)) if zone_hint else None
         action = obj.get("action") or obj.get("activity")
         action = _normalise_action(str(action)) if action else None
-        try:
-            conf = float(obj.get("confidence", 0.75))
-        except (TypeError, ValueError):
-            conf = 0.75
+        conf = _number(obj.get("confidence"), 0.75)
         descriptors = obj.get("descriptors") or obj.get("clothing") or []
-        if isinstance(descriptors, str):
+        if not isinstance(descriptors, list):
             descriptors = [descriptors]
         return Detection(
             frame_id=frame.frame_id, ts=frame.ts, object_class=cls, subtype=sub, color=color, make=make,
-            model=obj.get("model"), plate=obj.get("plate"), descriptors=[str(d).lower() for d in descriptors][:3],
-            action=action, count=int(obj.get("count", 1) or 1), zone=zone, zone_source="caption" if zone else None,
+            model=_text(obj.get("model")), plate=_text(obj.get("plate")), descriptors=[str(d).lower() for d in descriptors][:3],
+            action=action, count=max(1, int(_number(obj.get("count"), 1))), zone=zone, zone_source="caption" if zone else None,
             confidence=max(0.0, min(1.0, conf)), text=str(obj),
         )
+
+
+def _number(value: Any, default: float) -> float:
+    """VLMs put anything in a numeric field: "2", null, "several", NaN. Fall back rather than fail."""
+    try:
+        n = float(value)
+    except (TypeError, ValueError):
+        return default
+    return n if math.isfinite(n) else default
+
+
+def _text(value: Any) -> str | None:
+    """A scalar as text (a plate can come back as a number); lists, objects and blanks are dropped."""
+    if isinstance(value, (str, int)) and not isinstance(value, bool):
+        return str(value).strip() or None
+    return None
 
 
 _NEGATED_IN_CAPTION = {
@@ -94,11 +108,8 @@ def sanitize_vlm_objects(objects: list[dict[str, Any]], caption: str) -> tuple[l
         if "|" in cls or "|" in sub or "..." in sub:
             rejected.append("schema echo")
             continue
-        try:
-            count = float(o.get("count", 1) or 0)
-            conf = float(o.get("confidence", 0.75))
-        except (TypeError, ValueError):
-            count, conf = 1, 0.75
+        count = _number(o.get("count", 1) or 0, 1)
+        conf = _number(o.get("confidence"), 0.75)
         if count <= 0 or conf <= 0:
             rejected.append("empty claim")
             continue
